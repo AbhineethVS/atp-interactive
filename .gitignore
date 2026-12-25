@@ -1,0 +1,10 @@
+node_modules/
+dist/
+public/runtime/
+test-results/
+playwright-report/
+*.local
+
+# Local course source and third-party design references
+/ALGORITHMIC THINKING WITH PYTHON.pdf
+/ref-screenshots/
