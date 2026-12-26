@@ -6,18 +6,21 @@ export type PythonJob = {
   cases: readonly PythonCase[];
 };
 
-export type CaseResult = {
-  label: string;
-  expected: string;
+export type PythonError = { type: string; message: string; line?: number };
+
+export type CaseResult = PythonCase & {
+  /** What the program printed, without input() prompts. This is what gets checked. */
   output: string;
-  error?: string;
+  /** What a real terminal would show, with prompts and typed input. */
+  screen: string;
+  error?: PythonError;
   passed: boolean;
 };
 
 export type PythonReply =
   | { kind: 'ready' }
   | { kind: 'unavailable' }
-  | { kind: 'result'; mode: PythonJob['mode']; results: CaseResult[] };
+  | { kind: 'result'; mode: PythonJob['mode']; script: string; results: CaseResult[] };
 
 export type PythonRequest =
   | { kind: 'load'; indexURL: string }

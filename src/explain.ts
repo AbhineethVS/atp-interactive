@@ -1,0 +1,66 @@
+import type { CodeLesson } from './lessons';
+import type { CaseResult, PythonError } from './python-protocol';
+
+/** Plain-language feedback. Text in backticks is shown as code. */
+export type Advice = { what: string; fix: string };
+
+const knownNames = ['print', 'input', 'int', 'float', 'str', 'len', 'range'];
+
+export function explainError({ type, message, line }: PythonError, script: string): Advice {
+  const source = (script.split('\n')[(line ?? 0) - 1] ?? '').trim();
+
+  if (type === 'TooMuchOutput') return { what: 'Your code printed too much.', fix: 'Print fewer lines, and check that any loop stops.' };
+
+  if (type === 'IndentationError' || type === 'TabError') {
+    return message.includes('expected an indented block')
+      ? { what: 'This line belongs inside the line above it.', fix: 'Add 4 spaces at the start of this line.' }
+      : { what: 'The spaces at the start of this line are wrong.', fix: 'Remove the extra spaces so it lines up with the other lines.' };
+  }
+
+  if (type === 'SyntaxError') {
+    if (/[“”‘’]/.test(source)) return { what: 'These are curly quotes. Python does not understand them.', fix: 'Delete them and type straight quotes: `"`' };
+    if (message.includes('unterminated')) return { what: 'Your text has an opening quote but no closing quote.', fix: 'Add a quote where the text ends.' };
+    if (message.includes('was never closed')) return { what: 'You opened a bracket but did not close it.', fix: 'Add `)` at the end of the line.' };
+    if (message.includes('unmatched')) return { what: 'There is one closing bracket too many.', fix: 'Remove the extra bracket.' };
+    if (message.includes("expected ':'")) return { what: 'This line needs a colon at the end.', fix: 'Add `:` at the end of the line.' };
+
+    const words = source.match(/^print\s*\(?\s*([^"'()]*[A-Za-z][^"'()]*?)\s*\)?$/i)?.[1];
+    if (words) return { what: 'Text needs quotes around it.', fix: `Write \`print("${words}")\`` };
+    if (/^print\s+["']/i.test(source)) return { what: '`print` needs brackets.', fix: `Write \`print(${source.replace(/^print\s+/i, '')})\`` };
+    if (/^[A-Za-z][^"'()=]*$/.test(source)) return { what: 'Python does not know what to do with these words.', fix: `To show text, write \`print("${source}")\`` };
+    return { what: 'Python cannot read this line.', fix: 'Look for a missing quote, bracket or comma. Compare it with the example.' };
+  }
+
+  if (type === 'NameError') {
+    const name = message.match(/name '(.+?)'/)?.[1] ?? '';
+    const known = knownNames.find((word) => word === name.toLowerCase());
+    if (known) return { what: `Capital letters matter. Python knows \`${known}\`, not \`${name}\`.`, fix: `Change \`${name}\` to \`${known}\`` };
+    if (new RegExp(`^print\\s*\\(\\s*${name}\\s*\\)$`).test(source)) {
+      return { what: `Python thinks \`${name}\` is a variable, but there is no variable with that name.`, fix: `If it is text, add quotes: \`print("${name}")\`. If it is a variable, check the spelling.` };
+    }
+    return { what: `Python does not know the name \`${name}\`.`, fix: 'Check the spelling. If it is a variable, give it a value on an earlier line.' };
+  }
+
+  if (type === 'TypeError' && /\bstr\b/.test(message)) return { what: 'You are doing maths with text.', fix: 'Turn the text into a number first, with `int()`' };
+  if (type === 'ValueError' && message.includes('int()')) return { what: '`int()` only works with whole numbers, and it got something else.', fix: 'Type a whole number in the Input box, like 4.' };
+  if (type === 'EOFError') return { what: 'Your code asked for input, but the Input box is empty.', fix: 'Type a number in the Input box, then run it again.' };
+  if (type === 'ZeroDivisionError') return { what: 'Your code divided by zero, which is not possible.', fix: 'Check the number after `/`' };
+  return { what: 'Python stopped on this line.', fix: 'Compare it with the example and check each word.' };
+}
+
+const squash = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+
+/** Explains why a program that ran did not pass, or returns undefined when it did. */
+export function explainAnswer(lesson: CodeLesson, script: string, { input, output, expected, passed }: CaseResult): Advice | undefined {
+  const advice = lesson.advise?.(script, output, expected);
+  if (passed) return advice ? { what: 'Almost there.', fix: advice } : undefined;
+
+  if (!script.replace(/#.*$/gm, '').trim()) return { what: 'There is no code yet.', fix: 'Write your code under the line that starts with `#`' };
+  if (!output) return { what: 'Your code ran, but it did not show anything.', fix: 'Use `print()` to show the answer.' };
+  const what = input === undefined ? 'Your code ran, but the answer is different.' : `When the user types ${input}, the answer is not right.`;
+  if (advice) return { what, fix: advice };
+  if (output.toLowerCase() === expected.toLowerCase()) return { what: 'So close! Only the capital letters are different.', fix: `Write it exactly like this: \`${expected}\`` };
+  if (squash(output) === squash(expected)) return { what: 'So close! Only a space or a symbol is different.', fix: `Write it exactly like this: \`${expected}\`` };
+  if (output.includes(expected)) return { what: 'The right answer is there, but so is something extra.', fix: `Print only \`${expected}\`` };
+  return { what, fix: 'Compare the two boxes below, then change your code.' };
+}
