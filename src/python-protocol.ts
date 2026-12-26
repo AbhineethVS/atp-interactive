@@ -4,6 +4,10 @@ export type PythonJob = {
   script: string;
   mode: 'run' | 'check';
   cases: readonly PythonCase[];
+  /** Other files that the script can import. */
+  files?: Record<string, string>;
+  /** The script is saved as this module, and `main` runs instead. */
+  file?: { name: string; main: string };
 };
 
 export type PythonError = { type: string; message: string; line?: number };

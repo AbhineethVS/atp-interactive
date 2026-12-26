@@ -4,6 +4,7 @@ import { ChevronDown } from 'pixelarticons/react/ChevronDown.js';
 import { BackwardsActivity } from './activities/backwards';
 import { BitsActivity } from './activities/bits';
 import { BuildActivity } from './activities/build';
+import { CardsActivity } from './activities/cards';
 import { ComputerActivity } from './activities/computer';
 import { CouponsActivity } from './activities/coupons';
 import { DartsActivity } from './activities/darts';
@@ -16,6 +17,8 @@ import { KeysActivity } from './activities/keys';
 import { LockActivity } from './activities/lock';
 import { MazeActivity } from './activities/maze';
 import { MergeActivity } from './activities/merge';
+import { MixActivity } from './activities/mix';
+import { PaperActivity } from './activities/paper';
 import { SceneActivity } from './activities/scene';
 import { ShapesActivity } from './activities/shapes';
 import { SixStepsActivity } from './activities/six-steps';
@@ -77,6 +80,9 @@ function Activity({ lesson, draft, onDraft, onPass }: Omit<Props, 'completed'>) 
   if (lesson.kind === 'trace') return <TraceActivity lesson={lesson} onPass={onPass} />;
   if (lesson.kind === 'flowchart') return <FlowchartActivity lesson={lesson} onPass={onPass} />;
   if (lesson.kind === 'build') return <BuildActivity lesson={lesson} onPass={onPass} />;
+  if (lesson.kind === 'cards') return <CardsActivity lesson={lesson} onPass={onPass} />;
+  if (lesson.kind === 'mix') return <MixActivity lesson={lesson} onPass={onPass} />;
+  if (lesson.kind === 'paper') return <PaperActivity lesson={lesson} onPass={onPass} />;
   if (lesson.kind === 'scene') return <SceneActivity lesson={lesson} onPass={onPass} />;
   const Plain = activities[lesson.kind];
   return <Plain onPass={onPass} />;
@@ -102,7 +108,7 @@ export function LessonView({ lesson, completed, draft, onDraft, onPass }: Props)
             {lesson.intro.map((text) => <p key={text}><Rich>{text}</Rich></p>)}
             {lesson.example && (
               <>
-                <p className="label">Example</p>
+                <p className="label">{lesson.exampleTitle ?? 'Example'}</p>
                 <div className="code-block"><pre><code>{lesson.example}</code></pre></div>
                 {lesson.exampleShows && (
                   <>
@@ -130,19 +136,23 @@ export function LessonView({ lesson, completed, draft, onDraft, onPass }: Props)
 
           {completed && (
             <div id="after" tabIndex={-1}>
-              <h2 className="bar">What you learned</h2>
+              <h2 className="bar">{lesson.module === 6 ? 'Tips' : 'What you learned'}</h2>
               <div className="prose section">
                 <ul className="learned">{lesson.learned.map((text) => <li key={text}><Rich>{text}</Rich></li>)}</ul>
               </div>
-              <h2 className="bar">Quick check</h2>
-              <div className="prose section">
-                {lesson.quiz.map((question) => <QuickCheck key={question.ask} question={question} />)}
-              </div>
+              {lesson.quiz.length > 0 && (
+                <>
+                  <h2 className="bar">Quick check</h2>
+                  <div className="prose section">
+                    {lesson.quiz.map((question) => <QuickCheck key={question.ask} question={question} />)}
+                  </div>
+                </>
+              )}
               {lesson.exam && (
                 <>
                   <h2 className="bar">Exam practice <span>{lesson.exam.marks} marks</span></h2>
                   <div className="prose section">
-                    <p>{lesson.exam.question}</p>
+                    <p><Rich>{lesson.exam.question}</Rich></p>
                     <details>
                       <summary>Show a model answer <ChevronDown width={20} height={20} aria-hidden="true" /></summary>
                       <ol className="points">{lesson.exam.points.map((text) => <li key={text}><Rich>{text}</Rich></li>)}</ol>

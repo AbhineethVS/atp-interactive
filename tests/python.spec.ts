@@ -14,7 +14,8 @@ test.beforeAll(async () => {
 
 const tidy = (text: string) => text.split('\n').map((line) => line.trimEnd()).join('\n').trimEnd();
 
-function run(code: string, input = '') {
+function run(code: string, input = '', files: Record<string, string> = {}) {
+  for (const [name, text] of Object.entries(files)) python.FS.writeFile(name, text);
   const lines = input.split('\n');
   const printed: string[] = [];
   python.setStdin({ stdin: () => lines.shift() ?? null, isatty: false });
@@ -49,7 +50,8 @@ test('every coding exercise can be solved', () => {
     expect(answers[lesson.id], lesson.id).toBeTruthy();
     expect(lesson.shows, lesson.id).toBe(lesson.cases[0].expected);
     for (const { input, expected } of lesson.cases) {
-      expect(run(answers[lesson.id].replace(/input\(".*?"\)/, 'input()'), input), lesson.id).toBe(expected);
+      const answer = answers[lesson.id].replace(/input\(".*?"\)/, 'input()');
+      expect(lesson.file ? run(lesson.file.main, input, { [lesson.file.name]: answer }) : run(answer, input, lesson.files), lesson.id).toBe(expected);
       expect(lesson.advise?.(answers[lesson.id], expected, expected), lesson.id).toBeUndefined();
     }
   }

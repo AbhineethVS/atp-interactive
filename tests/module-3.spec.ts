@@ -60,7 +60,7 @@ test('the course page opens one drop-down at a time', async ({ page }) => {
   await page.getByText('Loops, functions & recursion').click();
   await expect(page.locator('.topic').filter({ visible: true })).toHaveCount(topicsOf(3).length);
   await expect(link).toBeHidden();
-  await page.getByText('Recursion', { exact: true }).click();
+  await page.getByText('Recursion', { exact: true }).filter({ visible: true }).click();
   await link.click();
   await expect(page.getByRole('heading', { name: 'The pile of calls' })).toBeVisible();
   await button(page, 'All exercises').click();

@@ -335,6 +335,7 @@ const data: Lesson[] = [
     learned: ['`for n in numbers:` goes through a list, one item at a time.', 'Start with the first item, not with 0.', '`input().split()` cuts a line of text into parts.'],
     quiz: [
       {
+        local: true,
         ask: 'How do you change this to find the **smallest**?',
         options: [
           { text: 'Change `>` to `<`', why: 'Yes. Then we remember any smaller number.', right: true },
@@ -427,6 +428,7 @@ const data: Lesson[] = [
     learned: ['`book[name]` gives an error if the name is not there. `book.get(name, ...)` does not.', '`name in book` checks if a key is there.', '`book.pop(name)` removes a person.', '`book.items()` gives every pair, so you can print the whole book in a loop.'],
     quiz: [
       {
+        local: true,
         ask: 'What does `book["Asha"] = 500` do now?',
         options: [
           { text: 'Adds a second Asha', why: 'A key can appear only once.' },
@@ -837,6 +839,7 @@ const recursion: Lesson[] = [
     learned: ['The base case is `b == 0`. Then a is the answer.', 'Each call makes b smaller by 1, so it must reach 0.', 'Multiplying works in the same way: `a * b` is `a + a * (b - 1)`.'],
     quiz: [
       {
+        local: true,
         ask: 'How many calls does `add(10, 4)` make in total?',
         options: [
           { text: '4', why: 'Close. Do not forget the last call, where b is 0.' },

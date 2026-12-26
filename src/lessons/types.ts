@@ -3,7 +3,8 @@ import type { Ask } from '../step-player';
 // Text in `backticks` is shown as code, and text in **stars** is shown as bold.
 
 export type PythonCase = { input?: string; expected: string };
-export type Question = { ask: string; code?: string; options: { text: string; why: string; right?: true }[] };
+/** `local` marks a question that only makes sense inside its own lesson. */
+export type Question = { ask: string; local?: true; code?: string; options: { text: string; why: string; right?: true }[] };
 
 type Base = {
   id: string;
@@ -14,6 +15,8 @@ type Base = {
   concept: string;
   intro: string[];
   example?: string;
+  /** Shown above the example instead of “Example”, like a file name. */
+  exampleTitle?: string;
   /** What the example prints. */
   exampleShows?: string;
   task: string[];
@@ -31,6 +34,10 @@ export type CodeLesson = Base & {
   sampleInput?: string;
   /** Python packages to load first. */
   packages?: string[];
+  /** Other Python files that the code can import. */
+  files?: Record<string, string>;
+  /** Set when the student writes a module. `main` is the program that imports it. */
+  file?: { name: string; main: string };
   /** Advice for a mistake that is specific to this exercise. */
   advise?: (code: string, output: string, expected: string) => string | undefined;
 };
@@ -134,8 +141,14 @@ export type SceneLesson = Base & {
   };
 };
 
+export type DeckLesson = Base & { kind: 'cards'; cards: { front: string; back: string }[] };
+/** Questions taken from the lessons of one module. */
+export type MixLesson = Base & { kind: 'mix'; from: number; count: number };
+/** A practice paper. Each question has one or two choices, and each choice is a list of lessons whose exam questions it uses. */
+export type PaperLesson = Base & { kind: 'paper'; parts: { title: string; note: string; questions: string[][][] }[] };
+
 export type PlainLesson = Base & {
   kind: 'greedy' | 'keys' | 'trip' | 'guess' | 'backwards' | 'towers' | 'maze' | 'computer' | 'six-steps' | 'bits' | 'shapes' | 'lock' | 'merge' | 'coupons' | 'hats' | 'darts';
 };
 
-export type Lesson = CodeLesson | SortLesson | ExpressionLesson | TraceLesson | FlowLesson | BuildLesson | SceneLesson | PlainLesson;
+export type Lesson = CodeLesson | SortLesson | ExpressionLesson | TraceLesson | FlowLesson | BuildLesson | SceneLesson | DeckLesson | MixLesson | PaperLesson | PlainLesson;

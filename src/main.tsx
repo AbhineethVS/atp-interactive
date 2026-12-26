@@ -1,7 +1,9 @@
 import { createRoot } from 'react-dom/client';
 import { useEffect, useState } from 'react';
 import { Check } from 'pixelarticons/react/Check.js';
+import { BookOpen } from 'pixelarticons/react/BookOpen.js';
 import { ChevronDown } from 'pixelarticons/react/ChevronDown.js';
+import { TestTube } from 'pixelarticons/react/TestTube.js';
 import '@fontsource/mulish/latin-500.css';
 import '@fontsource/mulish/latin-700.css';
 import '@fontsource/mulish/latin-800.css';
@@ -76,7 +78,7 @@ function Course({ progress }: { progress: Progress }) {
           return (
             <details className="chapter" key={module.number} open={current?.module === module.number}>
               <summary>
-                <span className="chapter-number" aria-hidden="true">{module.mark}</span>
+                <span className="chapter-number" aria-hidden="true">{module.mark === 'lab' ? <TestTube width={30} height={30} /> : module.mark === 'revision' ? <BookOpen width={30} height={30} /> : module.mark}</span>
                 <h2>{module.title}</h2>
                 <span className="count">{count(inModule)} of {inModule.length} complete</span>
                 <ChevronDown width={28} height={28} aria-hidden="true" />

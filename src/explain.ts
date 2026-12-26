@@ -52,7 +52,10 @@ export function explainError({ type, message, line }: PythonError, script: strin
     const tool = message.match(/attribute '(.+?)'/)?.[1] ?? '';
     return { what: `The \`math\` module has no tool called \`${tool}\`.`, fix: 'Check the spelling. The square root is `math.sqrt()`' };
   }
+  if (type === 'ImportError') return { what: 'That name is not in the module.', fix: 'Check the spelling, with capital and small letters.' };
   if (type === 'AttributeError') {
+    const [, file, missing] = message.match(/^module '(.+?)' has no attribute '(.+?)'/) ?? [];
+    if (file) return { what: `The module \`${file}\` has nothing called \`${missing}\`.`, fix: `Check the spelling. If you wrote the module yourself, it needs \`def ${missing}\`` };
     const [, thing, tool] = message.match(/^'(.+?)' object has no attribute '(.+?)'/) ?? [];
     if (thing === 'list') return { what: `A list has no tool called \`${tool}\`.`, fix: 'Check the spelling. To add an item to a list, use `append()`' };
     if (thing) return { what: `\`${tool}\` does not work here.`, fix: 'Check the spelling, and check what comes before the dot.' };

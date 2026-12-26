@@ -8,7 +8,7 @@ function useFollow() {
   const last = useRef<Element | null>(null);
   useEffect(() => {
     const box = picture.current!;
-    const current = box.querySelector('li[aria-current], .shape.now, .shape.next, li.next, .tree .now');
+    const current = box.querySelector('li[aria-current], .shape.now, .shape.next, li.next, .tree .now, .cells.newest');
     const moved = current !== last.current && last.current !== null;
     last.current = current;
     if (!current || !moved) return;
@@ -19,8 +19,8 @@ function useFollow() {
     const area = box.getBoundingClientRect();
     const player = box.closest('.workspace')!.querySelector('.player')!.getBoundingClientRect();
     const [first, end] = inside ? [area.top, area.bottom] : [Math.max(area.top, 0), Math.min(area.bottom, player.top)];
-    const space = 44;
-    const by = bottom + space > end ? bottom + space - end : top - space < first ? top - space - first : 0;
+    const space = 44 + (inside ? box.querySelector<HTMLElement>('.with-code .scene-rows')?.offsetHeight ?? 0 : 0);
+    const by = bottom + 44 > end ? bottom + 44 - end : top - space < first ? top - space - first : 0;
     if (by) (inside ? box : window).scrollBy({ top: by, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
   return picture;

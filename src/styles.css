@@ -176,9 +176,9 @@ main:focus, .workspace:focus { outline: none; }
 .chapters { display: grid; gap: 16px; padding-block: 48px 72px; }
 .course summary { display: flex; align-items: center; gap: 20px; list-style: none; }
 .course summary::-webkit-details-marker { display: none; }
-.course summary svg { color: var(--dim); }
-.course details[open] > summary svg { transform: scaleY(-1); }
-.course summary:hover svg { color: var(--foreground); }
+.course summary > svg { color: var(--dim); }
+.course details[open] > summary > svg { transform: scaleY(-1); }
+.course summary:hover > svg { color: var(--foreground); }
 .course summary:focus-visible { outline-offset: -3px; }
 .course .count { margin-left: auto; color: var(--dim); white-space: nowrap; }
 .chapter { border: 2px solid var(--line); background: var(--surface); }

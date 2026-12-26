@@ -194,6 +194,7 @@ const strategies: Lesson[] = [
         ],
       },
       {
+        local: true,
         ask: 'What is the fewest moves for 4 disks?',
         options: [
           { text: '8', why: 'Use the formula 2ⁿ − 1. For 4 disks, 2⁴ is 16.' },
@@ -305,6 +306,7 @@ const process: Lesson[] = [
         ],
       },
       {
+        local: true,
         ask: 'What is the correct order?',
         options: [
           { text: 'Decode, fetch, execute, store', why: 'The CPU cannot understand an instruction before it gets it.' },

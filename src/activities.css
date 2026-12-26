@@ -68,9 +68,18 @@
 
 /* An algorithm with its code, lists, calls or tree */
 .scene { align-self: center; display: grid; gap: 28px; }
-.scene.with-code { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }
+.scene.with-code { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 18px 28px; align-items: start; }
+.scene.with-stack { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.scene-rows { min-width: 0; display: grid; gap: 18px; }
+/* The values and the list stay in view while the code below it scrolls. */
+.with-code .scene-rows { position: sticky; z-index: 1; top: -20px; grid-column: 1 / -1; padding-block: 6px; background: var(--editor); }
+.with-code .scene-rows ~ .scene-side { position: sticky; top: 64px; }
+.levels { gap: 8px; }
+.levels .cells { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: center; }
+.levels h3 { margin: 0; }
+.tree-box { overflow-x: auto; }
 .scene .pseudocode { font-size: 16px; }
-.scene .pseudocode li { gap: 12px; padding-inline: 8px 4px; }
+.scene .pseudocode li { gap: 12px; padding: 3px 4px 3px 8px; }
 .scene-side { min-width: 0; display: grid; gap: 18px; }
 .scene h3 { margin-bottom: 6px; color: var(--muted); font-size: 16px; font-weight: 700; }
 .cells ol { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -88,7 +97,7 @@
 .stack li span { color: var(--muted); }
 .stack li.now { border-color: var(--yellow); background: #0b3a73; }
 .stack li.good, .stack li.done { border-color: var(--green); }
-.tree { width: 100%; max-height: 340px; }
+.tree { display: block; width: 100%; max-height: 340px; }
 .tree line { stroke: #47639a; stroke-width: 2; }
 .tree rect { fill: var(--background); stroke: #64748b; stroke-width: 2; transition: fill .2s, stroke .2s; }
 .tree text { fill: #e2e8f0; font: 14px var(--mono); text-anchor: middle; dominant-baseline: central; }
@@ -103,6 +112,28 @@
 .scene .screen { display: flex; gap: 16px; padding: 8px 14px; background: var(--background); }
 .scene .screen span { color: var(--dim); }
 .scene .screen code { min-height: 1.5em; white-space: pre-wrap; }
+
+/* Revision */
+.deck { place-self: center; width: min(100%, 560px); perspective: 1200px; }
+.flashcard { min-height: 230px; display: grid; place-items: center; padding: 28px 32px; border: 3px solid var(--yellow); background: var(--background); font-size: 22px; font-weight: 700; line-height: 1.45; text-align: center; }
+.flashcard.turned { border-color: var(--green); font-size: 19px; font-weight: 500; animation: turn .3s ease-out; }
+.flashcard.finished { border-color: var(--green); font: 700 40px/1.2 var(--pixel); }
+.flashcard code { padding: 1px 6px; background: #1e2a44; color: #bae6fd; }
+@keyframes turn { from { transform: rotateX(-80deg); } }
+.sheet { grid-template-rows: auto minmax(0, 1fr) auto; }
+.sheet-body { overflow-y: auto; padding-bottom: 24px; background: var(--background); scrollbar-color: var(--gutter) transparent; }
+.sheet-body:focus { outline: none; }
+.sheet > .toolbar { border-top: 2px solid var(--bar); padding-block: 9px; }
+.sheet .result { margin: 0; font: 700 64px/1 var(--pixel); color: var(--yellow); }
+.link { color: #7dd3fc; text-decoration: underline; text-underline-offset: 3px; }
+.part h2 { margin: 0 0 8px; }
+.exam-question { margin-top: 24px; padding-top: 20px; border-top: 2px solid var(--line); }
+.exam-question .asked { display: grid; grid-template-columns: minmax(34px, auto) minmax(0, 1fr) auto; gap: 8px; }
+.exam-question .marks { color: var(--dim); white-space: nowrap; }
+.ticks { display: grid; gap: 4px; padding-bottom: 16px; }
+.ticks label { display: flex; gap: 12px; padding: 6px 0; cursor: pointer; }
+.ticks input { flex-shrink: 0; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--green); }
+.result-note { margin-top: 12px; }
 
 /* Brute force: a lock with two dials */
 .padlock { place-self: center; display: grid; justify-items: center; }
@@ -323,7 +354,12 @@ button.coin:focus-visible { box-shadow: inset 0 0 0 6px #fff; }
   .trace table { font-size: 14px; }
   .trace th, .trace td { padding-block: 0; }
   .trace .screen { padding-block: 3px; font-size: 14px; }
-  .scene, .scene-side { gap: 8px; }
+  .scene, .scene.with-code, .scene-side, .scene-rows { gap: 8px; }
+  .with-code .scene-rows { top: -10px; padding-block: 2px; }
+  .with-code .scene-rows ~ .scene-side { top: 50px; gap: 4px; }
+  .scene .pseudocode { font-size: 15px; }
+  .scene .pseudocode li { padding-block: 0; }
+  .levels { gap: 4px; }
   .padlock svg { width: 90px; }
   .dials { padding: 8px 14px; }
   .dial { gap: 4px; }
@@ -403,8 +439,10 @@ button.coin:focus-visible { box-shadow: inset 0 0 0 6px #fff; }
 @media (max-width: 560px) {
   .picture, .player-body { padding-inline: 16px; }
   .trace { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .scene.with-code { grid-template-columns: minmax(0, 1fr); }
-  .scene { gap: 12px; }
+  .scene.with-code { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .scene, .scene-rows { gap: 12px; }
+  .levels .cells { grid-template-columns: minmax(0, 1fr); }
+  .levels h3 { font-size: 14px; }
   .scene-side { gap: 10px; }
   .cell { min-width: 34px; min-height: 36px; padding-inline: 5px; font-size: 15px; }
   .cells ol { gap: 4px; }

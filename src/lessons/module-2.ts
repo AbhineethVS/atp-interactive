@@ -119,6 +119,7 @@ const pseudocode: Lesson[] = [
         ],
       },
       {
+        local: true,
         ask: 'What does our algorithm print for 5 and 5?',
         options: [
           { text: 'Nothing', why: '`5 > 5` is not true, but `ELSE` catches everything that is not true.' },
@@ -156,6 +157,7 @@ const pseudocode: Lesson[] = [
     learned: ['`ELSE IF` adds more paths.', 'Only the first true one runs.', 'So the order matters. Put the hardest check first.'],
     quiz: [
       {
+        local: true,
         ask: 'We swap the checks, so `mark >= 75` comes first. What does a mark of 95 get?',
         options: [
           { text: 'A', why: 'We stop at the first check that is true. Is 95 more than 75?' },
@@ -272,6 +274,7 @@ const pseudocode: Lesson[] = [
     learned: ['`WHILE` checks first, then runs. So it may run zero times.', 'This is called an **entry-controlled** loop.', 'Something inside the loop must change, or it will never stop.'],
     quiz: [
       {
+        local: true,
         ask: 'We forget the line `SET n = n - 1`. What happens?',
         options: [
           { text: 'It prints 3 forever', why: 'Yes. `n` stays 3, so `n > 0` is always true. This is an infinite loop.', right: true },
@@ -403,6 +406,7 @@ const pseudocode: Lesson[] = [
     learned: ['Start with the input, then the work, then the output.', 'Use `AND` when two things must both be true.', 'Once a is ruled out, you only need to compare b and c.'],
     quiz: [
       {
+        local: true,
         ask: 'How do you change this to find the **largest** of three?',
         options: [
           { text: 'Change every `<` to `>`', why: 'Yes. Everything else stays the same.', right: true },
@@ -452,6 +456,7 @@ const pseudocode: Lesson[] = [
         ],
       },
       {
+        local: true,
         ask: 'We move `PRINT fact` inside the loop. What changes?',
         options: [
           { text: 'It prints a number in every round', why: 'Yes. For n = 3, it prints 1, 2 and 6.', right: true },
@@ -540,6 +545,7 @@ const pseudocode: Lesson[] = [
     learned: ['When you do not know how many values will come, use `WHILE` and a special stop value.', 'Read once before the loop, and once more at the end of each round.', 'If the user types 0 first, `count` is 0, and you cannot divide by 0. A careful answer checks `IF count > 0` before dividing.'],
     quiz: [
       {
+        local: true,
         ask: 'We forget the `INPUT age` inside the loop. What happens?',
         options: [
           { text: 'The loop never stops', why: 'Yes. `age` never changes, so it never becomes 0.', right: true },
@@ -547,6 +553,7 @@ const pseudocode: Lesson[] = [
         ],
       },
       {
+        local: true,
         ask: 'The user types 18, 20, 0. What is printed?',
         options: [
           { text: '19', why: 'Yes. The total is 38 and the count is 2, so 38 / 2 = 19.', right: true },
@@ -688,6 +695,7 @@ const flowcharts: Lesson[] = [
         ],
       },
       {
+        local: true,
         ask: 'How much does a 12-year-old pay?',
         options: [
           { text: '10 rupees', why: 'Read the question in the diamond again. Is 12 less than 12?' },
@@ -744,6 +752,7 @@ const flowcharts: Lesson[] = [
     learned: ['A loop is an arrow that goes back to an earlier shape.', 'A diamond decides when to leave the loop.', 'Something must change in each round, like `i = i + 1`. Without it, the loop never ends.'],
     quiz: [
       {
+        local: true,
         ask: 'What happens if we remove the box `i = i + 1`?',
         options: [
           { text: 'The loop never ends', why: 'Yes. `i` stays 1, so the answer in the diamond is always Yes.', right: true },
@@ -946,6 +955,7 @@ const flowcharts: Lesson[] = [
     learned: ['A hexagon is a `FOR` loop. It sets the start, the end, and does the counting.', 'After each round, the arrow goes back to the hexagon.', 'You can put a diamond inside a loop.'],
     quiz: [
       {
+        local: true,
         ask: 'The answer to “x > largest ?” is No. Where do we go?',
         options: [
           { text: 'To Stop', why: 'There may be more numbers to look at.' },
@@ -953,6 +963,7 @@ const flowcharts: Lesson[] = [
         ],
       },
       {
+        local: true,
         ask: 'Why is there no `i = i + 1` box?',
         options: [
           { text: 'The hexagon does the counting', why: 'Yes. If you use a diamond for the loop instead, you do need that box.', right: true },

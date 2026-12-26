@@ -2,7 +2,7 @@ import type { SceneLesson, SceneStep } from '../lessons';
 import { QuickCheckButton } from '../quick-check';
 import { Choice, CodeLine, Stage } from '../stage';
 import { StepPlayer } from '../step-player';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 /** Plays an algorithm one step at a time, with its code, lists, calls or tree. */
 export function SceneActivity({ lesson, onPass }: { lesson: SceneLesson; onPass: () => void }) {
@@ -34,7 +34,8 @@ export function SceneActivity({ lesson, onPass }: { lesson: SceneLesson; onPass:
       title={title}
       options={runs.length > 1 && <Choice label={label} values={names} value={names[index]} onChange={(name) => choose(names.indexOf(name))} />}
       picture={(
-        <div className={code ? 'scene with-code' : 'scene'}>
+        <div className={!code ? 'scene' : step.stack.length ? 'scene with-code with-stack' : 'scene with-code'}>
+          {step.rows.length > 0 && <Rows rows={step.rows} levels={steps[steps.length - 1].rows.length > 3} />}
           {code && <ol className="pseudocode">{code.split('\n').map((text, i) => <li key={i} aria-current={i === step.line ? 'step' : undefined}><CodeLine>{text}</CodeLine></li>)}</ol>}
           <Scene step={step} steps={steps} />
         </div>
@@ -51,17 +52,12 @@ export function SceneActivity({ lesson, onPass }: { lesson: SceneLesson; onPass:
   );
 }
 
-function Scene({ step: { rows, stack, tree, values, output }, steps }: { step: SceneStep; steps: SceneStep[] }) {
-  // Everything that shows up later has its place from the start, so the picture does not jump.
-  const names = [...new Set(steps.flatMap((step) => Object.keys(step.values)))];
-  const prints = steps.some((step) => step.output.length);
-  const calls = steps.some((step) => step.stack.length);
-  const grown = steps[steps.length - 1].tree;
+/** Lists of squares. With `levels`, each new line is one more level of the same list. */
+function Rows({ rows, levels }: { rows: SceneStep['rows']; levels: boolean }) {
   return (
-    <div className="scene-side">
-      {tree.length > 0 && <Tree nodes={tree} all={grown.length > tree.length ? grown : tree} />}
+    <div className={levels ? 'scene-rows levels' : 'scene-rows'}>
       {rows.map(({ label, boxes }, i) => (
-        <div className="cells" key={i}>
+        <div className={levels && i === rows.length - 1 ? 'cells newest' : 'cells'} key={i}>
           {label && <h3>{label}</h3>}
           <ol>
             {boxes.map(({ text, tone = '', above, below, gap }, k) => (
@@ -74,6 +70,20 @@ function Scene({ step: { rows, stack, tree, values, output }, steps }: { step: S
           </ol>
         </div>
       ))}
+    </div>
+  );
+}
+
+function Scene({ step: { stack, tree, values, output }, steps }: { step: SceneStep; steps: SceneStep[] }) {
+  // Everything that shows up later has its place from the start, so the picture does not jump.
+  const names = [...new Set(steps.flatMap((step) => Object.keys(step.values)))];
+  const prints = steps.some((step) => step.output.length);
+  const calls = steps.some((step) => step.stack.length);
+  if (!tree.length && !calls && !names.length && !prints) return null;
+  const grown = steps[steps.length - 1].tree;
+  return (
+    <div className="scene-side">
+      {tree.length > 0 && <Tree nodes={tree} all={grown.length > tree.length ? grown : tree} />}
       {calls && (
         <div className="stack">
           <h3>Waiting calls</h3>
@@ -90,10 +100,19 @@ function Scene({ step: { rows, stack, tree, values, output }, steps }: { step: S
 function Tree({ nodes, all }: { nodes: SceneStep['tree']; all: SceneStep['tree'] }) {
   const [width, height] = [Math.max(...all.map(({ x }) => x)) + 40, Math.max(...all.map(({ y }) => y)) + 20];
   const left = Math.min(...all.map(({ x }) => x)) - 40;
+  const box = useRef<HTMLDivElement>(null);
+  // On a phone a big tree scrolls sideways, so keep the current call in the middle.
+  useEffect(() => {
+    const now = box.current!.querySelector('.now')?.getBoundingClientRect();
+    const area = box.current!.getBoundingClientRect();
+    if (now) box.current!.scrollLeft += now.left + now.width / 2 - area.left - area.width / 2;
+  }, [nodes]);
   return (
-    <svg className="tree" viewBox={`${left} -20 ${width - left} ${height + 20}`} role="img" aria-label={`Tree of calls: ${nodes.map(({ text }) => text).join(', ')}`}>
+    <div className="tree-box" ref={box}>
+    <svg className="tree" style={{ minWidth: (width - left) * .8 }} viewBox={`${left} -20 ${width - left} ${height + 20}`} role="img" aria-label={`Tree of calls: ${nodes.map(({ text }) => text).join(', ')}`}>
       {nodes.map(({ from, x, y }, i) => from !== undefined && <line key={i} x1={nodes[from].x} y1={nodes[from].y + 15} x2={x} y2={y - 15} />)}
       {nodes.map(({ text, x, y, tone = '' }, i) => <g key={i} className={tone} transform={`translate(${x} ${y})`}><rect x="-38" y="-15" width="76" height="30" /><text>{text}</text></g>)}
     </svg>
+    </div>
   );
 }

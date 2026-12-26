@@ -81,7 +81,7 @@ export function CodeActivity({ lesson, draft, onDraft, onPass }: Props) {
 
   function execute(mode: Result['mode']) {
     setResult(null);
-    run({ mode, script: draft, cases: mode === 'run' ? [{ ...lesson.cases[0], input }] : lesson.cases });
+    run({ mode, script: draft, files: lesson.files, file: lesson.file, cases: mode === 'run' ? [{ ...lesson.cases[0], input }] : lesson.cases });
   }
 
   function reset() {
@@ -91,7 +91,7 @@ export function CodeActivity({ lesson, draft, onDraft, onPass }: Props) {
   return (
     <section className="workspace" aria-label="Python workspace" id="activity" tabIndex={-1} style={{ '--top': `${top}%` } as CSSProperties}>
       <div className="editor">
-        <div className="tabs"><span><Code width={20} height={20} aria-hidden="true" /> script.py</span></div>
+        <div className="tabs"><span><Code width={20} height={20} aria-hidden="true" /> {lesson.file?.name ?? 'script.py'}</span></div>
         <div className="editor-body">
           <CodeMirror
             value={draft}
