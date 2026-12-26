@@ -173,6 +173,16 @@ main:focus, .workspace:focus { outline: none; }
 .hero { padding-block: clamp(48px, 9vh, 88px); background: var(--editor); border-bottom: 2px solid var(--line); }
 .hero h1 { font: 700 clamp(42px, 7vw, 88px)/1 var(--pixel); text-shadow: 5px 5px var(--background); }
 .hero p { max-width: 44ch; margin-block: 24px 28px; font-size: 20px; font-weight: 700; }
+.hero .shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); align-items: end; gap: 48px; }
+.sorting-bars { --block: 18px; --row: 22px; position: relative; height: 264px; padding: 0; border: 0; background: none; }
+.sorting-bars span { position: absolute; bottom: 0; width: calc(100% / 12 - 6px); background: repeating-linear-gradient(to top, #0c8ce9 0 var(--block), transparent var(--block) var(--row)); transition: left .13s linear; }
+.sorting-bars span.active { background: repeating-linear-gradient(to top, var(--yellow) 0 var(--block), transparent var(--block) var(--row)); }
+.sorting-bars.sorted span { background: repeating-linear-gradient(to top, var(--green) 0 var(--block), transparent var(--block) var(--row)); }
+.burst { position: fixed; z-index: 4; right: 90px; bottom: 50px; pointer-events: none; }
+.burst i { position: absolute; width: 10px; height: 10px; background: var(--yellow); opacity: 0; animation: burst .9s cubic-bezier(.15, .7, .4, 1); }
+.burst i:nth-child(3n) { background: var(--green); }
+.burst i:nth-child(3n + 1) { background: var(--blue); }
+@keyframes burst { from { opacity: 1; } 60% { opacity: 1; } to { opacity: 0; transform: translate(var(--x), var(--y)); } }
 .chapters { display: grid; gap: 16px; padding-block: 48px 72px; }
 .course summary { display: flex; align-items: center; gap: 20px; list-style: none; }
 .course summary::-webkit-details-marker { display: none; }
@@ -196,6 +206,8 @@ main:focus, .workspace:focus { outline: none; }
 .topic .button { width: 130px; }
 
 @media (max-width: 1000px) {
+  .hero .shell { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .sorting-bars { --block: 8px; --row: 11px; height: 132px; }
   .site-header { gap: 16px; }
   .progress-track { width: 110px; }
 }

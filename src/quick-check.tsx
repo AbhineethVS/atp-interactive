@@ -6,13 +6,15 @@ import { Rich } from './rich';
 
 export function QuickCheck({ question, onPick }: { question: Question; onPick?: (right: boolean) => void }) {
   const [picked, setPicked] = useState<number | null>(null);
-  const choice = picked === null ? undefined : question.options[picked];
+  // A new order each time, so nobody learns the position instead of the answer.
+  const [options] = useState(() => question.options.map((option) => ({ option, place: Math.random() })).sort((a, b) => a.place - b.place).map(({ option }) => option));
+  const choice = picked === null ? undefined : options[picked];
   return (
     <div className="question" role="group" aria-label={question.ask.replaceAll('`', '')}>
       <p><strong><Rich>{question.ask}</Rich></strong></p>
       {question.code && <div className="code-block"><pre><code>{question.code}</code></pre></div>}
       <div className="options">
-        {question.options.map(({ text, right }, i) => (
+        {options.map(({ text, right }, i) => (
           <button
             type="button"
             key={text}

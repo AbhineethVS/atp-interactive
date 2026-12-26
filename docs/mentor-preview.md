@@ -4,7 +4,7 @@
 
 ## What it contains
 
-Someone opens the link, sees the four modules, and can begin immediately. Modules 1 and 2 are complete.
+Someone opens the link, sees the four modules, the lab, and the revision section, and can begin immediately. Everything is open; nothing is locked.
 
 | Lessons | What the student does |
 | --- | --- |
@@ -13,9 +13,12 @@ Someone opens the link, sees the four modules, and can begin immediately. Module
 | 11 to 21. Python basics | Writes seven short programs, sorts values by type, works out expressions, and fills in bits |
 | 22 to 35. Pseudocode | Runs nine small programs by hand, picks the right loop, and writes four programs from pieces |
 | 36 to 41. Flowcharts | Learns the shapes, follows two flowcharts, and draws three |
-| 42. Greedy | Plans a day where greedy works, then finds coins where it does not |
+| 42 to 70. Loops, functions and recursion | Steps through Python line by line, watches lists and dictionaries change, and follows the pile of calls |
+| 71 to 92. Smart ways to solve problems | Opens a padlock, merges and sorts lists, fills tables, tries greedy choices, and runs random experiments |
+| 93 to 110. Lab | Writes the 18 programs from the syllabus |
+| 111 to 120. Revision | Goes through flashcards, mixed questions, and two practice papers |
 
-Every lesson ends with what they learned, a quick check, and an exam-style question with a model answer. Drafts and completed lessons are kept in the same browser.
+Every lesson in the modules and the lab ends with what they learned, a quick check, and an exam-style question with a model answer. Drafts and completed lessons are kept in the same browser.
 
 ## How it works
 
@@ -39,4 +42,4 @@ Every lesson ends with what they learned, a quick check, and an exam-style quest
 3. Could you explain the idea to a friend after the lesson?
 4. For mentors: is the balance of theory, tracing, and code right for the exam and the lab?
 
-**Decision after review:** Fix whatever confused people, then build the next module.
+**Decision after review:** Fix whatever confused people before sharing it more widely.

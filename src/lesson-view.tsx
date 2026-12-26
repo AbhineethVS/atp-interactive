@@ -29,6 +29,7 @@ import { TripActivity } from './activities/trip';
 import { lessonLink, lessons, modules, type Lesson, type PlainLesson } from './lessons';
 import { QuickCheck } from './quick-check';
 import { Rich } from './rich';
+import { Burst } from './sorting-bars';
 import { Splitter } from './splitter';
 
 // The editor is large, so lessons without code do not load it.
@@ -90,6 +91,7 @@ function Activity({ lesson, draft, onDraft, onPass }: Omit<Props, 'completed'>) 
 
 export function LessonView({ lesson, completed, draft, onDraft, onPass }: Props) {
   const [left, setLeft] = useState(50);
+  const [wasCompleted] = useState(completed);
   const index = lessons.indexOf(lesson);
   const next = lessons[index + 1];
   const previous = lessons[index - 1];
@@ -191,6 +193,7 @@ export function LessonView({ lesson, completed, draft, onDraft, onPass }: Props)
             ? <a className="button wide yellow" href={next ? lessonLink(next.id) : '#/'}>{next ? 'Next' : 'Finish'}</a>
             : <button className="button wide" disabled title="Finish the activity to continue">{next ? 'Next' : 'Finish'}</button>}
         </div>
+        {completed && !wasCompleted && <Burst />}
       </footer>
     </main>
   );

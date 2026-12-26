@@ -16,9 +16,9 @@ test('keep drafts and progress after a refresh', async ({ page }) => {
   await expect(page.getByText('Correct! Well done.')).toBeVisible();
   await page.getByRole('button', { name: 'Quick check' }).click();
   const question = page.getByRole('group', { name: /Good night/ });
-  await question.getByRole('button', { name: 'print(Good night)' }).click();
+  await question.getByRole('button', { name: 'print(Good night)', exact: true }).click();
   await expect(question.getByRole('status')).toContainText('quotes are missing');
-  await question.getByRole('button', { name: 'print("Good night")' }).first().click();
+  await question.getByRole('button', { name: 'print("Good night")', exact: true }).click();
   await expect(question.getByRole('status')).toContainText('Yes.');
   await page.reload();
   await expect(editor(page)).toContainText('print("Hello")');

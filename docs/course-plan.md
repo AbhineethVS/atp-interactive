@@ -2,7 +2,7 @@
 
 [Back to the plan](../README.md)
 
-The KTU B.Tech 2024 syllabus for **UCEST105: Algorithmic Thinking with Python** is the source for coverage. Lessons follow the syllabus order and use plain titles. Modules 1 and 2 are built. Module 4 has one trial lesson. The rest of the coverage below is planned.
+The KTU B.Tech 2024 syllabus for **UCEST105: Algorithmic Thinking with Python** is the source for coverage. Lessons follow the syllabus order and use plain titles. Everything below is built.
 
 ## Module 1: Problem solving & Python basics
 
@@ -23,28 +23,36 @@ Every program and flowchart runs for real, one line or shape at a time, with a s
 
 ## Module 3: Loops, functions & recursion
 
-- Move from paper algorithms to `if`/`elif`/`else`, `for` with `range`, and `while`. Practice conditions, accumulation, and spotting an off-by-one error.
-- Choose Python data structures by what they do: strings, lists, tuples, sets, and dictionaries; include NumPy arrays as their own lesson. Make the differences visible with a short input/output example.
-- Decompose a problem into functions, test each part, and cover more than one return value. Use the top three values in a list and merge sort to show which work belongs in each part.
-- Trace base cases, progress toward them, and call-stack unwinding. Use the syllabus examples of factorial, Fibonacci, GCD, addition, and digit sum. Include a broken stopping condition the student can fix.
+Built, 29 lessons.
 
-**Checkpoint:** Use functions to build part of the Club Registration Desk, and explain one recursive trace separately. The project doesn't need recursion just to tick a box.
+- **Choices and loops in Python:** `if`, `elif`, `range`, `for`, `while`, `break`, `continue` and `pass`, and loops inside loops.
+- **Collections:** lists and slicing, strings and palindromes, dictionaries, tuples, sets, and NumPy arrays.
+- **Decomposition and functions:** breaking up a big job, why we use modules, parameters and `return`, and returning more than one value.
+- **Recursion:** the base case, the call stack, circularity, digit sum, addition, GCD, the Fibonacci tree, and recursion compared with a loop.
 
 ## Module 4: Smart ways to solve problems
 
-- **Brute force:** Enumerate possible combinations in a small fictional color puzzle.
-- **Divide and conquer:** Split and merge small lists; discuss when splitting works well and when it adds overhead.
-- **Dynamic programming:** Compare a Fibonacci call tree with a table that reuses answers.
-- **Greedy:** Pick the shortest tasks to fit as many as possible under a time limit. Compare a local choice with looking at combinations, and show that a greedy rule doesn't solve every problem.
-- **Randomized approaches:** Repeat a small coupon-collector or hat-check simulation, compare trials, and explain why outcomes vary while the average can settle.
+Built, 22 lessons.
 
-**Checkpoint:** Match a method to a scenario and explain the choice. This module is introductory and diagrammatic/algorithmic in the syllabus. Keep formal analysis and long implementations out of the required path.
+- **Brute force:** the padlock, guessing a password, and checking every pair.
+- **Divide and conquer:** the largest number by halves, merging, merge sort, binary search, and good and bad points.
+- **Dynamic programming:** repeated work, memoization, tabulation, climbing stairs, and a comparison with recursion.
+- **Greedy:** the day planner, coins, filling a bag, and when greedy fails.
+- **Randomized approaches:** coupon collector, hat check, estimating pi, and Python's `random` module.
 
-## Labs, theory, and revision
+The syllabus keeps this module introductory, so it uses pictures and steps, with no long programs.
 
-- **Lab practice:** Plan tasks for the syllabus's lab list: basics/types/arithmetic/strings, date formatting, NumPy array operations, comparisons and temperature conversion, nested patterns and primes, recursive factorial/addition/multiplication/GCD, triangle checks, Python modules/imports, and mobile-number validation. Date formatting and imports can fit into later practice; NumPy and multi-file imports need their own runtime checks before release.
-- **Theory and viva:** Put one focused prompt after a relevant activity. Ask for the idea in the student's own words, then show what a good answer should cover. Examples: why a loop terminates, why a flowchart branch is taken, or how a function is decomposed. Written work is self-checked, not graded by the app.
-- **Written exam practice:** Add original KTU-style 3-mark prompts and longer 9-mark questions by module, with a marking outline. Clearly label them as practice material, not official past papers.
+## Lab
+
+Built, 18 experiments, following the syllabus list. The student writes and submits Python for each. Experiments 16 and 17 use more than one file.
+
+## Revision
+
+Built, 10 exercises.
+
+- **Flashcards:** one deck for each module. Cards the student did not know come back at the end.
+- **Mixed questions:** ten questions from one module in a new order, with a list of lessons to look at again.
+- **Practice papers:** two papers with the exam pattern from the syllabus: Part A 8 × 3 marks, Part B 4 × 9 marks with a choice, 60 marks in total. Students mark their own answers. They are labelled as practice, not official papers.
 
 ## How to write a lesson
 

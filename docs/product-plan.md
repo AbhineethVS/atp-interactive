@@ -12,12 +12,12 @@ The launch audience is KTU first-years, including students who have never opened
 
 ### Course page — `/` · First build
 
-- A large title, one line about the course, and one main button: **Start learning**. On a return visit, the button reads **Continue learning** and opens the last lesson. The chapter list follows on the same page. No illustrations.
+- A large title, one line about the course, and one main button: **Start learning**. On a return visit, the button reads **Continue learning** and opens the last lesson. The chapter list follows on the same page. The only picture is a row of pixel bars that sort themselves once.
 
 ### Module list — on the course page · First build
 
-- The four syllabus modules in order, each with a title and one-line topic. The next suggested lesson gets the blue **Start** button; finished lessons say **Done**.
-- A long module groups its lessons under short topic headings. A module without lessons says **Coming later**; no fake locks, links that go nowhere, or progress totals that count unfinished content.
+- The four syllabus modules in order, then the lab and revision. Each is a drop-down with topics, and each topic is a drop-down with its exercises. All are closed on a first visit; later, the place where the student stopped is open.
+- The next suggested lesson gets the blue **Start** button; finished lessons say **Done**. No locks.
 
 ### Lesson — `#/learn/:lesson` · First build
 
@@ -47,7 +47,7 @@ The launch audience is KTU first-years, including students who have never opened
 
 The whole site follows the calm, full-window look of the Codédex lesson screen.
 
-- **No illustrations for now.** The pixel character comes from the heading font, icons, and buttons.
+- **Almost no illustrations.** The pixel character comes from the heading font, icons, buttons, the sorting bars, and a short burst of pixels when a lesson is finished.
 - **Palette:** Near-black background `#020617`, slate bars `#1E293B`, navy editor `#002451`, white text. Yellow `#FACC15` moves the student forward, blue `#0C8CE9` submits, lime `#A3E635` is success, and pink `#FDA4AF` is for errors. Pair every outcome with a text label.
 - **Type and shape:** Bitcount Single (square pixels) for titles and buttons, Mulish at 16 px for reading, JetBrains Mono for code. Buttons are notched plates that sink when pressed; panels are flat and meet edge to edge.
 - **Spacing:** 24 px inside desktop panels and 16 px on phones. No margins around the workspace, and no decorative badges or extra labels.

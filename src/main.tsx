@@ -11,6 +11,7 @@ import '@fontsource-variable/bitcount-single/full.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import { LessonView } from './lesson-view';
 import { lessonLink, lessons, moduleOf, modules, topicsOf, type Lesson } from './lessons';
+import { SortingBars } from './sorting-bars';
 import './styles.css';
 import './activities.css';
 
@@ -67,9 +68,12 @@ function Course({ progress }: { progress: Progress }) {
     <main className="course" id="main" tabIndex={-1}>
       <section className="hero">
         <div className="shell">
-          <h1>Algorithmic Thinking</h1>
-          <p>Learn to solve problems one small step at a time. No experience needed.</p>
-          <a className="button yellow large" href={lessonLink(last ?? lessons[0].id)}>{last ? 'Continue learning' : 'Start learning'}</a>
+          <div>
+            <h1>Algorithmic Thinking</h1>
+            <p>Learn to solve problems one small step at a time. No experience needed.</p>
+            <a className="button yellow large" href={lessonLink(last ?? lessons[0].id)}>{last ? 'Continue learning' : 'Start learning'}</a>
+          </div>
+          <SortingBars />
         </div>
       </section>
       <div className="shell chapters">
