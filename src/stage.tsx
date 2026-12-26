@@ -8,7 +8,7 @@ function useFollow() {
   const last = useRef<Element | null>(null);
   useEffect(() => {
     const box = picture.current!;
-    const current = box.querySelector('li[aria-current], .shape.now, .shape.next, li.next');
+    const current = box.querySelector('li[aria-current], .shape.now, .shape.next, li.next, .tree .now');
     const moved = current !== last.current && last.current !== null;
     last.current = current;
     if (!current || !moved) return;

@@ -77,7 +77,7 @@ export function CodeActivity({ lesson, draft, onDraft, onPass }: Props) {
   const { run, status, notice, retry, stop } = usePython((reply) => {
     setResult(reply);
     if (reply.mode === 'check' && !review(lesson, reply)) onPass();
-  });
+  }, lesson.packages);
 
   function execute(mode: Result['mode']) {
     setResult(null);

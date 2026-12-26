@@ -4,6 +4,7 @@ export const module4: Lesson[] = [
   {
     id: 'greedy-choices',
     module: 4,
+    topic: 'Greedy choices',
     kind: 'greedy',
     title: 'Pick the best one now',
     concept: 'The greedy approach',

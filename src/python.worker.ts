@@ -83,6 +83,7 @@ worker.onmessage = async ({ data }: MessageEvent<PythonRequest>) => {
       const url = new URL('pyodide.mjs', data.indexURL).href;
       const { loadPyodide }: { loadPyodide: typeof load } = await import(/* @vite-ignore */ url);
       python = await loadPyodide({ indexURL: data.indexURL });
+      if (data.packages.length) await python.loadPackage(data.packages, { messageCallback: () => {} });
       reply({ kind: 'ready' });
     } catch (issue) {
       console.error('Could not start Python:', issue);

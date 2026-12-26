@@ -1,9 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 import { lessons } from '../src/lessons';
 import { nextOperator, workOut } from '../src/python-order';
+import { answers } from './answers';
+import { button, says } from './play';
 
-const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: typeof name === 'string' });
-const says = (page: Page) => page.locator('.player-body, .terminal-body');
 
 test('every lesson is complete and has sound questions', () => {
   expect(new Set(lessons.map(({ id }) => id)).size).toBe(lessons.length);
@@ -20,16 +20,6 @@ test('every lesson is complete and has sound questions', () => {
     }
   }
 });
-
-const answers: Record<string, string> = {
-  'print-a-message': 'print("Hello")',
-  'use-variables': 'price = 10\nquantity = 3\nprint(price * quantity)',
-  'ask-for-a-number': 'n = int(input("Number? "))\nprint(n * 2)',
-  'print-many-things': 'day = 15\nmonth = 8\nyear = 1947\nprint(day, month, year, sep="-")',
-  'divide-and-remainder': 'm = int(input())\nprint(m // 60)\nprint(m % 60)',
-  'use-math-tools': 'import math\narea = int(input())\nprint(math.sqrt(area))',
-  'find-the-bug': 'a = int(input())\nb = int(input())\naverage = (a + b) / 2\nprint(average)',
-};
 
 const play: Record<string, (page: Page) => Promise<void>> = {
   'trial-and-error': async (page) => {

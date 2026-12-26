@@ -4,12 +4,13 @@ import type { PythonJob, PythonReply, PythonRequest } from './python-protocol';
 type Status = 'loading' | 'ready' | 'running' | 'unavailable';
 const runtimeURL = () => new URL(`${import.meta.env.BASE_URL}runtime/`, window.location.href).href;
 
-export function usePython(onResult: (result: Extract<PythonReply, { kind: 'result' }>) => void) {
+export function usePython(onResult: (result: Extract<PythonReply, { kind: 'result' }>) => void, packages: string[] = []) {
   const [status, setStatus] = useState<Status>('loading');
   const [notice, setNotice] = useState('');
   const active = useRef<Worker | null>(null);
   const ready = useRef(false);
   const timer = useRef<number | undefined>(undefined);
+  const needed = useRef(packages);
   const onResultRef = useRef(onResult);
   useEffect(() => { onResultRef.current = onResult; }, [onResult]);
 
@@ -44,7 +45,7 @@ export function usePython(onResult: (result: Extract<PythonReply, { kind: 'resul
       };
       worker.onerror = () => { if (worker === active.current) unavailable(); };
       timer.current = window.setTimeout(unavailable, 30_000);
-      worker.postMessage({ kind: 'load', indexURL: runtimeURL() } satisfies PythonRequest);
+      worker.postMessage({ kind: 'load', indexURL: runtimeURL(), packages: needed.current } satisfies PythonRequest);
     } catch {
       unavailable();
     }

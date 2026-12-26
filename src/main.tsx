@@ -1,13 +1,14 @@
 import { createRoot } from 'react-dom/client';
-import { Fragment, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Check } from 'pixelarticons/react/Check.js';
+import { ChevronDown } from 'pixelarticons/react/ChevronDown.js';
 import '@fontsource/mulish/latin-500.css';
 import '@fontsource/mulish/latin-700.css';
 import '@fontsource/mulish/latin-800.css';
 import '@fontsource-variable/bitcount-single/full.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import { LessonView } from './lesson-view';
-import { lessonLink, lessons, moduleOf, modules, type Lesson } from './lessons';
+import { lessonLink, lessons, moduleOf, modules, topicsOf, type Lesson } from './lessons';
 import './styles.css';
 import './activities.css';
 
@@ -42,7 +43,7 @@ function Header({ lesson, total }: { lesson?: Lesson; total: number }) {
       </a>
       {lesson && (
         <nav className="crumbs" aria-label="Breadcrumb">
-          <a href="#/">Module {lesson.module}</a><span aria-hidden="true">/</span><strong>{moduleOf(lesson).title}</strong>
+          <a href="#/">{moduleOf(lesson).label}</a><span aria-hidden="true">/</span><strong>{moduleOf(lesson).title}</strong>
         </nav>
       )}
       <div className="progress" role="progressbar" aria-label="Course progress" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
@@ -57,6 +58,9 @@ function Header({ lesson, total }: { lesson?: Lesson; total: number }) {
 function Course({ progress }: { progress: Progress }) {
   const { completed, last } = progress;
   const upNext = lessons.find(({ id }) => !completed.includes(id));
+  // Coming back opens the place where you stopped. Everything else stays closed.
+  const current = lessons.find(({ id }) => id === last);
+  const count = (list: readonly Lesson[]) => list.filter(({ id }) => completed.includes(id)).length;
   return (
     <main className="course" id="main" tabIndex={-1}>
       <section className="hero">
@@ -66,30 +70,31 @@ function Course({ progress }: { progress: Progress }) {
           <a className="button yellow large" href={lessonLink(last ?? lessons[0].id)}>{last ? 'Continue learning' : 'Start learning'}</a>
         </div>
       </section>
-      <ol className="shell chapters">
-        {modules.map(({ number, title, topic }) => {
-          const inModule = lessons.filter(({ module }) => module === number);
-          const done = inModule.filter(({ id }) => completed.includes(id)).length;
+      <div className="shell chapters">
+        {modules.map((module) => {
+          const inModule = lessons.filter((lesson) => lesson.module === module.number);
           return (
-            <li className={inModule.length ? 'chapter' : 'chapter planned'} key={number}>
-              <span className="chapter-number" aria-hidden="true">{number}</span>
-              <div className="chapter-head">
-                <h2>{title}</h2>
-                <span>{inModule.length ? `${done} of ${inModule.length} complete` : 'Coming later'}</span>
-              </div>
-              <div className="chapter-body">
-                <p>{topic}</p>
-                {inModule.length > 0 && <ol>{inModule.map((lesson, i) => (
-                  <Fragment key={lesson.id}>
-                    {lesson.topic && lesson.topic !== inModule[i - 1]?.topic && <li className="topic"><h3>{lesson.topic}</h3></li>}
-                    <Exercise lesson={lesson} done={completed.includes(lesson.id)} upNext={lesson === upNext} />
-                  </Fragment>
-                ))}</ol>}
-              </div>
-            </li>
+            <details className="chapter" key={module.number} open={current?.module === module.number}>
+              <summary>
+                <span className="chapter-number" aria-hidden="true">{module.mark}</span>
+                <h2>{module.title}</h2>
+                <span className="count">{count(inModule)} of {inModule.length} complete</span>
+                <ChevronDown width={28} height={28} aria-hidden="true" />
+              </summary>
+              {topicsOf(module.number).map(({ topic, lessons: inTopic }) => (
+                <details className="topic" key={topic} open={!!current && inTopic.includes(current)}>
+                  <summary>
+                    <h3>{topic}</h3>
+                    <span className="count">{count(inTopic)} of {inTopic.length}</span>
+                    <ChevronDown width={24} height={24} aria-hidden="true" />
+                  </summary>
+                  <ol>{inTopic.map((lesson) => <Exercise key={lesson.id} lesson={lesson} done={completed.includes(lesson.id)} upNext={lesson === upNext} />)}</ol>
+                </details>
+              ))}
+            </details>
           );
         })}
-      </ol>
+      </div>
     </main>
   );
 }

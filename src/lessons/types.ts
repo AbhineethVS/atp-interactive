@@ -1,3 +1,5 @@
+import type { Ask } from '../step-player';
+
 // Text in `backticks` is shown as code, and text in **stars** is shown as bold.
 
 export type PythonCase = { input?: string; expected: string };
@@ -6,8 +8,8 @@ export type Question = { ask: string; code?: string; options: { text: string; wh
 type Base = {
   id: string;
   module: number;
-  /** Groups lessons inside a long module on the course map. */
-  topic?: string;
+  /** Groups the lessons of a module on the course page. */
+  topic: string;
   title: string;
   concept: string;
   intro: string[];
@@ -27,6 +29,8 @@ export type CodeLesson = Base & {
   starter: string;
   cases: readonly [PythonCase, ...PythonCase[]];
   sampleInput?: string;
+  /** Python packages to load first. */
+  packages?: string[];
   /** Advice for a mistake that is specific to this exercise. */
   advise?: (code: string, output: string, expected: string) => string | undefined;
 };
@@ -103,8 +107,35 @@ export type BuildLesson = Base & {
   };
 };
 
+export type Tone = 'now' | 'good' | 'done' | 'dim' | 'bad';
+/** One square in a row. `gap` leaves space before it. */
+export type Box = { text: string; tone?: Tone; above?: string; below?: string; gap?: boolean };
+export type SceneStep = {
+  say: string;
+  ask?: Ask;
+  /** The line of code we are on, counting from 0. */
+  line?: number;
+  rows: { label?: string; boxes: Box[] }[];
+  /** Function calls that are still waiting. The newest is last. */
+  stack: { text: string; note?: string; tone?: Tone }[];
+  tree: { text: string; x: number; y: number; from?: number; tone?: Tone }[];
+  values: Record<string, string>;
+  output: string[];
+};
+
+/** An algorithm shown one step at a time with lists, a stack of calls, or a tree. */
+export type SceneLesson = Base & {
+  kind: 'scene';
+  scene: {
+    title: string;
+    label: string;
+    runs: { name: string; code?: string; steps: SceneStep[] }[];
+    all?: boolean;
+  };
+};
+
 export type PlainLesson = Base & {
   kind: 'greedy' | 'keys' | 'trip' | 'guess' | 'backwards' | 'towers' | 'maze' | 'computer' | 'six-steps' | 'bits' | 'shapes';
 };
 
-export type Lesson = CodeLesson | SortLesson | ExpressionLesson | TraceLesson | FlowLesson | BuildLesson | PlainLesson;
+export type Lesson = CodeLesson | SortLesson | ExpressionLesson | TraceLesson | FlowLesson | BuildLesson | SceneLesson | PlainLesson;

@@ -23,5 +23,5 @@ export type PythonReply =
   | { kind: 'result'; mode: PythonJob['mode']; script: string; results: CaseResult[] };
 
 export type PythonRequest =
-  | { kind: 'load'; indexURL: string }
+  | { kind: 'load'; indexURL: string; packages: string[] }
   | { kind: 'execute'; job: PythonJob };

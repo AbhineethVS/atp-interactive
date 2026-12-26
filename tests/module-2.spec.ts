@@ -1,9 +1,8 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { lessons, type BuildLesson, type FlowLesson, type TraceLesson } from '../src/lessons';
-import { runChart, runProgram, type RunStep } from '../src/pseudocode';
+import { runChart, runProgram } from '../src/pseudocode';
+import { button, follow, says, sortCards } from './play';
 
-const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: typeof name === 'string' });
-const says = (page: Page) => page.locator('.player-body, .terminal-body');
 const module2 = lessons.filter(({ module }) => module === 2);
 
 const stepsOf = (lesson: TraceLesson | FlowLesson) => lesson.kind === 'trace'
@@ -51,21 +50,6 @@ test('flowcharts to build match their pieces', () => {
   }
 });
 
-/** Plays one run, and gives a wrong answer first at every question. */
-async function follow(page: Page, steps: RunStep[]) {
-  for (const { ask } of steps.slice(0, -1)) {
-    if (!ask) { await button(page, 'Next step').click(); continue; }
-    const answer = async (text: string) => {
-      if (ask.options) return page.locator('.ask').getByRole('button', { name: text, exact: true }).click();
-      await page.locator('#ask-answer').fill(text);
-      await page.locator('#ask-answer').press('Enter');
-    };
-    await answer(ask.options?.find((option) => option !== ask.answer) ?? '-1');
-    await expect(page.locator('.ask .warning')).toContainText('Not quite.');
-    await answer(ask.answer);
-  }
-}
-
 test('finish Module 2 in order', async ({ page }) => {
   test.setTimeout(240_000);
   await page.goto(`/#/learn/${module2[0].id}`);
@@ -97,11 +81,7 @@ test('finish Module 2 in order', async ({ page }) => {
         for (const [i, { text }] of pieces.entries()) await pick(text, chart?.nodes[i].shape);
         await expect(page.locator('.player .bar')).toContainText(`${pieces.length} of ${pieces.length} placed`);
       } else if (lesson.kind === 'sort') {
-        const { cards } = lesson.sort;
-        for (const [i, card] of cards.entries()) {
-          await page.locator('.group').nth(card.group).getByRole('button').click();
-          if (i < cards.length - 1) await button(page, 'Next card').click();
-        }
+        await sortCards(page, lesson);
       } else {
         await button(page, /^Circle/).click();
         await expect(says(page)).toContainText('round ends');

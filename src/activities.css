@@ -66,6 +66,44 @@
 .trace .screen span { color: var(--dim); }
 .trace .screen code { white-space: pre-line; }
 
+/* An algorithm with its code, lists, calls or tree */
+.scene { align-self: center; display: grid; gap: 28px; }
+.scene.with-code { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }
+.scene .pseudocode { font-size: 16px; }
+.scene .pseudocode li { gap: 12px; padding-inline: 8px 4px; }
+.scene-side { min-width: 0; display: grid; gap: 18px; }
+.scene h3 { margin-bottom: 6px; color: var(--muted); font-size: 16px; font-weight: 700; }
+.cells ol { display: flex; flex-wrap: wrap; gap: 6px; }
+.cells li { display: grid; justify-items: center; align-content: start; }
+.cells li.gap { margin-left: 18px; }
+.cells small { min-height: 21px; color: #a5b8e0; font: 14px/1.5 var(--mono); }
+.cell { min-width: 46px; min-height: 46px; display: grid; place-items: center; padding: 4px 10px; border: 2px solid #64748b; background: var(--background); font: 18px/1.2 var(--mono); transition: background-color .2s, border-color .2s; }
+.cell.now { border-color: #fff; background: var(--yellow); color: #000; }
+.cell.good { border-color: var(--green); color: var(--green); }
+.cell.done { border-color: #60a5fa; background: #0b3a73; }
+.cell.dim { border-color: #33507f; color: #8fa1d4; }
+.cell.bad { border-color: var(--red); color: var(--red); }
+.stack ol { min-height: 44px; display: grid; gap: 4px; align-content: end; padding: 8px; border: 2px solid var(--gutter); border-top: 0; }
+.stack li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; padding: 6px 12px; border-left: 4px solid #64748b; background: var(--background); }
+.stack li span { color: var(--muted); }
+.stack li.now { border-color: var(--yellow); background: #0b3a73; }
+.stack li.good, .stack li.done { border-color: var(--green); }
+.tree { width: 100%; max-height: 340px; }
+.tree line { stroke: #47639a; stroke-width: 2; }
+.tree rect { fill: var(--background); stroke: #64748b; stroke-width: 2; transition: fill .2s, stroke .2s; }
+.tree text { fill: #e2e8f0; font: 14px var(--mono); text-anchor: middle; dominant-baseline: central; }
+.tree .now rect { fill: var(--yellow); stroke: #fff; }
+.tree .now text { fill: #000; }
+.tree .good rect { stroke: var(--green); }
+.tree .good text { fill: var(--green); }
+.tree .done rect { fill: #0b3a73; stroke: #60a5fa; }
+.tree .dim rect { stroke: #33507f; }
+.tree .bad rect { stroke: var(--red); }
+.scene .values { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+.scene .screen { display: flex; gap: 16px; padding: 8px 14px; background: var(--background); }
+.scene .screen span { color: var(--dim); }
+.scene .screen code { min-height: 1.5em; white-space: pre-wrap; }
+
 /* Flowchart */
 .flow { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 20px; align-items: center; }
 .shape path { fill: var(--background); stroke: #64748b; stroke-width: 2; transition: fill .2s, stroke .2s; }
@@ -259,7 +297,16 @@ button.coin:focus-visible { box-shadow: inset 0 0 0 6px #fff; }
   .trace table { font-size: 14px; }
   .trace th, .trace td { padding-block: 0; }
   .trace .screen { padding-block: 3px; font-size: 14px; }
+  .scene, .scene-side { gap: 8px; }
+  .scene h3 { margin-bottom: 2px; font-size: 14px; }
+  .cell { min-width: 36px; min-height: 34px; padding: 2px 8px; font-size: 16px; }
+  .cells small { min-height: 17px; font-size: 12px; }
+  .stack ol { min-height: 30px; gap: 2px; padding: 4px; }
+  .stack li { padding: 1px 10px; font-size: 14px; }
+  .scene .screen { padding-block: 3px; font-size: 14px; }
+  .tree { max-height: 230px; }
   .values { position: sticky; top: 0; gap: 4px; }
+  .scene .values { position: static; }
   .values div { display: flex; justify-content: space-between; align-items: center; padding: 1px 10px; }
   .values dd { font-size: 17px; }
   .puzzle { gap: 10px; }
@@ -314,6 +361,8 @@ button.coin:focus-visible { box-shadow: inset 0 0 0 6px #fff; }
 
 /* Phones: the current step stays above the footer while the picture scrolls. */
 @media (max-width: 790px) {
+  .stage .bar { flex-basis: auto; flex-wrap: wrap; height: auto; min-height: 48px; gap: 6px 16px; padding-block: 6px; }
+  .stage .choice { flex-wrap: wrap; }
   .player { position: sticky; bottom: 60px; z-index: 1; min-height: 200px; }
   .picture { min-height: 300px; }
 }
@@ -321,6 +370,13 @@ button.coin:focus-visible { box-shadow: inset 0 0 0 6px #fff; }
 @media (max-width: 560px) {
   .picture, .player-body { padding-inline: 16px; }
   .trace { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .scene.with-code { grid-template-columns: minmax(0, 1fr); }
+  .scene { gap: 12px; }
+  .scene-side { gap: 10px; }
+  .cell { min-width: 38px; min-height: 38px; padding-inline: 8px; font-size: 16px; }
+  .cells ol { gap: 4px; }
+  .cells li.gap { margin-left: 12px; }
+  .stack li { padding-block: 2px; font-size: 14px; }
   .trace { gap: 12px; }
   .trace caption { display: none; }
   .pseudocode { font-size: 15px; }

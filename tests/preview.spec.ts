@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { lessons } from '../src/lessons';
 
 const open = (page: Page, id: string) => page.goto(`/#/learn/${id}`);
 const editor = (page: Page) => page.getByRole('textbox', { name: 'Your Python code' });
@@ -22,7 +23,6 @@ test('keep drafts and progress after a refresh', async ({ page }) => {
   await page.reload();
   await expect(editor(page)).toContainText('print("Hello")');
   await page.goto('/');
-  await expect(page.getByText('Coming later')).toHaveCount(1);
   await expect(page.getByRole('link', { name: 'Done: Print a message' })).toBeVisible();
   await page.getByRole('link', { name: 'Continue learning' }).click();
   await expect(page.getByRole('heading', { name: 'Print a message' })).toBeVisible();
@@ -55,8 +55,8 @@ test('finish the greedy lesson', async ({ page }) => {
   await page.getByRole('button', { name: 'Coin of 3' }).click();
   await page.getByRole('button', { name: 'Coin of 3' }).click();
   await expect(page.getByText('You beat greedy!', { exact: false })).toBeVisible();
-  await page.getByRole('link', { name: 'Finish' }).click();
-  await expect(page.getByText('1 of 1 complete')).toBeVisible();
+  await page.goto('/');
+  await expect(page.getByText(`1 of ${lessons.filter(({ module }) => module === 4).length} complete`)).toBeVisible();
 });
 
 const mistakes: Record<string, [code: string, says: string, suggests: string][]> = {

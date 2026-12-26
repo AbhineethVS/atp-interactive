@@ -11,6 +11,7 @@ import { GreedyActivity } from './activities/greedy';
 import { GuessActivity } from './activities/guess';
 import { KeysActivity } from './activities/keys';
 import { MazeActivity } from './activities/maze';
+import { SceneActivity } from './activities/scene';
 import { ShapesActivity } from './activities/shapes';
 import { SixStepsActivity } from './activities/six-steps';
 import { SortActivity } from './activities/sort';
@@ -66,6 +67,7 @@ function Activity({ lesson, draft, onDraft, onPass }: Omit<Props, 'completed'>) 
   if (lesson.kind === 'trace') return <TraceActivity lesson={lesson} onPass={onPass} />;
   if (lesson.kind === 'flowchart') return <FlowchartActivity lesson={lesson} onPass={onPass} />;
   if (lesson.kind === 'build') return <BuildActivity lesson={lesson} onPass={onPass} />;
+  if (lesson.kind === 'scene') return <SceneActivity lesson={lesson} onPass={onPass} />;
   const Plain = activities[lesson.kind];
   return <Plain onPass={onPass} />;
 }
@@ -150,17 +152,14 @@ export function LessonView({ lesson, completed, draft, onDraft, onPass }: Props)
       <footer className="lesson-footer">
         <button type="button" className="button icon" popoverTarget="exercise-menu" aria-label="All exercises" title="All exercises"><Bulletlist width={20} height={20} aria-hidden="true" /></button>
         <nav id="exercise-menu" popover="auto" aria-label="Exercises">
-          {modules.map(({ number, title }) => {
-            const inModule = lessons.filter(({ module }) => module === number);
-            return inModule.length > 0 && (
-              <div key={number}>
-                <h2>{number}. {title}</h2>
-                {inModule.map((item) => (
-                  <a key={item.id} href={lessonLink(item.id)} aria-current={item === lesson ? 'page' : undefined}>{item.title}</a>
-                ))}
-              </div>
-            );
-          })}
+          {modules.map(({ number, title }) => (
+            <details key={number} open={number === lesson.module}>
+              <summary>{title} <ChevronDown width={20} height={20} aria-hidden="true" /></summary>
+              {lessons.filter(({ module }) => module === number).map((item) => (
+                <a key={item.id} href={lessonLink(item.id)} aria-current={item === lesson ? 'page' : undefined}>{item.title}</a>
+              ))}
+            </details>
+          ))}
         </nav>
         <div className="lesson-position">
           <strong>{lesson.title}</strong>
