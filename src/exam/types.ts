@@ -28,14 +28,19 @@ export type PastQuestion = {
   topics: [string, ...string[]];
   text: Block[];
   answer: Part[];
+  /** How the official KTU answer key gives the marks. */
+  key?: string;
 };
 
 export type PastPaper = {
   id: string;
-  /** A short name for labels, like “2024”. */
+  /** A short name for labels, like “Dec 2024”. */
   short: string;
   title: string;
   about: string;
+  /** Files in `public/papers`. */
+  pdf?: string;
+  keyPdf?: string;
   questions: PastQuestion[];
 };
 

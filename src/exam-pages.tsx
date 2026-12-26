@@ -3,6 +3,7 @@ import { ArrowRight } from 'pixelarticons/react/ArrowRight.js';
 import { Bulletlist } from 'pixelarticons/react/Bulletlist.js';
 import { Check } from 'pixelarticons/react/Check.js';
 import { ChevronDown } from 'pixelarticons/react/ChevronDown.js';
+import { Download } from 'pixelarticons/react/Download.js';
 import { Eye } from 'pixelarticons/react/Eye.js';
 import { Blocks } from './blocks';
 import { allQuestions, askedOn, keyOf, numberOf, paperLink, papers, papersWith, partB, questionLink, topicLink, topicOf, topics, type Asked, type PastPaper, type Topic } from './exam';
@@ -11,7 +12,9 @@ import { Rich } from './rich';
 import { SortingBars } from './sorting-bars';
 import { Splitter } from './splitter';
 
-const ours = 'We wrote these answers ourselves. They are not official, so check them with your notes or a teacher.';
+const aboutAnswers = ({ keyPdf }: PastPaper) => keyPdf
+  ? 'We wrote these answers and checked them with the KTU answer key. Other correct answers also get marks.'
+  : 'We wrote these answers ourselves. They are not official, so check them with your notes or a teacher.';
 const countKnown = (paper: PastPaper, known: readonly string[]) => paper.questions.filter((question) => known.includes(keyOf({ paper, question }))).length;
 
 function goTo(id: string) {
@@ -46,7 +49,7 @@ export function Home({ known, lastTopic }: { known: readonly string[]; lastTopic
       <div className="shell sections">
         <section id="papers" tabIndex={-1}>
           <h2 className="section-title">Previous papers</h2>
-          <div className="tiles">
+          <div className="tiles four">
             {papers.map((paper) => (
               <a className="tile" key={paper.id} href={paperLink(paper.id)}>
                 <strong>{paper.title}</strong>
@@ -111,9 +114,14 @@ export function PaperPage({ paper, known }: { paper: PastPaper; known: readonly 
   });
   return (
     <main className="shell paper" id="main" tabIndex={-1}>
-      <h1>{paper.title}</h1>
-      <p>{paper.about}. 60 marks, 2 hours 30 minutes.</p>
-      <p className="quiet">{ours}</p>
+      <div className="paper-top">
+        <div><h1>{paper.title}</h1><p>{paper.about}. 60 marks, 2 hours 30 minutes.</p></div>
+        <div className="downloads">
+          {paper.pdf && <a className="button yellow large" href={`papers/${paper.pdf}`} download><Download width={24} height={24} aria-hidden="true" />Download PDF</a>}
+          {paper.keyPdf && <a className="button large" href={`papers/${paper.keyPdf}`} download><Download width={24} height={24} aria-hidden="true" />Answer key</a>}
+        </div>
+      </div>
+      <p className="quiet">{aboutAnswers(paper)}</p>
       <h2 className="bar">Part A <span>Answer all. 3 marks each.</span></h2>
       {show(paper.questions.filter(({ module }) => !module))}
       <h2 className="bar">Part B <span>Answer one from each module. 9 marks each.</span></h2>
@@ -205,7 +213,7 @@ export function QuestionPage({ asked, known, onKnow }: { asked: Asked; known: bo
         <Splitter axis="x" label="Resize question" value={left} onChange={setLeft} />
 
         <section className="workspace sheet answer" aria-label="Model answer">
-          <div className="bar"><h2>Model answer</h2>{open && <span>Not official</span>}</div>
+          <div className="bar"><h2>Model answer</h2>{open && !paper.keyPdf && <span>Not official</span>}</div>
           <div className="sheet-body" tabIndex={-1}>
             {open ? (
               <div className="prose">
@@ -215,7 +223,8 @@ export function QuestionPage({ asked, known, onKnow }: { asked: Asked; known: bo
                     <Blocks blocks={blocks} />
                   </section>
                 ))}
-                <p className="quiet">{ours}</p>
+                {question.key && <aside className="key-note"><strong>In the KTU answer key</strong><p><Rich>{question.key}</Rich></p></aside>}
+                <p className="quiet">{aboutAnswers(paper)}</p>
               </div>
             ) : (
               <div className="answer-closed">

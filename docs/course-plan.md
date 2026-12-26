@@ -55,7 +55,7 @@ Built, 8 exercises.
 
 ## Previous papers
 
-Built, in `src/exam`: December 2024, December 2025, and the model paper. The questions are typed out, and the scans are not published. We wrote the answers, so a teacher or a senior should check them. Series test papers can be added later.
+Built, in `src/exam`: December 2025, May 2025 (supplementary), December 2024, and the model paper. The questions are typed out. The question papers and the two official answer keys are PDFs in `public/papers`, except the model paper. We wrote the answers. May 2025 and December 2024 are checked with the KTU keys. A teacher or a senior should still check December 2025 and the model paper. Series test papers can be added later.
 
 Each question names its topics, and each topic names its lessons. The pages use this to link questions, notes, and lessons. Tests check the marks and run the pseudocode, flowcharts, and Python in the answers.
 

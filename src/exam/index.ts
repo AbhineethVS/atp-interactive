@@ -1,5 +1,6 @@
 import { exam2024 } from './exam-2024';
 import { exam2025 } from './exam-2025';
+import { examMay2025 } from './exam-may-2025';
 import { modelPaper } from './model';
 import { topics } from './topics';
 import type { PastPaper, PastQuestion } from './types';
@@ -8,7 +9,7 @@ export * from './types';
 export { topics };
 
 /** The newest real exam comes first. */
-export const papers: readonly PastPaper[] = [exam2025, exam2024, modelPaper];
+export const papers: readonly PastPaper[] = [exam2025, examMay2025, exam2024, modelPaper];
 
 export type Asked = { paper: PastPaper; question: PastQuestion };
 
@@ -31,9 +32,9 @@ export const topicLink = (id: string) => `#/topics/${id}`;
 export const keyOf = ({ paper, question }: Asked) => `${paper.id} ${question.id}`;
 
 /** `9a` is written as “9 a”. */
-export const numberOf = ({ id }: PastQuestion) => id.replace(/([ab])$/, ' $1');
+export const numberOf = ({ id }: PastQuestion) => id.replace(/([abc])$/, ' $1');
 
-/** The two choices for each module in Part B, each with its parts a and b. */
+/** The two choices for each module in Part B, each with its parts a, b and sometimes c. */
 export function partB({ questions }: PastPaper) {
   return [1, 2, 3, 4].map((module) => {
     const inModule = questions.filter((question) => question.module === module);

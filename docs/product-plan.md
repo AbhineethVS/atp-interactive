@@ -9,12 +9,12 @@ A revision site for one subject. Students open it before the exam to look at pre
 ## The pages
 
 - **Revise (`#/`):** the previous papers, the topics asked in every paper, and all topics in a drop-down for each module. Labels show which papers asked each topic.
-- **Paper (`#/papers/2024`):** the whole paper, with Part A, then Part B by module.
+- **Paper (`#/papers/2024`):** the whole paper, with Part A, then Part B by module. Buttons at the top download the PDF and the answer key.
 - **Question (`#/papers/2024/9a`):** the question on the left and the answer on the right. The answer stays closed until the student asks for it. **I can answer this** keeps count of what is done.
 - **Topic (`#/topics/recursion`):** the definition, notes, and how to write it in the exam on the left. Past questions and lessons are on the right.
 - **Concepts (`#/concepts`):** the lessons by module, with the lab last.
 - **Lesson (`#/learn/merge-sort`):** the idea on the left and something to try on the right. Nothing is locked, and Next turns yellow when the activity is done. Key points, a quick check, and past questions are below the text.
-- **Practice (`#/practice`):** flashcards and mixed questions.
+- **Practice (`#/practice`):** flashcards and mixed questions. A flashcard fills the screen and flips to show the answer.
 
 On phones, the two sides are stacked, and an answer comes straight after its question.
 

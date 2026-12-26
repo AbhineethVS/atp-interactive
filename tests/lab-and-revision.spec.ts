@@ -47,14 +47,22 @@ test('finish the revision', async ({ page }) => {
       await expect(page.locator('#lesson-title')).toContainText(lesson.title);
       await notDone(page);
       if (lesson.kind === 'cards') {
-        await button(page, 'Turn the card').click();
-        await button(page, 'Show it again later').click();
-        await expect(says(page)).toContainText('come back later');
-        for (let i = 0; i < lesson.cards.length; i++) {
+        const total = lesson.cards.length;
+        const card = page.locator('.flashcard');
+        const front = await page.locator('.face:not(.back)').innerText();
+        await card.click();
+        await expect(card).toHaveClass(/turned/);
+        await button(page, 'Show again later').click();
+        await expect(card).not.toHaveClass(/turned/);
+        await expect(page.locator('.deck .bar')).toContainText(`0 of ${total} known`);
+        for (let i = 0; i < total; i++) {
+          // The card that was not known comes back at the end.
+          if (i === total - 1) await expect(page.locator('.face:not(.back)')).toHaveText(front);
           await button(page, 'Turn the card').click();
           await button(page, 'I knew it').click();
         }
-        await expect(says(page)).toContainText(`You know all ${lesson.cards.length} cards`);
+        await expect(page.locator('.deck')).toContainText('All done!');
+        await expect(page.locator('.deck .bar')).toContainText(`${total} of ${total} known`);
       } else if (lesson.kind === 'mix') {
         for (let i = 0; i < lesson.count; i++) {
           const options = page.locator('.sheet .option');

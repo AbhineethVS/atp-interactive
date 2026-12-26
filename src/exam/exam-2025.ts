@@ -2,9 +2,10 @@ import type { PastPaper } from './types';
 
 export const exam2025: PastPaper = {
   id: '2025',
-  short: '2025',
+  short: 'Dec 2025',
   title: 'December 2025',
   about: 'KTU semester exam',
+  pdf: 'UCEST105-December-2025.pdf',
   questions: [
     {
       id: '1',

@@ -2,12 +2,15 @@ import type { PastPaper } from './types';
 
 export const exam2024: PastPaper = {
   id: '2024',
-  short: '2024',
+  short: 'Dec 2024',
   title: 'December 2024',
   about: 'KTU semester exam',
+  pdf: 'UCEST105-December-2024.pdf',
+  keyPdf: 'UCEST105-December-2024-answer-key.pdf',
   questions: [
     {
       id: '1',
+      key: 'The 3 marks are for using trial and error on this puzzle.',
       marks: 3,
       topics: ['trial-and-error'],
       text: ['You are asked to solve a jigsaw puzzle without a reference picture. How will you solve it using trial and error method?'],
@@ -18,9 +21,9 @@ export const exam2024: PastPaper = {
           title: 'Solving the puzzle',
           blocks: [{
             steps: [
-              'Pick one piece and try to join another piece to it.',
-              'If the shape or the colour does not match, put that piece aside and try a different one.',
-              'If it fits, keep it there and go on to the next empty place.',
+              'Sort the pieces by colour, and keep the edge pieces apart. They have one straight side.',
+              'Build the frame first. Try one edge piece after another until it fits.',
+              'Then fill one small area at a time. If the shape or the colour does not match, put the piece aside and try a different one.',
               'Remember which pieces did not fit, so that you do not try them again in the same place.',
               'Repeat until every piece is placed and the picture is complete.',
             ],
@@ -106,6 +109,7 @@ export const exam2024: PastPaper = {
     },
     {
       id: '5',
+      key: '1 mark for each correct output.',
       marks: 3,
       topics: ['python-loops', 'operators'],
       text: ['Write the output produced by the following code.', { python: '# (i)\nfor count in range(-10, -20, -2):\n    print(count, end=" ")\n\n# (ii)\nfor i in range(10, -1, -2):\n    print(i)\n\n# (iii)\n2*3**2**2' }],
@@ -133,6 +137,7 @@ export const exam2024: PastPaper = {
     },
     {
       id: '7',
+      key: 'Any three correct points.',
       marks: 3,
       topics: ['randomized'],
       text: ['What is the motivation for using a randomized approach in problem-solving?'],
@@ -223,6 +228,7 @@ export const exam2024: PastPaper = {
     },
     {
       id: '10a',
+      key: 'Steps 1, goal and differences 1, means 3, ends 1. You get full marks if the means and the goals are clear.',
       marks: 6,
       module: 1,
       topics: ['means-ends'],
@@ -260,6 +266,7 @@ export const exam2024: PastPaper = {
     },
     {
       id: '11a',
+      key: '4 marks for the grades and 2 marks for moving to the next grade. The ranges in the question overlap, so either grade is accepted there.',
       marks: 6,
       module: 2,
       topics: ['pseudo-decisions'],
@@ -355,6 +362,7 @@ export const exam2024: PastPaper = {
     },
     {
       id: '13a',
+      key: 'You must use recursion. The function alone is enough.',
       marks: 5,
       module: 3,
       topics: ['recursion'],
@@ -377,6 +385,7 @@ export const exam2024: PastPaper = {
     },
     {
       id: '13b',
+      key: '1 mark for the logic and 3 marks for the program.',
       marks: 4,
       module: 3,
       topics: ['functions', 'python-programs'],
@@ -395,6 +404,7 @@ export const exam2024: PastPaper = {
     },
     {
       id: '14a',
+      key: '3 marks for the GCD and 3 marks for the LCM.',
       marks: 6,
       module: 3,
       topics: ['recursion'],
@@ -404,13 +414,20 @@ export const exam2024: PastPaper = {
         'Note: For any two positive integers, the product of their LCM and GCD is equal to the product of the two numbers. In other words, lcm(a, b) × gcd(a, b) = ab',
       ],
       answer: [
-        { marks: 2, title: 'Idea', blocks: [{ list: ['Find the GCD with recursion: `gcd(a, b)` is `gcd(b, a % b)`. When b is 0, the answer is a.', 'Then use the note: LCM = a × b ÷ GCD.'] }] },
         {
           marks: 3,
-          title: 'Program',
-          blocks: [{ python: 'def gcd(a, b):\n    if b == 0:\n        return a\n    return gcd(b, a % b)\n\ndef lcm(a, b):\n    return a * b // gcd(a, b)\n\na = int(input("Enter a: "))\nb = int(input("Enter b: "))\nprint("LCM =", lcm(a, b))', input: '12\n18', shows: 'LCM = 36' }],
+          title: 'GCD, with recursion',
+          blocks: [
+            '`gcd(a, b)` is the same as `gcd(b, a % b)`. When b is 0, the answer is a.',
+            { python: 'def gcd(a, b):\n    if b == 0:\n        return a\n    return gcd(b, a % b)\n\nprint(gcd(12, 18))', shows: '6' },
+            'Trace: `gcd(12, 18)` → `gcd(18, 12)` → `gcd(12, 6)` → `gcd(6, 0)` = 6.',
+          ],
         },
-        { marks: 1, title: 'Trace for 12 and 18', blocks: ['`gcd(12, 18)` → `gcd(18, 12)` → `gcd(12, 6)` → `gcd(6, 0)` = 6. So LCM = 12 × 18 ÷ 6 = 36.'] },
+        {
+          marks: 3,
+          title: 'LCM, from the GCD',
+          blocks: ['From the note, LCM = a × b ÷ GCD. For 12 and 18, it is 216 ÷ 6 = 36. This is the whole program:', { python: 'def gcd(a, b):\n    if b == 0:\n        return a\n    return gcd(b, a % b)\n\ndef lcm(a, b):\n    return a * b // gcd(a, b)\n\na = int(input("Enter a: "))\nb = int(input("Enter b: "))\nprint("LCM =", lcm(a, b))', input: '12\n18', shows: 'LCM = 36' }],
+        },
       ],
     },
     {
@@ -432,6 +449,7 @@ export const exam2024: PastPaper = {
     },
     {
       id: '15a',
+      key: '4 marks for the algorithm and 2 marks for the example.',
       marks: 6,
       module: 4,
       topics: ['divide-and-conquer'],
@@ -461,6 +479,7 @@ export const exam2024: PastPaper = {
     },
     {
       id: '15b',
+      key: 'Any three correct points, with examples.',
       marks: 3,
       module: 4,
       topics: ['greedy-vs-dp'],
@@ -487,22 +506,23 @@ export const exam2024: PastPaper = {
     },
     {
       id: '16a',
+      key: '3 marks for memoization and 3 marks for tabulation.',
       marks: 6,
       module: 4,
       topics: ['dynamic-programming'],
       text: ['Explain memoization and tabulation techniques in dynamic programming for calculating the n-th Fibonacci number.'],
       answer: [
-        { marks: 1, title: 'Why we need them', blocks: ['Plain recursion works out the same Fibonacci numbers again and again. Dynamic programming works out each one **once** and saves it.'] },
         {
-          marks: 2.5,
+          marks: 3,
           title: 'Memoization (top-down)',
           blocks: [
+            'Plain recursion works out the same Fibonacci numbers again and again. Dynamic programming works out each one **once** and saves it.',
             'We still use recursion, but we save each answer. Before working something out, we check if it is already saved.',
             { python: 'memo = {}\n\ndef fib(n):\n    if n <= 1:\n        return n\n    if n not in memo:\n        memo[n] = fib(n - 1) + fib(n - 2)\n    return memo[n]\n\nprint(fib(10))', shows: '55' },
           ],
         },
         {
-          marks: 2.5,
+          marks: 3,
           title: 'Tabulation (bottom-up)',
           blocks: [
             'We use a loop. We start from the smallest answers and fill a table until we reach n.',

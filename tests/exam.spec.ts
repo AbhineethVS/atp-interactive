@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
 import { loadPyodide } from 'pyodide';
@@ -36,7 +37,12 @@ test('pseudocode and flowcharts in the answers give the right output', () => {
       const steps = 'pseudo' in block ? runProgram(block.pseudo.split('\n'), inputs, [], '') : runChart(block.chart, inputs, [], '');
       expect(steps[steps.length - 1].output.join(' '), `${where}: ${inputs}`).toBe(output);
     }
-    if ('chart' in block) expect(block.tries, where).toBeTruthy();
+    if ('chart' in block) {
+      expect(block.tries, where).toBeTruthy();
+      const { nodes, edges } = block.chart;
+      expect(nodes.filter(({ id }) => !edges.some(({ from }) => from === id)).map(({ text }) => text), `${where}: shapes with no way out`).toEqual(['Stop']);
+      expect(nodes.filter(({ id }) => !edges.some(({ to }) => to === id)).map(({ text }) => text), `${where}: shapes with no way in`).toEqual(['Start']);
+    }
   }
 });
 
@@ -109,6 +115,22 @@ test('open a paper, show an answer and mark it as known', async ({ page }) => {
   await page.reload();
   await page.getByRole('link', { name: 'Revise', exact: true }).click();
   await expect(page.getByText('1 of 24 done')).toBeVisible();
+});
+
+test('download the question paper and the answer key', async ({ page }) => {
+  for (const paper of papers) {
+    await page.goto(`/${paperLink(paper.id)}`);
+    await expect(page.locator('main h1')).toHaveText(paper.title);
+    for (const [name, file] of [['Download PDF', paper.pdf], ['Answer key', paper.keyPdf]] as const) {
+      const link = page.getByRole('link', { name, exact: true });
+      if (!file) { await expect(link).toHaveCount(0); continue; }
+      const waiting = page.waitForEvent('download');
+      await link.click();
+      const download = await waiting;
+      expect(download.suggestedFilename()).toBe(file);
+      expect(readFileSync(await download.path()).subarray(0, 5).toString(), file).toBe('%PDF-');
+    }
+  }
 });
 
 test('open a topic from its module and come back to it', async ({ page }) => {

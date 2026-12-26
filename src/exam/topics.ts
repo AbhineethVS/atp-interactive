@@ -99,6 +99,31 @@ export const topics: readonly Topic[] = [
     lessons: ['ask-for-a-number', 'use-math-tools', 'kinds-of-values', 'print-many-things'],
   },
   {
+    id: 'data-types',
+    module: 1,
+    name: 'Data types',
+    what: 'A **data type** tells Python what kind of value something is, and what we can do with it.',
+    notes: [
+      { table: [['Type', 'What it holds', 'Example'], ['`int`', 'Whole numbers', '`18`'], ['`float`', 'Decimal numbers', '`99.5`'], ['`str`', 'Text', '`"Anu"`'], ['`bool`', 'True or False', '`True`'], ['`complex`', 'Complex numbers', '`3 + 4j`']] },
+      { python: 'print(type(18))\nprint(type("18"))', shows: "<class 'int'>\n<class 'str'>" },
+      '`18` is a number, but `"18"` is text. Use `int()` to change the text into a number.',
+    ],
+    write: ['Name each type and give one example for it.', 'Put quotes around text. Write `True` and `False` with a capital letter.'],
+    lessons: ['kinds-of-values', 'ask-for-a-number'],
+  },
+  {
+    id: 'pseudocode',
+    module: 2,
+    name: 'What is pseudocode?',
+    what: '**Pseudocode** is an algorithm written in simple English, line by line, without the strict rules of a programming language.',
+    notes: [
+      { pseudo: 'START\nINPUT a, b\nSET sum = a + b\nPRINT sum\nSTOP', tries: [[[4, 6], '10']] },
+      { list: ['We think about the logic, not about syntax.', 'Anyone can read it, even without knowing Python.', 'We can find mistakes before writing the code.', 'It can become a program in any language.'] },
+    ],
+    write: ['Give the definition and at least three points.', 'A small example of 4 or 5 lines makes the answer clear.'],
+    lessons: ['what-is-pseudocode', 'follow-the-steps'],
+  },
+  {
     id: 'pseudo-decisions',
     module: 2,
     name: 'Pseudocode: IF and CASE',

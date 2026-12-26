@@ -1,15 +1,15 @@
 import type { DeckLesson, Lesson, MixLesson } from './types';
 
-const deck = (module: number, title: string, about: string, cards: [front: string, back: string][]): DeckLesson => ({
+const deck = (module: number, title: string, cards: [front: string, back: string][]): DeckLesson => ({
   id: `cards-module-${module}`,
   module: 6,
   topic: 'Flashcards',
   kind: 'cards',
   title: `Module ${module}: flashcards`,
   concept: title,
-  intro: [`These cards have the most important ideas from Module ${module}: ${about}`, 'First answer in your own words. Only then turn the card. Trying to remember is what makes it stick.'],
-  task: ['Turn each card. If you did not know it, press **Show it again later**, and it comes back at the end.'],
-  learned: ['Do the cards again tomorrow, and once more next week.', 'If a card was hard, open its lesson and play the activity again.'],
+  intro: [],
+  task: [],
+  learned: [],
   quiz: [],
   cards: cards.map(([front, back]) => ({ front, back })),
 });
@@ -30,7 +30,7 @@ const mix = (from: number): MixLesson => ({
 });
 
 export const revision: Lesson[] = [
-  deck(1, 'Problem solving & Python basics', 'ways to solve problems, how a computer works, and your first Python.', [
+  deck(1, 'Problem solving & Python basics', [
     ['What is a well-defined problem?', 'A problem with a clear start, a clear goal and clear rules. Example: find the area of a circle with radius 5.'],
     ['What is trial and error?', 'Try something. If it does not work, try something else, until one works. It is good when there are only a few choices.'],
     ['What is a heuristic?', 'A simple rule of thumb. It is quick and usually good, but it is not always the best answer.'],
@@ -44,7 +44,7 @@ export const revision: Lesson[] = [
     ['In which order does Python do the maths?', 'Brackets, then `**`, then `*` `/` `//` `%`, then `+` `-`. After that come comparisons, `not`, `and`, `or`.'],
     ['What does `input()` always give you?', 'Text. For maths, change it with `int()` or `float()`.'],
   ]),
-  deck(2, 'Pseudocode & flowcharts', 'writing and drawing an algorithm.', [
+  deck(2, 'Pseudocode & flowcharts', [
     ['What is pseudocode?', 'The steps of an algorithm in simple words. It is not a programming language, so there are no strict rules.'],
     ['Give three reasons to use pseudocode.', 'It is easy to read. You can fix the idea before you write code. It works for any programming language.'],
     ['What are the three main constructs of pseudocode?', 'Sequence (one after another), selection (choose a path) and repetition (loops).'],
@@ -58,7 +58,7 @@ export const revision: Lesson[] = [
     ['What are the hexagon and the circle for?', 'The hexagon is for a `for` loop. The circle connects parts of a chart on the same page. A pentagon connects to another page.'],
     ['How do you turn a number around, like 123 to 321?', 'Take the last digit with `MOD 10`. Put it behind the answer: `rev × 10 + digit`. Remove it with `DIV 10`. Repeat until 0 is left.'],
   ]),
-  deck(3, 'Loops, functions & recursion', 'Python loops, lists, functions and recursion.', [
+  deck(3, 'Loops, functions & recursion', [
     ['What does `range(2, 10, 3)` give?', '2, 5, 8. It starts at 2, goes up by 3, and stops before 10.'],
     ['What do `break`, `continue` and `pass` do?', '`break` leaves the loop. `continue` skips to the next round. `pass` does nothing.'],
     ['How do you get the last item of a list `a`?', '`a[-1]`'],
@@ -74,7 +74,7 @@ export const revision: Lesson[] = [
     ['What is circularity in recursion?', 'The function calls itself forever, because the base case is missing or is never reached. Python gives a `RecursionError`.'],
     ['How does Euclid’s method find the GCD?', '`gcd(a, b)` is `gcd(b, a % b)`. When b is 0, the answer is a.'],
   ]),
-  deck(4, 'Computational approaches to problem solving', 'the five approaches.', [
+  deck(4, 'Computational approaches to problem solving', [
     ['What is brute force?', 'Try every possible answer. It is simple and always works, but it is slow for big problems.'],
     ['How many codes does a padlock with 4 digits have?', '10 × 10 × 10 × 10 = 10000'],
     ['What are the three steps of divide and conquer?', 'Divide the problem into parts. Conquer: solve the parts. Combine the answers.'],

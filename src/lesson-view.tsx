@@ -27,7 +27,7 @@ import { TraceActivity } from './activities/trace';
 import { TripActivity } from './activities/trip';
 import { askedAbout, topicLink, topics } from './exam';
 import { AskedList } from './exam-pages';
-import { lessonLink, lessons, moduleOf, modules, type Lesson, type PlainLesson } from './lessons';
+import { lessonLink, lessons, moduleOf, modules, type DeckLesson, type Lesson, type PlainLesson } from './lessons';
 import { QuickCheck } from './quick-check';
 import { Rich } from './rich';
 import { Burst } from './sorting-bars';
@@ -69,7 +69,7 @@ function jumpToActivity() {
   activity?.scrollIntoView();
 }
 
-function Activity({ lesson, draft, onDraft, onPass }: Omit<Props, 'completed'>) {
+function Activity({ lesson, draft, onDraft, onPass }: Omit<Props, 'completed' | 'lesson'> & { lesson: Exclude<Lesson, DeckLesson> }) {
   if (lesson.kind === 'code') {
     return (
       <Suspense fallback={<section className="workspace" id="activity" tabIndex={-1}><p className="opening" role="status">Loading…</p></section>}>
@@ -82,7 +82,6 @@ function Activity({ lesson, draft, onDraft, onPass }: Omit<Props, 'completed'>) 
   if (lesson.kind === 'trace') return <TraceActivity lesson={lesson} onPass={onPass} />;
   if (lesson.kind === 'flowchart') return <FlowchartActivity lesson={lesson} onPass={onPass} />;
   if (lesson.kind === 'build') return <BuildActivity lesson={lesson} onPass={onPass} />;
-  if (lesson.kind === 'cards') return <CardsActivity lesson={lesson} onPass={onPass} />;
   if (lesson.kind === 'mix') return <MixActivity lesson={lesson} onPass={onPass} />;
   if (lesson.kind === 'scene') return <SceneActivity lesson={lesson} onPass={onPass} />;
   const Plain = activities[lesson.kind];
@@ -104,7 +103,7 @@ export function LessonView({ lesson, completed, draft, onDraft, onPass }: Props)
 
   return (
     <main className="lesson" id="main" tabIndex={-1}>
-      <div className="split" style={{ '--left': `${left}%` } as CSSProperties}>
+      {lesson.kind === 'cards' ? <CardsActivity lesson={lesson} onPass={onPass} /> : <div className="split" style={{ '--left': `${left}%` } as CSSProperties}>
         <section className="brief" aria-labelledby="lesson-title">
           <div className="bar">
             Learn
@@ -180,7 +179,7 @@ export function LessonView({ lesson, completed, draft, onDraft, onPass }: Props)
         <Splitter axis="x" label="Resize lesson text" value={left} onChange={setLeft} />
 
         <Activity lesson={lesson} draft={draft} onDraft={onDraft} onPass={onPass} />
-      </div>
+      </div>}
 
       <footer className="lesson-footer">
         <button type="button" className="button icon" popoverTarget="exercise-menu" aria-label="All concepts" title="All concepts"><Bulletlist width={20} height={20} aria-hidden="true" /></button>
