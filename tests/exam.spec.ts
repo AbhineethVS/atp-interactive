@@ -1,0 +1,143 @@
+import path from 'node:path';
+import { expect, test } from '@playwright/test';
+import { loadPyodide } from 'pyodide';
+import { allQuestions, paperLink, papers, partB, questionLink, topicLink, topics, type Block } from '../src/exam';
+import { lessons } from '../src/lessons';
+import { runChart, runProgram } from '../src/pseudocode';
+
+const written: [where: string, block: Block][] = [
+  ...allQuestions.flatMap(({ paper, question }) => [...question.text, ...question.answer.flatMap(({ blocks }) => blocks)].map((block): [string, Block] => [`${paper.id} ${question.id}`, block])),
+  ...topics.flatMap(({ id, notes }) => notes.map((block): [string, Block] => [id, block])),
+];
+
+test('papers have the right questions and marks', () => {
+  const sum = (list: { marks: number }[]) => list.reduce((total, { marks }) => total + marks, 0);
+  for (const paper of papers) {
+    const partA = paper.questions.filter(({ module }) => !module);
+    expect(partA.map(({ id, marks }) => `${id}: ${marks}`), paper.id).toEqual([1, 2, 3, 4, 5, 6, 7, 8].map((n) => `${n}: 3`));
+    expect(partB(paper).map(({ choices }) => choices.map(sum)), paper.id).toEqual(Array(4).fill([9, 9]));
+    for (const { id, marks, answer } of paper.questions) expect(sum(answer), `${paper.id} ${id}`).toBe(marks);
+  }
+});
+
+test('topics and lessons that are named do exist', () => {
+  for (const { question, paper } of allQuestions) for (const id of question.topics) expect(topics.some((topic) => topic.id === id), `${paper.id} ${question.id}: ${id}`).toBe(true);
+  for (const topic of topics) {
+    expect(allQuestions.some(({ question }) => question.topics.includes(topic.id)), topic.id).toBe(true);
+    for (const id of topic.lessons) expect(lessons.some((lesson) => lesson.id === id), `${topic.id}: ${id}`).toBe(true);
+  }
+});
+
+test('pseudocode and flowcharts in the answers give the right output', () => {
+  for (const [where, block] of written) {
+    if (typeof block === 'string') continue;
+    if (!('pseudo' in block || 'chart' in block)) continue;
+    for (const [inputs, output] of block.tries ?? []) {
+      const steps = 'pseudo' in block ? runProgram(block.pseudo.split('\n'), inputs, [], '') : runChart(block.chart, inputs, [], '');
+      expect(steps[steps.length - 1].output.join(' '), `${where}: ${inputs}`).toBe(output);
+    }
+    if ('chart' in block) expect(block.tries, where).toBeTruthy();
+  }
+});
+
+test('Python in the answers gives the right output', async () => {
+  test.setTimeout(60_000);
+  const python = await loadPyodide({ indexURL: path.resolve('node_modules/pyodide') + path.sep });
+  await python.loadPackage(path.resolve('vendor/numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl').replaceAll(path.sep, '/'), { messageCallback: () => {} });
+  const run = (code: string, input = '') => {
+    const lines = input.split('\n');
+    const printed: string[] = [];
+    python.setStdin({ stdin: () => lines.shift() ?? null, isatty: false });
+    python.setStdout({ batched: (line) => printed.push(line) });
+    const globals = python.toPy({ __name__: '__main__' });
+    // The last print() ends an open line. The prompts are not part of the output that the page shows.
+    try { python.runPython(code.replace(/input\(".*?"\)/g, 'input()') + '\nprint()', { globals }); }
+    finally { globals.destroy(); }
+    return printed.join('\n').split('\n').map((line) => line.trimEnd()).join('\n').trimEnd();
+  };
+  for (const [where, block] of written) if (typeof block !== 'string' && 'python' in block && block.shows) expect(run(block.python, block.input), where).toBe(block.shows);
+
+  // Answers in words and pseudocode with lists, checked with the same steps in Python.
+  expect(run(`
+def two(a):
+    if len(a) == 1: return a[0], float("inf")
+    mid = len(a) // 2
+    return tuple(sorted(two(a[:mid]) + two(a[mid:]))[:2])
+print(two([9, 7]), two([12, 8]), sum(two([9, 7, 12, 8])))
+on = [False] * 501
+for step in range(2, 501):
+    for bulb in range(step, 501, step): on[bulb] = not on[bulb]
+off = [b for b in range(1, 501) if not on[b]]
+print(sum(on), off == [i * i for i in range(1, 23)])
+items = [("Fish", .5, 200), ("Rice", 2.5, 800), ("Payasam", 2, 300), ("Potato", .5, 50), ("Buttermilk", 1, 98), ("Sambar", 1.5, 140)]
+space = 6; total = 0; order = sorted(items, key=lambda i: -i[2] / i[1])
+for name, cups, value in order:
+    take = min(cups, space); total += take * value / cups; space -= take
+print(order == items, round(total, 6), space)
+from itertools import product
+print([sum("PP" not in "".join(c) for c in product("PL", repeat=n)) for n in range(1, 6)])
+def abc(n, m): return m if n == 2 else abc(m, n % m)
+print(abc(2, 4))
+try: abc(9, 6)
+except ZeroDivisionError: print("error")
+a = [3, 5, 3, 7, 3]
+print([a.count(x) for x in a])
+weight = count = 0
+for w in sorted([3, 2, 5, 1, 4, 6]):
+    if weight + w > 10: break
+    weight += w; count += 1
+print(count, weight)
+print(2**3**2)
+def ways(n): return n if n <= 2 else ways(n - 1) + ways(n - 2)
+print([ways(n) for n in range(1, 6)])
+`)).toBe('(7, 9) (8, 12) 15\n478 True\nTrue 1399.0 0.0\n[2, 3, 5, 8, 13]\n4\nerror\n[3, 1, 3, 1, 3]\n4 10\n512\n[1, 2, 3, 5, 8]');
+});
+
+test('open a paper, show an answer and mark it as known', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: /^December 2024/ }).click();
+  await expect(page.locator('.paper-question')).toHaveCount(24);
+  await page.getByRole('link', { name: 'Answer to question 9 a', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Question 9 a' })).toBeVisible();
+  await expect(page.locator('.answer-part')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Show answer' }).click();
+  await expect(page.locator('.answer-part').first()).toBeVisible();
+  await page.getByRole('button', { name: 'I can answer this' }).click();
+  await page.getByRole('link', { name: 'Next', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Question 9 b' })).toBeVisible();
+  await expect(page.locator('.answer-part')).toHaveCount(0);
+  await page.reload();
+  await page.getByRole('link', { name: 'Revise', exact: true }).click();
+  await expect(page.getByText('1 of 24 done')).toBeVisible();
+});
+
+test('open a topic from its module and come back to it', async ({ page }) => {
+  await page.goto('/');
+  const link = page.getByRole('link', { name: /^Call stack/ });
+  await expect(link).toBeHidden();
+  await page.getByText('Loops, functions & recursion').click();
+  await link.click();
+  await expect(page.locator('#topic-title')).toHaveText('Call stack');
+  await page.getByRole('region', { name: 'Past questions and concepts' }).getByRole('link', { name: /^The call stack/ }).click();
+  await expect(page.locator('#lesson-title')).toHaveText('The call stack');
+  await page.getByRole('link', { name: 'Revise', exact: true }).click();
+  await expect(link).toBeVisible();
+});
+
+test('every paper, question and topic fits a phone and small laptops', async ({ page }) => {
+  test.setTimeout(240_000);
+  const routes = ['#/', '#/concepts', '#/practice', ...papers.map(({ id }) => paperLink(id)), ...topics.map(({ id }) => topicLink(id)), ...allQuestions.map(questionLink)];
+  await page.goto('/');
+  for (const [width, height] of [[360, 740], [1024, 600], [1280, 720]]) {
+    await page.setViewportSize({ width, height });
+    for (const route of routes) {
+      await page.goto(`/${route}`);
+      await expect(page.locator('main h1')).toBeVisible();
+      const show = page.getByRole('button', { name: 'Show answer' });
+      if (await show.count()) await show.click();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `${route} at ${width}`).toBe(width);
+      const wide = await page.locator('.brief, .sheet-body').evaluateAll((panes) => panes.some((pane) => pane.scrollWidth > pane.clientWidth));
+      expect(wide, `${route} at ${width}`).toBe(false);
+    }
+  }
+});

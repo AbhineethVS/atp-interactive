@@ -1,10 +1,9 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { lessons } from '../src/lessons';
 import { answers } from './answers';
-import { button, says, submit } from './play';
+import { button, forward, notDone, says, submit } from './play';
 
 const inModule = (number: number) => lessons.filter(({ module }) => module === number);
-const forward = (page: Page) => page.locator('.lesson-footer .actions > *').last();
 
 test('finish all 18 lab experiments', async ({ page }) => {
   test.setTimeout(240_000);
@@ -13,14 +12,13 @@ test('finish all 18 lab experiments', async ({ page }) => {
   for (const lesson of inModule(5)) {
     await test.step(lesson.id, async () => {
       await expect(page.locator('#lesson-title')).toContainText(lesson.title);
-      await expect(forward(page)).toBeDisabled();
+      await notDone(page);
       await submit(page, answers[lesson.id]);
       await expect(page.getByText('Correct! Well done.')).toBeVisible({ timeout: 30_000 });
       await forward(page).click();
     });
   }
-  await page.goto('/');
-  await expect(page.getByText('18 of 18 complete')).toBeVisible();
+  await expect(page.getByText('18 of 18 done')).toBeVisible();
 });
 
 test('a module written by the student is explained and can be fixed', async ({ page }) => {
@@ -47,7 +45,7 @@ test('finish the revision', async ({ page }) => {
   for (const lesson of inModule(6)) {
     await test.step(lesson.id, async () => {
       await expect(page.locator('#lesson-title')).toContainText(lesson.title);
-      await expect(forward(page)).toBeDisabled();
+      await notDone(page);
       if (lesson.kind === 'cards') {
         await button(page, 'Turn the card').click();
         await button(page, 'Show it again later').click();
@@ -66,28 +64,9 @@ test('finish the revision', async ({ page }) => {
           await button(page, i === lesson.count - 1 ? 'See my result' : 'Next question').click();
         }
         await expect(page.locator('.sheet .result')).toContainText(`/ ${lesson.count}`);
-      } else if (lesson.kind === 'paper') {
-        await expect(page.locator('.sheet > .bar')).toContainText('Your marks: 0 / 60');
-        await page.getByRole('group', { name: 'Question 1', exact: true }).getByText('Check my answer').click();
-        for (const box of await page.getByRole('group', { name: 'Question 1', exact: true }).getByRole('checkbox').all()) await box.check();
-        await expect(page.locator('.sheet > .bar')).toContainText('Your marks: 3 / 60');
-        await page.getByRole('group', { name: 'Question 9 or 10' }).getByRole('button', { name: '10' }).click();
-        await expect(page.locator('.sheet > .bar')).toContainText('/ 60');
-        await button(page, 'I have finished').click();
-        await expect(page.getByText('You gave yourself 3 out of 60.')).toBeVisible();
       }
       await forward(page).click();
     });
   }
-  await expect(page.getByText(`${inModule(6).length} of ${inModule(6).length} complete`)).toBeVisible();
-});
-
-test('practice papers add up to 60 marks whatever you choose', () => {
-  const marks = (ids: string[]) => ids.reduce((sum, id) => sum + lessons.find((lesson) => lesson.id === id)!.exam!.marks, 0);
-  for (const lesson of lessons) {
-    if (lesson.kind !== 'paper') continue;
-    const [a, b] = lesson.parts;
-    expect(a.questions.map(([ids]) => marks(ids)), lesson.id).toEqual(Array(8).fill(3));
-    expect(b.questions.map((pair) => pair.map(marks)), lesson.id).toEqual(Array(4).fill([9, 9]));
-  }
+  await expect(page.locator('.tile-end', { hasText: 'Done' })).toHaveCount(inModule(6).length);
 });

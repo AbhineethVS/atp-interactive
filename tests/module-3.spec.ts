@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { lessons, topicsOf } from '../src/lessons';
 import { answers } from './answers';
-import { button, playScene, says, sortCards, submit } from './play';
+import { button, notDone, playScene, says, sortCards, submit } from './play';
 
 const module3 = lessons.filter(({ module }) => module === 3);
 
@@ -10,8 +10,8 @@ test('finish Module 3 in order', async ({ page }) => {
   await page.goto(`/#/learn/${module3[0].id}`);
   for (const lesson of module3) {
     await test.step(lesson.id, async () => {
-      await expect(page.getByRole('heading', { name: lesson.title })).toBeVisible();
-      await expect(button(page, 'Next')).toBeDisabled();
+      await expect(page.locator('#lesson-title')).toHaveText(lesson.title);
+      await notDone(page);
       if (lesson.kind === 'scene') await playScene(page, lesson);
       else if (lesson.kind === 'sort') await sortCards(page, lesson);
       else {
@@ -22,8 +22,8 @@ test('finish Module 3 in order', async ({ page }) => {
       await page.getByRole('link', { name: 'Next', exact: true }).click();
     });
   }
-  await page.goto('/');
-  await expect(page.getByText(`${module3.length} of ${module3.length} complete`)).toBeVisible();
+  await page.goto('/#/concepts');
+  await expect(page.getByText(`${module3.length} of ${module3.length} done`)).toBeVisible();
 });
 
 const mistakes: [lesson: string, code: string, says: string][] = [
@@ -49,25 +49,25 @@ test('explain mistakes in loops, lists and functions', async ({ page }) => {
     await page.goto(`/#/learn/${lesson}`);
     await submit(page, code);
     await expect(says(page), code).toContainText(message, { timeout: 30_000 });
-    await expect(button(page, 'Next')).toBeDisabled();
+    await notDone(page);
   }
 });
 
-test('the course page opens one drop-down at a time', async ({ page }) => {
-  await page.goto('/');
-  const link = page.getByRole('link', { name: /: The pile of calls$/ });
-  await expect(page.locator('.topic, .exercise-title').filter({ visible: true })).toHaveCount(0);
+test('the concepts page opens one drop-down at a time', async ({ page }) => {
+  await page.goto('/#/concepts');
+  const link = page.getByRole('link', { name: /^The call stack/ });
+  await expect(page.locator('.topic, .topic-row').filter({ visible: true })).toHaveCount(0);
   await page.getByText('Loops, functions & recursion').click();
   await expect(page.locator('.topic').filter({ visible: true })).toHaveCount(topicsOf(3).length);
   await expect(link).toBeHidden();
   await page.getByText('Recursion', { exact: true }).filter({ visible: true }).click();
   await link.click();
-  await expect(page.getByRole('heading', { name: 'The pile of calls' })).toBeVisible();
-  await button(page, 'All exercises').click();
-  await expect(page.locator('#exercise-menu').getByRole('link', { name: 'The pile of calls' })).toBeVisible();
-  await expect(page.locator('#exercise-menu').getByText('Print a message')).toBeHidden();
+  await expect(page.locator('#lesson-title')).toHaveText('The call stack');
+  await button(page, 'All concepts').click();
+  await expect(page.locator('#exercise-menu').getByRole('link', { name: 'The call stack' })).toBeVisible();
+  await expect(page.locator('#exercise-menu').getByText('print() and text')).toBeHidden();
   // Coming back opens the place where you stopped.
-  await page.goto('/');
+  await page.goto('/#/concepts');
   await expect(link).toBeVisible();
   await expect(page.locator('.topic[open]')).toHaveCount(1);
 });

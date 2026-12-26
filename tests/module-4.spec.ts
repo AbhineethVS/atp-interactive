@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { lessons } from '../src/lessons';
-import { button, playScene, says, sortCards } from './play';
+import { button, forward, notDone, playScene, says, sortCards } from './play';
 
 const module4 = lessons.filter(({ module }) => module === 4);
 
@@ -67,15 +67,14 @@ test('finish Module 4 in order', async ({ page }) => {
   for (const lesson of module4) {
     await test.step(lesson.id, async () => {
       await expect(page.locator('#lesson-title')).toContainText(lesson.title);
-      const forward = page.locator('.lesson-footer .actions > *').last();
-      await expect(forward).toBeDisabled();
+      await notDone(page);
       if (lesson.kind === 'scene') await playScene(page, lesson);
       else if (lesson.kind === 'sort') await sortCards(page, lesson);
       else await play[lesson.id](page);
       await button(page, 'Quick check').click();
-      await forward.click();
+      await forward(page).click();
     });
   }
-  await page.goto('/');
-  await expect(page.getByText(`${module4.length} of ${module4.length} complete`)).toBeVisible();
+  await page.goto('/#/concepts');
+  await expect(page.getByText(`${module4.length} of ${module4.length} done`)).toBeVisible();
 });

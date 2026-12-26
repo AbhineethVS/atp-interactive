@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { lessons } from '../src/lessons';
 import { nextOperator, workOut } from '../src/python-order';
 import { answers } from './answers';
-import { button, says } from './play';
+import { button, notDone, says } from './play';
 
 
 test('every lesson is complete and has sound questions', () => {
@@ -114,12 +114,11 @@ const play: Record<string, (page: Page) => Promise<void>> = {
 
 test('finish Module 1 in order', async ({ page }) => {
   test.setTimeout(180_000);
-  await page.goto('/');
-  await page.getByRole('link', { name: 'Start learning' }).click();
+  await page.goto('/#/learn/what-is-a-problem');
   for (const lesson of lessons.filter(({ module }) => module === 1)) {
     await test.step(lesson.id, async () => {
-      await expect(page.getByRole('heading', { name: lesson.title })).toBeVisible();
-      await expect(button(page, 'Next')).toBeDisabled();
+      await expect(page.locator('#lesson-title')).toHaveText(lesson.title);
+      await notDone(page);
       if (lesson.kind === 'code') {
         await page.getByRole('textbox', { name: 'Your Python code' }).fill(answers[lesson.id]);
         await button(page, 'Submit answer').click();
@@ -149,8 +148,8 @@ test('finish Module 1 in order', async ({ page }) => {
       await page.getByRole('link', { name: 'Next', exact: true }).click();
     });
   }
-  await page.goto('/');
-  await expect(page.getByText('21 of 21 complete')).toBeVisible();
+  await page.goto('/#/concepts');
+  await expect(page.getByText('21 of 21 done')).toBeVisible();
 });
 
 test('expressions give the same answers as Python', async ({ page }) => {
@@ -180,7 +179,7 @@ test('watch the tower puzzle, then try it', async ({ page }) => {
   await button(page, 'Show me').click();
   for (let i = 0; i < 8; i++) await page.clock.runFor(2300);
   await expect(says(page)).toContainText('Done in 7 moves');
-  await expect(button(page, 'Next')).toBeDisabled();
+  await notDone(page);
   await button(page, 'Try it myself').click();
   await expect(button(page, 'Rod A: small, middle, big, from the top')).toBeEnabled();
 });

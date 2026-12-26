@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { lessons, type BuildLesson, type FlowLesson, type TraceLesson } from '../src/lessons';
 import { runChart, runProgram } from '../src/pseudocode';
-import { button, follow, says, sortCards } from './play';
+import { button, follow, notDone, says, sortCards } from './play';
 
 const module2 = lessons.filter(({ module }) => module === 2);
 
@@ -55,14 +55,14 @@ test('finish Module 2 in order', async ({ page }) => {
   await page.goto(`/#/learn/${module2[0].id}`);
   for (const lesson of module2) {
     await test.step(lesson.id, async () => {
-      await expect(page.getByRole('heading', { name: lesson.title })).toBeVisible();
-      await expect(button(page, 'Next')).toBeDisabled();
+      await expect(page.locator('#lesson-title')).toHaveText(lesson.title);
+      await notDone(page);
       if (lesson.kind === 'trace' || lesson.kind === 'flowchart') {
         const { all, runs } = lesson.kind === 'trace' ? lesson.trace : lesson.flow;
         for (const [i, steps] of stepsOf(lesson).entries()) {
           if (i > 0 && !all) break;
           if (i > 0) {
-            await expect(button(page, 'Next')).toBeDisabled();
+            await notDone(page);
             await button(page, `Now try ${runs[i].name}`).click();
           }
           await follow(page, steps);
@@ -95,6 +95,6 @@ test('finish Module 2 in order', async ({ page }) => {
       await page.getByRole('link', { name: 'Next', exact: true }).click();
     });
   }
-  await page.goto('/');
-  await expect(page.getByText(`${module2.length} of ${module2.length} complete`)).toBeVisible();
+  await page.goto('/#/concepts');
+  await expect(page.getByText(`${module2.length} of ${module2.length} done`)).toBeVisible();
 });

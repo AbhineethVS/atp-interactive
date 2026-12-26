@@ -1,25 +1,26 @@
 import { createRoot } from 'react-dom/client';
 import { useEffect, useState } from 'react';
 import { Check } from 'pixelarticons/react/Check.js';
-import { BookOpen } from 'pixelarticons/react/BookOpen.js';
 import { ChevronDown } from 'pixelarticons/react/ChevronDown.js';
+import { ArrowRight } from 'pixelarticons/react/ArrowRight.js';
 import { TestTube } from 'pixelarticons/react/TestTube.js';
 import '@fontsource/mulish/latin-500.css';
 import '@fontsource/mulish/latin-700.css';
 import '@fontsource/mulish/latin-800.css';
 import '@fontsource-variable/bitcount-single/full.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
+import { allQuestions, keyOf, paperLink, papers, topicLink, topics } from './exam';
+import { findQuestion, Home, PaperPage, QuestionPage, TopicPage } from './exam-pages';
 import { LessonView } from './lesson-view';
-import { lessonLink, lessons, moduleOf, modules, topicsOf, type Lesson } from './lessons';
-import { SortingBars } from './sorting-bars';
+import { lessonLink, lessons, modules, topicsOf, type Lesson } from './lessons';
 import './styles.css';
 import './activities.css';
 
-type Progress = { drafts: Record<string, string>; completed: string[]; last?: string };
+type Progress = { drafts: Record<string, string>; completed: string[]; known: string[]; last?: string };
 const progressKey = 'atp-adventure.progress.v1';
 
 function getProgress(): Progress {
-  const empty: Progress = { drafts: {}, completed: [] };
+  const empty: Progress = { drafts: {}, completed: [], known: [] };
   try {
     const saved = JSON.parse(localStorage.getItem(progressKey) ?? 'null');
     if (!saved) return empty;
@@ -28,12 +29,14 @@ function getProgress(): Progress {
       if (Array.isArray(saved.completed) && saved.completed.includes(id)) empty.completed.push(id);
       if (saved.last === id) empty.last = id;
     }
+    if (Array.isArray(saved.known)) empty.known = allQuestions.map(keyOf).filter((key) => saved.known.includes(key));
   } catch { /* Continue without saved progress. */ }
   return empty;
 }
 
-function Header({ lesson, total }: { lesson?: Lesson; total: number }) {
-  const percent = Math.round((total / lessons.length) * 100);
+const pages = [['#/', 'Revise'], ['#/concepts', 'Concepts'], ['#/practice', 'Practice']] as const;
+
+function Header({ page }: { page: string }) {
   return (
     <header className="site-header">
       <a className="brand" href="#/" aria-label="ATP Adventure home">
@@ -44,57 +47,51 @@ function Header({ lesson, total }: { lesson?: Lesson; total: number }) {
         </svg>
         <span>ATP Adventure</span>
       </a>
-      {lesson && (
-        <nav className="crumbs" aria-label="Breadcrumb">
-          <a href="#/">{moduleOf(lesson).label}</a><span aria-hidden="true">/</span><strong>{moduleOf(lesson).title}</strong>
-        </nav>
-      )}
-      <div className="progress" role="progressbar" aria-label="Course progress" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
-        <span className="progress-track"><i style={{ width: `${Math.max(percent, 7)}%` }} /></span>
-        <span>{percent}%</span>
-      </div>
-      {lesson && <a className="button yellow header-action" href="#/">Course map</a>}
+      <nav className="site-nav" aria-label="Main">
+        {pages.map(([link, name]) => <a key={link} href={link} aria-current={page === link ? 'true' : undefined}>{name}</a>)}
+      </nav>
     </header>
   );
 }
 
-function Course({ progress }: { progress: Progress }) {
-  const { completed, last } = progress;
-  const upNext = lessons.find(({ id }) => !completed.includes(id));
+function Concepts({ progress: { completed, last } }: { progress: Progress }) {
   // Coming back opens the place where you stopped. Everything else stays closed.
-  const current = lessons.find(({ id }) => id === last);
+  const current = lessons.find(({ id, module }) => id === last && module < 6);
   const count = (list: readonly Lesson[]) => list.filter(({ id }) => completed.includes(id)).length;
   return (
-    <main className="course" id="main" tabIndex={-1}>
-      <section className="hero">
-        <div className="shell">
-          <div>
-            <h1>Algorithmic Thinking</h1>
-            <p>Learn to solve problems one small step at a time. No experience needed.</p>
-            <a className="button yellow large" href={lessonLink(last ?? lessons[0].id)}>{last ? 'Continue learning' : 'Start learning'}</a>
-          </div>
-          <SortingBars />
-        </div>
-      </section>
-      <div className="shell chapters">
-        {modules.map((module) => {
-          const inModule = lessons.filter((lesson) => lesson.module === module.number);
+    <main className="course shell" id="main" tabIndex={-1}>
+      <div className="page-top">
+        <div><h1>Concepts</h1><p>See each idea step by step, then try it yourself.</p></div>
+        {current && <a className="button yellow" href={lessonLink(current.id)}>Continue</a>}
+      </div>
+      <div className="chapters">
+        {modules.slice(0, 5).map(({ number, mark, title }) => {
+          const inModule = lessons.filter((lesson) => lesson.module === number);
           return (
-            <details className="chapter" key={module.number} open={current?.module === module.number}>
+            <details className="chapter" key={number} open={current?.module === number}>
               <summary>
-                <span className="chapter-number" aria-hidden="true">{module.mark === 'lab' ? <TestTube width={30} height={30} /> : module.mark === 'revision' ? <BookOpen width={30} height={30} /> : module.mark}</span>
-                <h2>{module.title}</h2>
-                <span className="count">{count(inModule)} of {inModule.length} complete</span>
+                <span className="chapter-number" aria-hidden="true">{mark === 'lab' ? <TestTube width={30} height={30} /> : mark}</span>
+                <h2>{title}</h2>
+                <span className="count">{count(inModule)} of {inModule.length} done</span>
                 <ChevronDown width={28} height={28} aria-hidden="true" />
               </summary>
-              {topicsOf(module.number).map(({ topic, lessons: inTopic }) => (
+              {topicsOf(number).map(({ topic, lessons: inTopic }) => (
                 <details className="topic" key={topic} open={!!current && inTopic.includes(current)}>
                   <summary>
                     <h3>{topic}</h3>
                     <span className="count">{count(inTopic)} of {inTopic.length}</span>
                     <ChevronDown width={24} height={24} aria-hidden="true" />
                   </summary>
-                  <ol>{inTopic.map((lesson) => <Exercise key={lesson.id} lesson={lesson} done={completed.includes(lesson.id)} upNext={lesson === upNext} />)}</ol>
+                  <ul>
+                    {inTopic.map(({ id, title: name, concept }) => (
+                      <li key={id}>
+                        <a className="topic-row" href={lessonLink(id)}>
+                          <span><strong>{name}</strong><span className="quiet">{concept}</span></span>
+                          {completed.includes(id) && <span className="success done"><Check width={20} height={20} aria-hidden="true" />Done</span>}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </details>
               ))}
             </details>
@@ -105,23 +102,41 @@ function Course({ progress }: { progress: Progress }) {
   );
 }
 
-function Exercise({ lesson, done, upNext }: { lesson: Lesson; done: boolean; upNext: boolean }) {
-  const label = done ? 'Done' : upNext ? 'Start' : 'Open';
+function Practice({ completed }: { completed: readonly string[] }) {
   return (
-    <li>
-      <span className="exercise-number">Exercise {lessons.indexOf(lesson) + 1}</span>
-      <span className="exercise-title">{lesson.title}</span>
-      <a className={upNext ? 'button blue' : 'button'} href={lessonLink(lesson.id)} aria-label={`${label}: ${lesson.title}`}>
-        {done && <Check width={18} height={18} className="success" aria-hidden="true" />}{label}
-      </a>
-    </li>
+    <main className="course shell" id="main" tabIndex={-1}>
+      <div className="page-top"><div><h1>Practice</h1><p>Short rounds to check what you remember.</p></div></div>
+      <div className="sections">
+        {topicsOf(6).map(({ topic, lessons: inTopic }) => (
+          <section key={topic}>
+            <h2 className="section-title">{topic}</h2>
+            <div className="tiles four">
+              {inTopic.map(({ id }, i) => (
+                <a className="tile" key={id} href={lessonLink(id)}>
+                  <strong>{modules[i].label}</strong>
+                  <span>{modules[i].title}</span>
+                  <span className="tile-end">{completed.includes(id) ? 'Done' : 'Start'} <ArrowRight width={22} height={22} aria-hidden="true" /></span>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </main>
   );
 }
 
 function App() {
   const [route, setRoute] = useState(window.location.hash || '#/');
   const [progress, setProgress] = useState(getProgress);
+  const [lastTopic, setLastTopic] = useState<string>();
   const lesson = lessons.find(({ id }) => route === lessonLink(id));
+  const asked = findQuestion(route);
+  const topic = topics.find(({ id }) => route === topicLink(id));
+  const paper = papers.find(({ id }) => route === paperLink(id));
+  const practice = route === '#/practice' || lesson?.module === 6;
+  const page = practice ? '#/practice' : lesson || route === '#/concepts' ? '#/concepts' : '#/';
+  const name = lesson?.title ?? topic?.name ?? (asked ? `${asked.paper.title}, question ${asked.question.id}` : paper?.title) ?? pages.find(([link]) => link === route && link !== '#/')?.[1];
 
   useEffect(() => {
     function onNavigate() {
@@ -133,13 +148,15 @@ function App() {
   }, []);
 
   useEffect(() => {
-    document.title = lesson ? `${lesson.title} · ATP Adventure` : 'ATP Adventure';
+    document.title = name ? `${name} · ATP Adventure` : 'ATP Adventure';
     document.getElementById('main')?.focus({ preventScroll: true });
-  }, [route, lesson]);
+  }, [route, name]);
 
   useEffect(() => {
     if (lesson) setProgress((current) => current.last === lesson.id ? current : { ...current, last: lesson.id });
   }, [lesson]);
+
+  useEffect(() => { if (topic) setLastTopic(topic.id); }, [topic]);
 
   useEffect(() => {
     try { localStorage.setItem(progressKey, JSON.stringify(progress)); }
@@ -147,9 +164,9 @@ function App() {
   }, [progress]);
 
   return (
-    <div className={lesson ? 'app lesson-app' : 'app'}>
+    <div className={lesson || asked || topic ? 'app lesson-app' : 'app'}>
       <button className="button skip" onClick={() => document.getElementById('main')?.focus()}>Skip to main content</button>
-      <Header lesson={lesson} total={progress.completed.length} />
+      <Header page={page} />
       {lesson ? (
           <LessonView
             key={lesson.id}
@@ -159,9 +176,16 @@ function App() {
             onDraft={(value) => setProgress((current) => ({ ...current, drafts: { ...current.drafts, [lesson.id]: value } }))}
             onPass={() => setProgress((current) => current.completed.includes(lesson.id) ? current : { ...current, completed: [...current.completed, lesson.id] })}
           />
-      ) : (
+      ) : asked ? (
+        <QuestionPage
+          key={route}
+          asked={asked}
+          known={progress.known.includes(keyOf(asked))}
+          onKnow={(known) => setProgress((current) => ({ ...current, known: known ? [...current.known, keyOf(asked)] : current.known.filter((key) => key !== keyOf(asked)) }))}
+        />
+      ) : topic ? <TopicPage key={topic.id} topic={topic} /> : (
         <>
-          <Course progress={progress} />
+          {paper ? <PaperPage paper={paper} known={progress.known} /> : route === '#/concepts' ? <Concepts progress={progress} /> : practice ? <Practice completed={progress.completed} /> : <Home known={progress.known} lastTopic={lastTopic} />}
           <footer className="site-footer">
             <p>Built with <span role="img" aria-label="love">❤️</span> by <a href="https://github.com/AbhineethVS" target="_blank" rel="noreferrer">ABHINEETH V S</a></p>
           </footer>

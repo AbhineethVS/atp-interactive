@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { lessons } from '../src/lessons';
+import { notDone } from './play';
 
 const open = (page: Page, id: string) => page.goto(`/#/learn/${id}`);
 const editor = (page: Page) => page.getByRole('textbox', { name: 'Your Python code' });
@@ -22,10 +23,10 @@ test('keep drafts and progress after a refresh', async ({ page }) => {
   await expect(question.getByRole('status')).toContainText('Yes.');
   await page.reload();
   await expect(editor(page)).toContainText('print("Hello")');
-  await page.goto('/');
-  await expect(page.getByRole('link', { name: 'Done: Print a message' })).toBeVisible();
-  await page.getByRole('link', { name: 'Continue learning' }).click();
-  await expect(page.getByRole('heading', { name: 'Print a message' })).toBeVisible();
+  await page.goto('/#/concepts');
+  await expect(page.getByRole('link', { name: /^print\(\) and text.*Done$/ })).toBeVisible();
+  await page.getByRole('link', { name: 'Continue' }).click();
+  await expect(page.locator('#lesson-title')).toHaveText('print() and text');
 });
 
 test('show what the user typed after a prompt', async ({ page }) => {
@@ -38,7 +39,7 @@ test('show what the user typed after a prompt', async ({ page }) => {
 
 test('finish the greedy lesson', async ({ page }) => {
   await open(page, 'greedy-choices');
-  await expect(page.getByRole('heading', { name: 'Pick the best one now' })).toBeVisible();
+  await expect(page.locator('#lesson-title')).toHaveText('The greedy approach');
   await page.getByRole('button', { name: 'Task of 6 hours' }).click();
   await page.getByRole('button', { name: 'Task of 3 hours' }).click();
   await expect(page.getByText('That task needs 3 hours, but you have only 2 hours left.')).toBeVisible();
@@ -55,8 +56,8 @@ test('finish the greedy lesson', async ({ page }) => {
   await page.getByRole('button', { name: 'Coin of 3' }).click();
   await page.getByRole('button', { name: 'Coin of 3' }).click();
   await expect(page.getByText('You beat greedy!', { exact: false })).toBeVisible();
-  await page.goto('/');
-  await expect(page.getByText(`1 of ${lessons.filter(({ module }) => module === 4).length} complete`)).toBeVisible();
+  await page.goto('/#/concepts');
+  await expect(page.getByText(`1 of ${lessons.filter(({ module }) => module === 4).length} done`)).toBeVisible();
 });
 
 const mistakes: Record<string, [code: string, says: string, suggests: string][]> = {
@@ -119,7 +120,7 @@ for (const [lesson, cases] of Object.entries(mistakes)) {
       await submit(page, code);
       await expect(terminal(page), code).toContainText(says);
       await expect(terminal(page).locator('.fix'), code).toContainText(suggests);
-      await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeDisabled();
+      await notDone(page);
     }
   });
 }
@@ -147,7 +148,7 @@ test('play runs the steps and stops at a question', async ({ page }) => {
   await expect(page.getByText('Step 5 of')).toBeVisible();
   await page.getByRole('button', { name: '5', exact: true }).click();
   await expect(page.getByText('Step 1 of')).toBeVisible();
-  await expect(page.getByText('SET total = 0')).toBeVisible();
+  await expect(page.locator('#activity').getByText('SET total = 0')).toBeVisible();
 });
 
 test('fits a phone and can retry a failed runtime without losing edits', async ({ page }) => {

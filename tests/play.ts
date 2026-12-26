@@ -2,7 +2,11 @@ import { expect, type Page } from '@playwright/test';
 import type { SceneLesson, SortLesson } from '../src/lessons';
 import type { Step } from '../src/step-player';
 
-export const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: typeof name === 'string' });
+/** A button outside the quick check, which can have answers with the same text. */
+export const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: typeof name === 'string' }).and(page.locator('button:not(#after *)'));
+/** The last link in the footer turns yellow when the activity is finished. */
+export const forward = (page: Page) => page.locator('.lesson-footer .actions > *').last();
+export const notDone = (page: Page) => expect(forward(page)).not.toHaveClass(/yellow/);
 export const says = (page: Page) => page.locator('.player-body, .terminal-body');
 
 /** Plays one run, and gives a wrong answer first at every question. */
@@ -24,7 +28,7 @@ export async function playScene(page: Page, { scene: { runs, all } }: SceneLesso
   for (const [i, { name, steps }] of runs.entries()) {
     if (i > 0 && !all) break;
     if (i > 0) {
-      await expect(button(page, 'Next')).toBeDisabled();
+      await notDone(page);
       await button(page, `Now try ${name}`).click();
     }
     await follow(page, steps);

@@ -44,6 +44,7 @@ export function evaluate(expression: string, vars: Row): Value | boolean {
       return value;
     }
     if (token === 'NOT') return !single();
+    if (token === '-') return -Number(single());
     if (token.startsWith('"')) return token.slice(1, -1);
     if (!isName(token)) return Number(token);
     if (!(token in vars)) throw new Error(`${token} has no value in: ${expression}`);

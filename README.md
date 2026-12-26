@@ -1,36 +1,25 @@
 # ATP Adventure
 
-A free website for learning **Algorithmic Thinking with Python (UCEST105)**, a first-year KTU subject.
+A free website to revise **Algorithmic Thinking with Python (UCEST105)**, a first-year KTU subject.
 
-It explains one small idea at a time in simple words. Then you try the idea yourself, with a puzzle, a step-by-step animation, or a short Python program. You don't need to know any coding to start.
+It has previous question papers with answers, short notes on every topic, and small animations that show how each idea works.
 
-![The course page](docs/images/course.png)
+![The home page](docs/images/home.png)
 
 ## What's inside
 
-There are 120 exercises. The modules follow the order of the syllabus.
+- **Previous papers:** the December 2024 and December 2025 exams and the model paper, 70 questions in all. Each answer shows how the marks could be split.
+- **Topics:** 24 short pages. Each one has the definition, an example, how to write it in the exam, and every past question on it.
+- **Concepts:** 92 short lessons and 18 lab experiments that you can try yourself.
+- **Practice:** flashcards and mixed questions for each module.
 
-| Part | Exercises |
-| --- | --- |
-| 1. Problem solving & Python basics | 21 |
-| 2. Pseudocode & flowcharts | 20 |
-| 3. Loops, functions & recursion | 29 |
-| 4. Smart ways to solve problems | 22 |
-| Lab experiments | 18 |
-| Revision: flashcards, mixed questions, and practice papers | 10 |
-
-## How it works
-
-1. Pick any exercise. Nothing is locked.
-2. Read the short explanation on the left.
-3. Do the activity on the right. If you make a mistake, it tells you what went wrong in plain words.
-4. Lessons and lab experiments end with a quick check and an exam-style question.
+![A question with its answer](docs/images/answer.png)
 
 ![A lesson about merge sort](docs/images/lesson.png)
 
 There is no sign-up. Your progress is saved in your own browser.
 
-The exam questions and practice papers are made for practice. They are not official KTU papers.
+The questions are from KTU papers. The answers are our own and are not official, so check them with your notes or a teacher.
 
 ## Run it on your computer
 

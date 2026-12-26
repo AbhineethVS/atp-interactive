@@ -126,14 +126,6 @@
 .sheet > .toolbar { border-top: 2px solid var(--bar); padding-block: 9px; }
 .sheet .result { margin: 0; font: 700 64px/1 var(--pixel); color: var(--yellow); }
 .link { color: #7dd3fc; text-decoration: underline; text-underline-offset: 3px; }
-.part h2 { margin: 0 0 8px; }
-.exam-question { margin-top: 40px; }
-.exam-question .asked { display: grid; grid-template-columns: minmax(34px, auto) minmax(0, 1fr) auto; gap: 8px; }
-.exam-question .marks { color: var(--dim); white-space: nowrap; }
-.ticks { display: grid; gap: 4px; padding-bottom: 16px; }
-.ticks label { display: flex; gap: 12px; padding: 6px 0; cursor: pointer; }
-.ticks input { flex-shrink: 0; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--green); }
-.result-note { margin-top: 12px; }
 
 /* Brute force: a lock with two dials */
 .padlock { place-self: center; display: grid; justify-items: center; }

@@ -144,11 +144,9 @@ export type SceneLesson = Base & {
 export type DeckLesson = Base & { kind: 'cards'; cards: { front: string; back: string }[] };
 /** Questions taken from the lessons of one module. */
 export type MixLesson = Base & { kind: 'mix'; from: number; count: number };
-/** A practice paper. Each question has one or two choices, and each choice is a list of lessons whose exam questions it uses. */
-export type PaperLesson = Base & { kind: 'paper'; parts: { title: string; note: string; questions: string[][][] }[] };
 
 export type PlainLesson = Base & {
   kind: 'greedy' | 'keys' | 'trip' | 'guess' | 'backwards' | 'towers' | 'maze' | 'computer' | 'six-steps' | 'bits' | 'shapes' | 'lock' | 'merge' | 'coupons' | 'hats' | 'darts';
 };
 
-export type Lesson = CodeLesson | SortLesson | ExpressionLesson | TraceLesson | FlowLesson | BuildLesson | SceneLesson | DeckLesson | MixLesson | PaperLesson | PlainLesson;
+export type Lesson = CodeLesson | SortLesson | ExpressionLesson | TraceLesson | FlowLesson | BuildLesson | SceneLesson | DeckLesson | MixLesson | PlainLesson;

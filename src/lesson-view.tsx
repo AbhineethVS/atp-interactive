@@ -18,7 +18,6 @@ import { LockActivity } from './activities/lock';
 import { MazeActivity } from './activities/maze';
 import { MergeActivity } from './activities/merge';
 import { MixActivity } from './activities/mix';
-import { PaperActivity } from './activities/paper';
 import { SceneActivity } from './activities/scene';
 import { ShapesActivity } from './activities/shapes';
 import { SixStepsActivity } from './activities/six-steps';
@@ -26,7 +25,9 @@ import { SortActivity } from './activities/sort';
 import { TowersActivity } from './activities/towers';
 import { TraceActivity } from './activities/trace';
 import { TripActivity } from './activities/trip';
-import { lessonLink, lessons, modules, type Lesson, type PlainLesson } from './lessons';
+import { askedAbout, topicLink, topics } from './exam';
+import { AskedList } from './exam-pages';
+import { lessonLink, lessons, moduleOf, modules, type Lesson, type PlainLesson } from './lessons';
 import { QuickCheck } from './quick-check';
 import { Rich } from './rich';
 import { Burst } from './sorting-bars';
@@ -83,7 +84,6 @@ function Activity({ lesson, draft, onDraft, onPass }: Omit<Props, 'completed'>) 
   if (lesson.kind === 'build') return <BuildActivity lesson={lesson} onPass={onPass} />;
   if (lesson.kind === 'cards') return <CardsActivity lesson={lesson} onPass={onPass} />;
   if (lesson.kind === 'mix') return <MixActivity lesson={lesson} onPass={onPass} />;
-  if (lesson.kind === 'paper') return <PaperActivity lesson={lesson} onPass={onPass} />;
   if (lesson.kind === 'scene') return <SceneActivity lesson={lesson} onPass={onPass} />;
   const Plain = activities[lesson.kind];
   return <Plain onPass={onPass} />;
@@ -92,9 +92,15 @@ function Activity({ lesson, draft, onDraft, onPass }: Omit<Props, 'completed'>) 
 export function LessonView({ lesson, completed, draft, onDraft, onPass }: Props) {
   const [left, setLeft] = useState(50);
   const [wasCompleted] = useState(completed);
-  const index = lessons.indexOf(lesson);
-  const next = lessons[index + 1];
-  const previous = lessons[index - 1];
+  // Practice is a page of its own, so Next does not lead from the concepts into it.
+  const practice = lesson.module === 6;
+  const section = lessons.filter(({ module }) => (module === 6) === practice);
+  const home = practice ? '#/practice' : '#/concepts';
+  const index = section.indexOf(lesson);
+  const next = section[index + 1];
+  const previous = section[index - 1];
+  const asked = askedAbout(lesson.id);
+  const about = topics.filter(({ lessons: ids }) => ids.includes(lesson.id));
 
   return (
     <main className="lesson" id="main" tabIndex={-1}>
@@ -105,7 +111,7 @@ export function LessonView({ lesson, completed, draft, onDraft, onPass }: Props)
             <button type="button" className="jump-link" onClick={jumpToActivity}>Jump to activity</button>
           </div>
           <div className="prose">
-            <h1 id="lesson-title">{String(index + 1).padStart(2, '0')}. {lesson.title}</h1>
+            <h1 id="lesson-title">{lesson.title}</h1>
             <h2><span aria-hidden="true">#</span> {lesson.concept}</h2>
             {lesson.intro.map((text) => <p key={text}><Rich>{text}</Rich></p>)}
             {lesson.example && (
@@ -136,34 +142,39 @@ export function LessonView({ lesson, completed, draft, onDraft, onPass }: Props)
             )}
           </div>
 
-          {completed && (
-            <div id="after" tabIndex={-1}>
-              <h2 className="bar">{lesson.module === 6 ? 'Tips' : 'What you learned'}</h2>
-              <div className="prose section">
-                <ul className="learned">{lesson.learned.map((text) => <li key={text}><Rich>{text}</Rich></li>)}</ul>
-              </div>
-              {lesson.quiz.length > 0 && (
-                <>
-                  <h2 className="bar">Quick check</h2>
-                  <div className="prose section">
-                    {lesson.quiz.map((question) => <QuickCheck key={question.ask} question={question} />)}
-                  </div>
-                </>
-              )}
-              {lesson.exam && (
-                <>
-                  <h2 className="bar">Exam practice <span>{lesson.exam.marks} marks</span></h2>
-                  <div className="prose section">
-                    <p><Rich>{lesson.exam.question}</Rich></p>
-                    <details>
-                      <summary>Show a model answer <ChevronDown width={20} height={20} aria-hidden="true" /></summary>
-                      <ol className="points">{lesson.exam.points.map((text) => <li key={text}><Rich>{text}</Rich></li>)}</ol>
-                    </details>
-                  </div>
-                </>
-              )}
+          <div id="after" tabIndex={-1}>
+            <h2 className="bar">{practice ? 'Tips' : 'Key points'}</h2>
+            <div className="prose section">
+              <ul className="learned">{lesson.learned.map((text) => <li key={text}><Rich>{text}</Rich></li>)}</ul>
             </div>
-          )}
+            {lesson.quiz.length > 0 && (
+              <>
+                <h2 className="bar">Quick check</h2>
+                <div className="prose section">
+                  {lesson.quiz.map((question) => <QuickCheck key={question.ask} question={question} />)}
+                </div>
+              </>
+            )}
+            {asked.length > 0 && (
+              <>
+                <h2 className="bar">Past questions</h2>
+                <AskedList list={asked.slice(0, 3)} />
+                <p className="more">{about.map(({ id, name }) => <a className="link" key={id} href={topicLink(id)}>All about {name}</a>)}</p>
+              </>
+            )}
+            {lesson.exam && (
+              <>
+                <h2 className="bar">Extra practice <span>{lesson.exam.marks} marks</span></h2>
+                <div className="prose section">
+                  <p><Rich>{lesson.exam.question}</Rich></p>
+                  <details>
+                    <summary>Show a model answer <ChevronDown width={20} height={20} aria-hidden="true" /></summary>
+                    <ol className="points">{lesson.exam.points.map((text) => <li key={text}><Rich>{text}</Rich></li>)}</ol>
+                  </details>
+                </div>
+              </>
+            )}
+          </div>
         </section>
 
         <Splitter axis="x" label="Resize lesson text" value={left} onChange={setLeft} />
@@ -172,9 +183,9 @@ export function LessonView({ lesson, completed, draft, onDraft, onPass }: Props)
       </div>
 
       <footer className="lesson-footer">
-        <button type="button" className="button icon" popoverTarget="exercise-menu" aria-label="All exercises" title="All exercises"><Bulletlist width={20} height={20} aria-hidden="true" /></button>
-        <nav id="exercise-menu" popover="auto" aria-label="Exercises">
-          {modules.map(({ number, title }) => (
+        <button type="button" className="button icon" popoverTarget="exercise-menu" aria-label="All concepts" title="All concepts"><Bulletlist width={20} height={20} aria-hidden="true" /></button>
+        <nav id="exercise-menu" popover="auto" aria-label="All concepts">
+          {modules.filter(({ number }) => (number === 6) === practice).map(({ number, title }) => (
             <details key={number} open={number === lesson.module}>
               <summary>{title} <ChevronDown width={20} height={20} aria-hidden="true" /></summary>
               {lessons.filter(({ module }) => module === number).map((item) => (
@@ -185,13 +196,11 @@ export function LessonView({ lesson, completed, draft, onDraft, onPass }: Props)
         </nav>
         <div className="lesson-position">
           <strong>{lesson.title}</strong>
-          <span>Exercise {index + 1} / {lessons.length}</span>
+          <span>{moduleOf(lesson).label}: {lesson.topic}</span>
         </div>
         <div className="actions">
-          <a className="button wide" href={previous ? lessonLink(previous.id) : '#/'}>Back</a>
-          {completed
-            ? <a className="button wide yellow" href={next ? lessonLink(next.id) : '#/'}>{next ? 'Next' : 'Finish'}</a>
-            : <button className="button wide" disabled title="Finish the activity to continue">{next ? 'Next' : 'Finish'}</button>}
+          <a className="button wide" href={previous ? lessonLink(previous.id) : home}>Back</a>
+          <a className={completed ? 'button wide yellow' : 'button wide'} href={next ? lessonLink(next.id) : home}>{next ? 'Next' : 'Finish'}</a>
         </div>
         {completed && !wasCompleted && <Burst />}
       </footer>

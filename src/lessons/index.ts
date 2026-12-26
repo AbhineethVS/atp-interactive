@@ -14,9 +14,9 @@ export const modules = [
   { number: 1, mark: '1', label: 'Module 1', title: 'Problem solving & Python basics' },
   { number: 2, mark: '2', label: 'Module 2', title: 'Pseudocode & flowcharts' },
   { number: 3, mark: '3', label: 'Module 3', title: 'Loops, functions & recursion' },
-  { number: 4, mark: '4', label: 'Module 4', title: 'Smart ways to solve problems' },
+  { number: 4, mark: '4', label: 'Module 4', title: 'Computational approaches to problem solving' },
   { number: 5, mark: 'lab', label: 'Lab', title: 'Lab experiments' },
-  { number: 6, mark: 'revision', label: 'Revision', title: 'Revision & practice papers' },
+  { number: 6, mark: 'practice', label: 'Practice', title: 'Quick practice' },
 ] as const;
 
 export const moduleOf = (lesson: Lesson) => modules[lesson.module - 1];

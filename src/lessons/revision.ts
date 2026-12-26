@@ -1,11 +1,11 @@
-import type { DeckLesson, Lesson, MixLesson, PaperLesson } from './types';
+import type { DeckLesson, Lesson, MixLesson } from './types';
 
 const deck = (module: number, title: string, about: string, cards: [front: string, back: string][]): DeckLesson => ({
   id: `cards-module-${module}`,
   module: 6,
   topic: 'Flashcards',
   kind: 'cards',
-  title: `Module ${module} cards`,
+  title: `Module ${module}: flashcards`,
   concept: title,
   intro: [`These cards have the most important ideas from Module ${module}: ${about}`, 'First answer in your own words. Only then turn the card. Trying to remember is what makes it stick.'],
   task: ['Turn each card. If you did not know it, press **Show it again later**, and it comes back at the end.'],
@@ -19,7 +19,7 @@ const mix = (from: number): MixLesson => ({
   module: 6,
   topic: 'Mixed questions',
   kind: 'mix',
-  title: `Module ${from} mix`,
+  title: `Module ${from}: mixed questions`,
   concept: '10 questions',
   intro: [`Here are 10 questions from all over Module ${from}. They are in a new order each time.`, 'If you pick a wrong answer, you see why, and you can try again. At the end you see which lessons to look at once more.'],
   task: ['Answer all 10. Try to get each one right the first time.'],
@@ -27,23 +27,6 @@ const mix = (from: number): MixLesson => ({
   quiz: [],
   from,
   count: 10,
-});
-
-const paper = (number: number, parts: string[][][][]): PaperLesson => ({
-  id: `practice-paper-${number}`,
-  module: 6,
-  topic: 'Practice papers',
-  kind: 'paper',
-  title: `Practice paper ${number}`,
-  concept: '60 marks, 2 hours 30 minutes',
-  intro: ['This is not a real question paper. We made it ourselves, with the same pattern as the KTU exam.', '**Part A** has 8 questions of 3 marks. Answer all of them. **Part B** has 4 questions of 9 marks. For each one, you choose one of two.', 'About 20 minutes for each 9-mark question and 6 minutes for each 3-mark question leaves you time to check.'],
-  task: ['Write your answers on paper first, as in the exam.', 'Then open **Check my answer** and tick the points that you had. Your marks are added up at the top.'],
-  learned: ['Write the steps, not only the final answer. Steps get marks.', 'Add a small example or a diagram when you can.', 'Do the questions you know best first.'],
-  quiz: [],
-  parts: [
-    { title: 'Part A', note: 'Answer all questions. Each one has 3 marks.', questions: parts[0] },
-    { title: 'Part B', note: 'Answer one question from each pair. Each one has 9 marks.', questions: parts[1] },
-  ],
 });
 
 export const revision: Lesson[] = [
@@ -91,7 +74,7 @@ export const revision: Lesson[] = [
     ['What is circularity in recursion?', 'The function calls itself forever, because the base case is missing or is never reached. Python gives a `RecursionError`.'],
     ['How does Euclid’s method find the GCD?', '`gcd(a, b)` is `gcd(b, a % b)`. When b is 0, the answer is a.'],
   ]),
-  deck(4, 'Smart ways to solve problems', 'the five approaches.', [
+  deck(4, 'Computational approaches to problem solving', 'the five approaches.', [
     ['What is brute force?', 'Try every possible answer. It is simple and always works, but it is slow for big problems.'],
     ['How many codes does a padlock with 4 digits have?', '10 × 10 × 10 × 10 = 10000'],
     ['What are the three steps of divide and conquer?', 'Divide the problem into parts. Conquer: solve the parts. Combine the answers.'],
@@ -108,22 +91,4 @@ export const revision: Lesson[] = [
     ['n people get their hats back at random. How many get their own, on average?', '1, for any n. Each person has a chance of 1/n, and n × 1/n is 1.'],
   ]),
   ...[1, 2, 3, 4].map(mix),
-  paper(1, [
-    [[['rule-of-thumb']], [['use-variables']], [['what-is-pseudocode']], [['repeat-until']], [['pick-a-collection']], [['call-itself']], [['try-every-code']], [['the-same-work-again']]],
-    [
-      [['six-steps', 'kinds-of-values'], ['close-the-gap', 'work-backwards']],
-      [['write-largest-of-many', 'flowchart-shapes'], ['draw-largest-of-many', 'which-loop']],
-      [['pile-of-calls', 'never-ending-calls'], ['count-with-a-dictionary', 'return-two-things']],
-      [['merge-sort', 'fill-a-table'], ['fill-the-bag', 'find-pi']],
-    ],
-  ]),
-  paper(2, [
-    [[['trial-and-error']], [['what-goes-first']], [['repeat-while-true']], [['write-factorial']], [['numbers-from-range']], [['big-job-small-jobs']], [['greedy-choices']], [['climb-the-stairs']]],
-    [
-      [['choose-a-strategy', 'go-back-and-try-again'], ['inside-a-computer', 'true-or-false', 'use-math-tools']],
-      [['draw-traffic-light', 'draw-larger-of-two'], ['reverse-a-number', 'follow-the-steps']],
-      [['largest-divider', 'add-with-ones'], ['write-a-function', 'jump-into-a-function']],
-      [['binary-search', 'random-tools'], ['greedy-or-saved', 'recursion-or-saved']],
-    ],
-  ]),
 ];

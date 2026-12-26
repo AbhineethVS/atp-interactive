@@ -167,7 +167,7 @@ const experiments: Experiment[] = [
   },
   {
     id: 'lab-numpy-arrays',
-    topic: 'Arrays, choices and loops',
+    topic: 'Arrays, conditions and loops',
     title: 'Change a NumPy array',
     intro: ['A NumPy array has a fixed size. So to add or remove something, NumPy makes a **new** array for you.', '`np.append(a, x)` adds x to the end. `np.delete(a, i)` removes the item at position i.'],
     example: 'import numpy as np\n\na = np.array([5, 6, 7])\na = np.append(a, 8)\nprint(a)\na = np.delete(a, 0)\nprint(a)',
@@ -201,7 +201,7 @@ const experiments: Experiment[] = [
   },
   {
     id: 'lab-largest-of-three',
-    topic: 'Arrays, choices and loops',
+    topic: 'Arrays, conditions and loops',
     title: 'Largest of three',
     intro: ['You built this as a flowchart. Now write it in Python. `and` lets you check two things at once.'],
     example: 'age = 15\nif age > 12 and age < 20:\n    print("Teenager")\nelse:\n    print("Not a teenager")',
@@ -234,7 +234,7 @@ const experiments: Experiment[] = [
   },
   {
     id: 'lab-temperature',
-    topic: 'Arrays, choices and loops',
+    topic: 'Arrays, conditions and loops',
     title: 'Change the temperature',
     intro: ['In India we use Celsius. In the USA they use Fahrenheit.', 'Celsius to Fahrenheit: multiply by 9, divide by 5, and add 32.', 'Fahrenheit to Celsius: take away 32 first, then multiply by 5 and divide by 9.'],
     example: 'km = 5\nmetres = km * 1000\nprint(metres)',
@@ -264,7 +264,7 @@ const experiments: Experiment[] = [
   },
   {
     id: 'lab-star-pattern',
-    topic: 'Arrays, choices and loops',
+    topic: 'Arrays, conditions and loops',
     title: 'Print a star pattern',
     intro: ['Patterns are good practice for a loop inside a loop. The outer loop picks the row. The inner loop prints the stars in it.', 'To stay on the same line, write `end=" "` in `print`.'],
     example: 'for i in range(2):\n    for j in range(3):\n        print("#", end=" ")\n    print()',
@@ -298,7 +298,7 @@ const experiments: Experiment[] = [
   },
   {
     id: 'lab-prime-numbers',
-    topic: 'Arrays, choices and loops',
+    topic: 'Arrays, conditions and loops',
     title: 'Prime numbers',
     intro: ['A **prime** number can be divided only by 1 and itself, like 2, 3, 5 and 7. 1 is not a prime.', 'To check a number, try to divide it by every smaller number from 2. If nothing divides it, it is a prime.'],
     example: 'n = 9\nprime = True\nfor d in range(2, n):\n    if n % d == 0:\n        prime = False\nprint(prime)',

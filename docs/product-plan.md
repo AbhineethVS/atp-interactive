@@ -4,44 +4,19 @@
 
 ## What we're making
 
-A guided course for one subject, with more theory and algorithms than code. **Learn** gives students a path, **Practice** gives them extra problems, **Build** lets them put skills together, and **Playground** is a quiet place to try an idea without being graded.
-
-The launch audience is KTU first-years, including students who have never opened a code editor. A student should be able to start without an account and return to the same spot on the same browser. They can follow the recommended order or jump straight to a topic they need for class.
+A revision site for one subject. Students open it before the exam to look at previous papers, revise a topic, or clear up one idea. They are KTU first-years, and nobody needs an account.
 
 ## The pages
 
-### Course page — `/` · First build
+- **Revise (`#/`):** the previous papers, the topics asked in every paper, and all topics in a drop-down for each module. Labels show which papers asked each topic.
+- **Paper (`#/papers/2024`):** the whole paper, with Part A, then Part B by module.
+- **Question (`#/papers/2024/9a`):** the question on the left and the answer on the right. The answer stays closed until the student asks for it. **I can answer this** keeps count of what is done.
+- **Topic (`#/topics/recursion`):** the definition, notes, and how to write it in the exam on the left. Past questions and lessons are on the right.
+- **Concepts (`#/concepts`):** the lessons by module, with the lab last.
+- **Lesson (`#/learn/merge-sort`):** the idea on the left and something to try on the right. Nothing is locked, and Next turns yellow when the activity is done. Key points, a quick check, and past questions are below the text.
+- **Practice (`#/practice`):** flashcards and mixed questions.
 
-- A large title, one line about the course, and one main button: **Start learning**. On a return visit, the button reads **Continue learning** and opens the last lesson. The chapter list follows on the same page. The only picture is a row of pixel bars that sort themselves once.
-
-### Module list — on the course page · First build
-
-- The four syllabus modules in order, then the lab and revision. Each is a drop-down with topics, and each topic is a drop-down with its exercises. All are closed on a first visit; later, the place where the student stopped is open.
-- The next suggested lesson gets the blue **Start** button; finished lessons say **Done**. No locks.
-
-### Lesson — `#/learn/:lesson` · First build
-
-- **Frame:** The lesson fills the window with a slim header (breadcrumb, progress, Course map) and footer. Only the panes scroll, and the dividers between them can be dragged.
-- **Left on desktop:** **Learn** explains one idea in a few short sentences. **Your turn** says exactly what to do. After the activity, **What you learned**, a **Quick check**, and, where it fits, **Exam practice** with a model answer open below.
-- **Right, lessons with code:** A Python editor above a terminal. **Run** tries the draft and shows output; **Submit answer** checks the task and explains what passed or what to try next. If a lesson needs input, show a labeled **Input** field alongside Run. Every error says what happened, then what to try. Leave the draft intact after a failure.
-- **Right, lessons without code:** A picture above **What is happening**. The student moves one step at a time, or presses Play, and the lesson stops to ask what comes next.
-- **Bottom:** Previous and Next. The suggested next step is emphasized after a pass. Students can always leave through the course map.
-- **On narrow screens:** Stack the text and the activity, with a **Jump to activity** link. The current step stays in view while the picture scrolls. Keep full-size text and controls.
-
-### Practice — `/practice` and `/practice/:exercise` · After preview
-
-- Show a short list filtered by module. Categories: **Code**, **Trace**, and **Explain**. Each card says what skill it practises and whether the student has attempted it.
-- The exercise page reuses the lesson layout but gives less guidance. Examples: fix a loop, trace a flowchart branch, or draft a short exam answer and compare it with a marking guide. Progress here doesn't block Learn.
-
-### Build — `/build` and `/build/:project` · After preview
-
-- Start with one guided project card: **Club Registration Desk**, a small terminal program using conditions, loops, and functions. Show prerequisites, what the program should do, and a starter file.
-- Inside: a brief, a checklist of small milestones, sample inputs/outputs, and the same editor. Save the draft locally and let students download their `.py` file. No public project gallery or submissions portal in the initial course.
-
-### Playground — `/playground` · After preview
-
-- A clean editor and terminal with optional input, **Run**, and **Reset**. No tasks, scores, or required steps. Keep its saved scratch file separate from lesson drafts.
-- Later, offer **Open a copy in Playground** from a lesson so students can experiment without overwriting their work.
+On phones, the two sides are stacked, and an answer comes straight after its question.
 
 ## Pixel art with room to read
 
@@ -56,7 +31,7 @@ The whole site follows the calm, full-window look of the Codédex lesson screen.
 ## References and decisions
 
 - [Codédex Python course](https://www.codedex.io/python): use the chapter-to-exercise structure; for ATP, let students revisit any published chapter without a paywall or progression gate.
-- [Codédex Projects](https://www.codedex.io/projects): use the idea of guided projects once there is enough course material to build with.
+- [Codédex Projects](https://www.codedex.io/projects): guided projects are not needed for exam revision.
 - Codédex welcome screen: one big scene and a clear way to start.
 - Codédex intro text and scene: not used. A story on top of the task made the exercises harder to understand.
 - [SAC Learn ATP course](https://saclearn.ksucet.in/courses/atp/): match its coverage and its habit of animating each algorithm. Write our own explanations, questions, and animations.

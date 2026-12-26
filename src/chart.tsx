@@ -10,9 +10,16 @@ const sizes: Record<Shape, [width: number, height: number]> = {
   oval: [92, 34], slanted: [168, 38], box: [140, 38], diamond: [184, 72], hexagon: [150, 40], module: [140, 40], circle: [44, 44], pentagon: [48, 46],
 };
 
+/** Half the width and height. Long text makes a shape wider. */
+function halves(shape: Shape, text: string) {
+  const [width, height] = sizes[shape];
+  const room = shape === 'diamond' ? text.length * 8 + 70 : shape === 'slanted' ? text.length * 7.6 + 38 : text.length * 7.6 + 20;
+  return [Math.max(width, shape === 'circle' || shape === 'pentagon' ? 0 : room) / 2, height / 2];
+}
+
 /** The outline of a shape around its centre. */
-export function outline(shape: Shape): string {
-  const [w, h] = sizes[shape].map((size) => size / 2);
+export function outline(shape: Shape, text = ''): string {
+  const [w, h] = halves(shape, text);
   switch (shape) {
     case 'oval': return `M${h - w} ${-h}H${w - h}a${h} ${h} 0 0 1 0 ${2 * h}H${h - w}a${h} ${h} 0 0 1 0 ${-2 * h}z`;
     case 'slanted': return `M${16 - w} ${-h}H${w}L${w - 16} ${h}H${-w}z`;
@@ -32,8 +39,8 @@ export function ShapeIcon({ shape, width = 34 }: { shape: Shape; width?: number 
   return <svg className="shape-icon" width={width} height={width * ((h + 6) / (box + 6))} viewBox={`${-box / 2 - 3} ${-h / 2 - 3} ${box + 6} ${h + 6}`} aria-hidden="true"><path d={outline(shape)} /></svg>;
 }
 
-function sideOf({ shape, x, y }: Node, side: Side): [number, number] {
-  const [w, h] = sizes[shape].map((size) => size / 2);
+function sideOf({ shape, x, y, text }: Node, side: Side): [number, number] {
+  const [w, h] = halves(shape, text);
   const inset = shape === 'slanted' ? 8 : 0;
   return side === 'top' ? [x, y - h] : side === 'bottom' ? [x, y + h] : side === 'left' ? [x - w + inset, y] : [x + w - inset, y];
 }
@@ -63,6 +70,7 @@ export function FlowChart({ chart, path = [], placed }: Props) {
   const xs = chart.nodes.flatMap((node) => [sideOf(node, 'left')[0] - 8, sideOf(node, 'right')[0] + 8]).concat(chart.edges.flatMap(({ via }) => via ?? []));
   const ys = chart.nodes.flatMap((node) => [sideOf(node, 'top')[1], sideOf(node, 'bottom')[1]]);
   const [left, top] = [Math.min(...xs) - 4, Math.min(...ys) - 4];
+  const [width, height] = [Math.max(...xs) + 4 - left, Math.max(...ys) + 4 - top];
   const nameOf = (id: string) => chart.nodes.find((node) => node.id === id)!.text;
   const visible = building ? chart.nodes.slice(0, placed) : chart.nodes;
   const label = visible.length
@@ -70,7 +78,7 @@ export function FlowChart({ chart, path = [], placed }: Props) {
     : 'An empty flowchart';
 
   return (
-    <svg className="flow-chart" viewBox={`${left} ${top} ${Math.max(...xs) + 4 - left} ${Math.max(...ys) + 4 - top}`} role="img" aria-label={label}>
+    <svg className="flow-chart" width={width} height={height} viewBox={`${left} ${top} ${width} ${height}`} role="img" aria-label={label}>
       <defs>
         <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l8 4-8 4z" fill="context-stroke" /></marker>
       </defs>
@@ -89,7 +97,7 @@ export function FlowChart({ chart, path = [], placed }: Props) {
         const state = building ? (i < placed ? 'visited' : i === placed ? 'next' : 'empty') : id === now ? 'now' : path.includes(id) ? 'visited' : '';
         return (
           <g key={id} className={`shape ${state}`} transform={`translate(${x} ${y})`}>
-            <path d={outline(shape)} />
+            <path d={outline(shape, text)} />
             <text>{building && i >= placed ? (i === placed ? '?' : '') : text}</text>
           </g>
         );
