@@ -159,7 +159,14 @@ function App() {
             onDraft={(value) => setProgress((current) => ({ ...current, drafts: { ...current.drafts, [lesson.id]: value } }))}
             onPass={() => setProgress((current) => current.completed.includes(lesson.id) ? current : { ...current, completed: [...current.completed, lesson.id] })}
           />
-      ) : <Course progress={progress} />}
+      ) : (
+        <>
+          <Course progress={progress} />
+          <footer className="site-footer">
+            <p>Built with <span role="img" aria-label="love">❤️</span> by <a href="https://github.com/AbhineethVS" target="_blank" rel="noreferrer">ABHINEETH V S</a></p>
+          </footer>
+        </>
+      )}
     </div>
   );
 }

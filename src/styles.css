@@ -183,6 +183,9 @@ main:focus, .workspace:focus { outline: none; }
 .burst i:nth-child(3n) { background: var(--green); }
 .burst i:nth-child(3n + 1) { background: var(--blue); }
 @keyframes burst { from { opacity: 1; } 60% { opacity: 1; } to { opacity: 0; transform: translate(var(--x), var(--y)); } }
+.site-footer { margin-top: auto; padding: 24px; border-top: 2px solid var(--line); color: var(--muted); text-align: center; }
+.site-footer a { color: var(--yellow); font-weight: 800; }
+.site-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .chapters { display: grid; gap: 16px; padding-block: 48px 72px; }
 .course summary { display: flex; align-items: center; gap: 20px; list-style: none; }
 .course summary::-webkit-details-marker { display: none; }
