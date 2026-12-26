@@ -292,6 +292,7 @@ main:focus, .workspace:focus { outline: none; }
 /* Narrow screens stack the panes and let the page scroll, with Back and Next kept in reach. */
 @media (max-width: 790px) {
   .tiles, .tiles.two { grid-template-columns: minmax(0, 1fr); }
+  .brand span { display: none; }
   .hero { min-height: 0; align-items: flex-start; padding-block: 40px 250px; }
   .hero::after { background: linear-gradient(#020617b3, #02061700 60%); }
   .tile { min-height: 128px; }
@@ -316,7 +317,7 @@ main:focus, .workspace:focus { outline: none; }
   .prose { padding-inline: 16px; }
   .prose h1 { font-size: 29px; }
   .prose h2 { font-size: 23px; }
-  .brand span, .lesson-position { display: none; }
+  .lesson-position { display: none; }
   .site-header { gap: 8px; }
   .site-nav { gap: 6px; }
   .site-nav .button { height: 42px; padding-inline: 8px; font-size: 17px; }
@@ -347,4 +348,8 @@ main:focus, .workspace:focus { outline: none; }
   .topic > summary { min-height: 52px; padding: 8px 14px 8px 16px; }
   .chapter .topic h3 { font-size: 20px; }
   .topic .count { font-size: 14px; }
+}
+
+@media (max-width: 350px) {
+  .site-nav .button { padding-inline: 4px; }
 }

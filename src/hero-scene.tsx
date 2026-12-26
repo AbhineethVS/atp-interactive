@@ -44,6 +44,8 @@ function start(canvas: HTMLCanvasElement, still: boolean) {
   const pen = canvas.getContext('2d')!;
   const back = document.createElement('canvas');
   let [w, h, shore, left, step] = [0, 0, 0, 0, 0];
+  /** On a small screen the picture is below the text, not beside it. */
+  let big = true;
   let order = still ? Array.from({ length: count }, (_, i) => i + 1) : shuffled();
   let sorting = swaps(order);
   let active: number[] = [];
@@ -57,11 +59,10 @@ function start(canvas: HTMLCanvasElement, still: boolean) {
     const paint = back.getContext('2d')!;
     const image = paint.createImageData(w, h);
     const palette = colours.map(rgb);
-    const wide = w > 200;
-    const sun = { x: Math.round(w * (wide ? .74 : .5)), y: shore - (wide ? 17 : 12), r: wide ? 29 : 19 };
+    const sun = { x: Math.round(w * (big ? .74 : .5)), y: shore - (big ? 17 : 12), r: big ? 29 : 19 };
     for (let y = 0; y < shore; y++) {
       for (let x = 0; x < w; x++) {
-        const far = Math.hypot((x - sun.x) / (wide ? 2.1 : 1.5), (y - sun.y) * 1.25) / (shore * 1.02);
+        const far = Math.hypot((x - sun.x) / (big ? 2.1 : 1.5), (y - sun.y) * 1.25) / (shore * 1.02);
         const level = Math.max(0, Math.min(colours.length - 1.01, (1 - far) * 9.6));
         let colour = palette[Math.floor(level + bayer[(y % 4) * 4 + x % 4])];
         if (Math.hypot(x - sun.x, y - sun.y) < sun.r) colour = [255, 226, 138];
@@ -80,13 +81,14 @@ function start(canvas: HTMLCanvasElement, still: boolean) {
 
   function resize() {
     const box = canvas.getBoundingClientRect();
-    const size = box.width < 700 ? 3 : 4;
+    big = box.width > 790;
+    const size = big ? 4 : 3;
     w = Math.ceil(box.width / size);
     h = Math.ceil(box.height / size);
     canvas.width = w;
     canvas.height = h;
-    shore = w > 200 ? Math.round(h * .74) : h - 24;
-    const [from, to] = w > 200 ? [.51, .87] : [.06, .94];
+    shore = big ? Math.round(h * .74) : h - 24;
+    const [from, to] = big ? [.51, .87] : [.03, .8];
     left = Math.round(w * from);
     step = Math.floor(w * (to - from) / count);
     places = order.map((_, i) => order.indexOf(i + 1));
@@ -96,7 +98,7 @@ function start(canvas: HTMLCanvasElement, still: boolean) {
   function building(size: number, now: number) {
     const x = left + Math.round(places[size - 1] * step);
     const wide = step - 2;
-    const tall = 7 + Math.round(size * Math.min(w > 200 ? 5.2 : 4, (shore - 24) / count));
+    const tall = 7 + Math.round(size * Math.min(big ? 5.2 : 4, (shore - 24) / count));
     const top = shore - tall;
     const moving = active.includes(size);
     pen.fillStyle = moving ? '#1d4ed8' : '#0a1030';
@@ -105,7 +107,7 @@ function start(canvas: HTMLCanvasElement, still: boolean) {
     pen.fillRect(x, top, wide, 1);
     pen.fillRect(x, top, 1, tall);
     for (let y = top + 3, floor = 0; y < shore - 3; y += 4, floor++) {
-      for (let k = 2, room = 0; k + 2 <= wide - 1; k += 3, room++) {
+      for (let k = wide < 5 ? 1 : 2, room = 0; k + 2 <= wide - 1; k += 3, room++) {
         const seed = size * 97 + floor * 13 + room;
         const on = moving || chance(seed + Math.floor(now / 4000 + chance(seed) * 9)) > .38;
         pen.fillStyle = on ? (moving ? '#fef9c3' : sortedAt >= 0 ? '#a3e635' : '#facc15') : '#1b2350';
@@ -167,12 +169,12 @@ function start(canvas: HTMLCanvasElement, still: boolean) {
       const light = Math.sin(now / 700 + i * 1.9);
       if (light < .1) continue;
       pen.fillStyle = `rgba(253, 186, 116, ${light * .42})`;
-      const centre = w * (w > 200 ? .74 : .5);
+      const centre = w * (big ? .74 : .5);
       pen.fillRect(Math.round(centre + (chance(i + 80) - .5) * (20 + (y - shore) * 3)), y, 3 + Math.floor(chance(i) * 6), 1);
     }
 
     const at = w + 30 - Math.round((now / 260 + w * .35) % (w + 60));
-    const deck = shore + (w > 200 ? 5 : 3) + (Math.sin(now / 900) > 0 ? 1 : 0);
+    const deck = shore + (big ? 5 : 3) + (Math.sin(now / 900) > 0 ? 1 : 0);
     boat.forEach((row, y) => [...row].forEach((key, x) => {
       if (!boatColours[key]) return;
       pen.fillStyle = boatColours[key];
@@ -181,14 +183,15 @@ function start(canvas: HTMLCanvasElement, still: boolean) {
     pen.fillStyle = 'rgba(253, 230, 138, .28)';
     for (let i = 0; i < 5; i++) pen.fillRect(at + 5 + i * 4 + (Math.sin(now / 400 + i) > 0 ? 1 : 0), deck + 10, 2, 2);
 
-    if (w > 200) {
+    if (big) {
       palm(w - 20, h, Math.round(h * .7), -9, now);
       palm(w - 8, h, Math.round(h * .44), 3, now);
-      pen.fillStyle = '#02040f';
-      for (let x = w - 58; x < w; x++) {
-        const tall = Math.round(((x - w + 58) / 58) ** 1.5 * 9 + chance(x) * 3);
-        pen.fillRect(x, h - tall, 1, tall);
-      }
+    } else palm(w - 10, h, h - shore + 70, -7, now);
+    const land = big ? 58 : 34;
+    pen.fillStyle = '#02040f';
+    for (let x = w - land; x < w; x++) {
+      const tall = Math.round(((x - w + land) / land) ** 1.5 * 9 + chance(x) * 3);
+      pen.fillRect(x, h - tall, 1, tall);
     }
   }
 
