@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { QuickCheckButton } from './quick-check';
-import { Choice, Stage } from './stage';
-import { StepPlayer, type Step } from './step-player';
+import { QuickCheckButton } from '../quick-check';
+import { Choice, Stage } from '../stage';
+import { StepPlayer, type Step } from '../step-player';
 
 type Node = 'start' | 'input' | 'ask' | 'child' | 'adult' | 'print' | 'stop';
 type FlowStep = Step & { node: Node; age?: number; price?: number; output?: number };
@@ -73,6 +73,7 @@ export function FlowchartActivity({ onPass }: { onPass: () => void }) {
 
   return (
     <Stage
+      asks
       title="Bus ticket"
       options={<Choice label="Age" values={ages} value={age} onChange={choose} />}
       picture={(

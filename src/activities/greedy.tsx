@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { QuickCheckButton } from './quick-check';
-import { Rich } from './rich';
-import { Stage } from './stage';
+import { QuickCheckButton } from '../quick-check';
+import { Happening, Stage, type Note } from '../stage';
 
 const taskHours = [2, 3, 1, 4, 6];
 const hoursFree = 8;
@@ -11,7 +10,6 @@ const sum = (values: number[]) => values.reduce((total, value) => total + value,
 const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
 
 type Phase = 'tasks' | 'tasks-done' | 'greedy-coins' | 'greedy-done' | 'own-coins' | 'done';
-type Note = { text: string; tone?: 'warning' | 'success' };
 
 const openings: Record<Phase, Note> = {
   tasks: { text: 'You have 8 free hours. Pick a task to put it in your day. Pick it again to take it out.' },
@@ -108,19 +106,13 @@ export function GreedyActivity({ onPass }: { onPass: () => void }) {
         </div>
       )}
     >
-      <section className="player" aria-label="What is happening">
-        <div className="bar"><h2>What is happening</h2></div>
-        <div className="player-body"><p className={`say ${note.tone ?? ''}`} role="status"><Rich>{note.text}</Rich></p></div>
-        <div className="toolbar">
-          <div className="actions">
-            {phase === 'tasks' && <><button type="button" className="button" onClick={() => { setPicked([]); setNote(openings.tasks); }}>Clear</button><button type="button" className="button blue" onClick={checkPlan}>Check my plan</button></>}
-            {phase === 'tasks-done' && <button type="button" className="button blue" onClick={() => go('greedy-coins')}>Try the coin puzzle</button>}
-            {phase === 'greedy-done' && <button type="button" className="button blue" onClick={() => go('own-coins')}>Try to beat greedy</button>}
-            {phase === 'own-coins' && <button type="button" className="button" onClick={() => go('own-coins')}>Clear coins</button>}
-            {phase === 'done' && <><button type="button" className="button" onClick={() => { setPicked([]); go('tasks'); }}>Start again</button><QuickCheckButton /></>}
-          </div>
-        </div>
-      </section>
+      <Happening note={note}>
+        {phase === 'tasks' && <><button type="button" className="button" onClick={() => { setPicked([]); setNote(openings.tasks); }}>Clear</button><button type="button" className="button blue" onClick={checkPlan}>Check my plan</button></>}
+        {phase === 'tasks-done' && <button type="button" className="button blue" onClick={() => go('greedy-coins')}>Try the coin puzzle</button>}
+        {phase === 'greedy-done' && <button type="button" className="button blue" onClick={() => go('own-coins')}>Try to beat greedy</button>}
+        {phase === 'own-coins' && <button type="button" className="button" onClick={() => go('own-coins')}>Clear coins</button>}
+        {phase === 'done' && <><button type="button" className="button" onClick={() => { setPicked([]); go('tasks'); }}>Start again</button><QuickCheckButton /></>}
+      </Happening>
     </Stage>
   );
 }

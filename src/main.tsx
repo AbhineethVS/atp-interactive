@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { Check } from 'pixelarticons/react/Check.js';
 import '@fontsource/mulish/latin-500.css';
 import '@fontsource/mulish/latin-700.css';
@@ -79,7 +79,12 @@ function Course({ progress }: { progress: Progress }) {
               </div>
               <div className="chapter-body">
                 <p>{topic}</p>
-                {inModule.length > 0 && <ol>{inModule.map((lesson) => <Exercise key={lesson.id} lesson={lesson} done={completed.includes(lesson.id)} upNext={lesson === upNext} />)}</ol>}
+                {inModule.length > 0 && <ol>{inModule.map((lesson, i) => (
+                  <Fragment key={lesson.id}>
+                    {lesson.topic && lesson.topic !== inModule[i - 1]?.topic && <li className="topic"><h3>{lesson.topic}</h3></li>}
+                    <Exercise lesson={lesson} done={completed.includes(lesson.id)} upNext={lesson === upNext} />
+                  </Fragment>
+                ))}</ol>}
               </div>
             </li>
           );

@@ -33,6 +33,7 @@ export function explainError({ type, message, line }: PythonError, script: strin
 
   if (type === 'NameError') {
     const name = message.match(/name '(.+?)'/)?.[1] ?? '';
+    if (name === 'math') return { what: 'Python does not know `math` yet.', fix: 'Add `import math` as the first line.' };
     const known = knownNames.find((word) => word === name.toLowerCase());
     if (known) return { what: `Capital letters matter. Python knows \`${known}\`, not \`${name}\`.`, fix: `Change \`${name}\` to \`${known}\`` };
     if (new RegExp(`^print\\s*\\(\\s*${name}\\s*\\)$`).test(source)) {
@@ -41,6 +42,11 @@ export function explainError({ type, message, line }: PythonError, script: strin
     return { what: `Python does not know the name \`${name}\`.`, fix: 'Check the spelling. If it is a variable, give it a value on an earlier line.' };
   }
 
+  if (type === 'AttributeError' && message.includes("module 'math'")) {
+    const tool = message.match(/attribute '(.+?)'/)?.[1] ?? '';
+    return { what: `The \`math\` module has no tool called \`${tool}\`.`, fix: 'Check the spelling. The square root is `math.sqrt()`' };
+  }
+  if (type === 'ModuleNotFoundError') return { what: 'Python cannot find that module.', fix: 'Check the spelling. For the maths tools, write `import math`' };
   if (type === 'TypeError' && /\bstr\b/.test(message)) return { what: 'You are doing maths with text.', fix: 'Turn the text into a number first, with `int()`' };
   if (type === 'ValueError' && message.includes('int()')) return { what: '`int()` only works with whole numbers, and it got something else.', fix: 'Type a whole number in the Input box, like 4.' };
   if (type === 'EOFError') return { what: 'Your code asked for input, but the Input box is empty.', fix: 'Type a number in the Input box, then run it again.' };
@@ -57,7 +63,7 @@ export function explainAnswer(lesson: CodeLesson, script: string, { input, outpu
 
   if (!script.replace(/#.*$/gm, '').trim()) return { what: 'There is no code yet.', fix: 'Write your code under the line that starts with `#`' };
   if (!output) return { what: 'Your code ran, but it did not show anything.', fix: 'Use `print()` to show the answer.' };
-  const what = input === undefined ? 'Your code ran, but the answer is different.' : `When the user types ${input}, the answer is not right.`;
+  const what = input === undefined ? 'Your code ran, but the answer is different.' : `When the user types ${input.split('\n').join(' and ')}, the answer is not right.`;
   if (advice) return { what, fix: advice };
   if (output.toLowerCase() === expected.toLowerCase()) return { what: 'So close! Only the capital letters are different.', fix: `Write it exactly like this: \`${expected}\`` };
   if (squash(output) === squash(expected)) return { what: 'So close! Only a space or a symbol is different.', fix: `Write it exactly like this: \`${expected}\`` };

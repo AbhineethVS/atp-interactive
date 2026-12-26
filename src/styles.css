@@ -31,6 +31,8 @@
   box-sizing: border-box;
   /* Square pixels for the heading font. The font shorthand resets this, hence !important; other fonts ignore it. */
   font-variation-settings: 'CRSV' 0, 'ELSH' 50 !important;
+  /* Show == and >= as the two keys a student has to type, not as one joined symbol. */
+  font-variant-ligatures: none !important;
 }
 body { margin: 0; min-width: 280px; }
 button, textarea { font: inherit; color: inherit; }
@@ -38,7 +40,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 button:not(:disabled), summary { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 svg { flex-shrink: 0; }
-h1, h2, p, pre, ol, ul { margin: 0; }
+h1, h2, h3, p, pre, ol, ul { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
 strong { font-weight: 800; }
 code { font: .94em var(--mono); }
@@ -141,7 +143,7 @@ main:focus, .workspace:focus { outline: none; }
 .editor-body { flex: 1 1 0; min-height: 72px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
 .editor-body > div { min-height: 0; }
 .input-row { padding-block: 8px; }
-.input-row textarea { flex: 1; min-width: 8ch; height: 36px; padding: 6px 12px; border: 2px solid #3b6396; border-radius: 0; background: var(--editor); font: 15px/1.4 var(--mono); resize: none; }
+.input-row textarea { flex: 1; min-width: 8ch; padding: 6px 12px; border: 2px solid #3b6396; border-radius: 0; background: var(--editor); font: 15px/1.4 var(--mono); resize: none; }
 .toolbar { flex-shrink: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 12px 24px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
 
@@ -178,6 +180,8 @@ main:focus, .workspace:focus { outline: none; }
 .chapter-body ol { margin-top: 12px; }
 .chapter-body li { display: grid; grid-template-columns: 160px minmax(0, 1fr) auto; align-items: center; padding-block: 8px; }
 .exercise-number { color: var(--muted); }
+.chapter-body .topic { display: block; padding-block: 20px 6px; }
+.topic h3 { font: 500 23px/1.2 var(--pixel); color: #7dd3fc; }
 .chapter-body .button { width: 130px; }
 .planned h2, .planned .chapter-number, .planned p { color: var(--dim); }
 

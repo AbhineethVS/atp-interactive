@@ -1,25 +1,24 @@
-# The trial
+# What is playable now
 
 [Back to the plan](../README.md)
 
 ## What it contains
 
-Someone opens the link, sees the four modules, and can begin immediately. Six lessons are playable, enough to try each kind of activity before the full course is built.
+Someone opens the link, sees the four modules, and can begin immediately. Module 1 is complete.
 
-| Lesson | Kind | What the student does |
-| --- | --- | --- |
-| 1. Print a message | Python | Shows the word `Hello` |
-| 2. Use variables | Python | Multiplies `price` by `quantity` |
-| 3. Ask for a number | Python | Reads a number and prints double; checked with 4 and 10 |
-| 4. Follow the steps | Pseudocode trace | Runs a loop by hand and fills in each new total |
-| 5. Read a flowchart | Flowchart | Follows a bus-ticket flowchart for ages 8 and 30 |
-| 6. Pick the best one now | Greedy puzzle | Plans a day where greedy works, then finds coins where it does not |
+| Lessons | What the student does |
+| --- | --- |
+| 1 to 8. Ways to solve a problem | Sorts problems, tries keys on a door, plans a trip, counts hens and goats, works back from 9:00, solves the Tower of Hanoi, escapes a maze |
+| 9 and 10. From problem to program | Watches a CPU run a tiny program, then puts the six steps in order |
+| 11 to 21. Python basics | Writes seven short programs, sorts values by type, works out expressions, and fills in bits |
+| 22 and 23. Pseudocode & flowcharts | Traces a loop by hand and follows a bus-ticket flowchart |
+| 24. Greedy | Plans a day where greedy works, then finds coins where it does not |
 
-Every lesson ends with what they learned and a quick check. Lessons 3 to 6 also have an exam-style question with a model answer. Drafts and completed lessons are kept in the same browser.
+Every lesson ends with what they learned, a quick check, and an exam-style question with a model answer. Drafts and completed lessons are kept in the same browser.
 
 ## How it works
 
-- React and TypeScript with Vite. The lesson text, tasks, and questions are all in `src/lessons.ts`.
+- React and TypeScript with Vite. The lesson text, tasks, and questions are in `src/lessons`, one file per module. Each kind of activity is in `src/activities`.
 - Python runs in the browser with Pyodide, inside a Web Worker, so an endless loop can be stopped. The editor and Python load only for lessons that use them.
 - `src/explain.ts` turns Python errors and wrong answers into two plain sentences: what happened, and what to try.
 - Lessons without code share one step player. It can be stepped, played, or replayed, and it stops when the student has to work something out.
@@ -27,7 +26,7 @@ Every lesson ends with what they learned and a quick check. Lessons 3 to 6 also 
 
 ## Before showing it to anyone
 
-- Finish all six lessons from a clean browser using only what is on the screen.
+- Finish every lesson from a clean browser using only what is on the screen.
 - Make common mistakes on purpose: missing quotes, `Print` with a capital P, no `int()`, an empty input, an endless loop. Each message should be clear to someone who has never coded.
 - Try it with the keyboard only, on a small laptop, and on a phone.
 
@@ -38,4 +37,4 @@ Every lesson ends with what they learned and a quick check. Lessons 3 to 6 also 
 3. Could you explain the idea to a friend after the lesson?
 4. For mentors: is the balance of theory, tracing, and code right for the exam and the lab?
 
-**Decision after review:** Fix whatever confused people, then build the rest of the course in syllabus order.
+**Decision after review:** Fix whatever confused people, then build the next module.

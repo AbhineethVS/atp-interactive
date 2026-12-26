@@ -17,7 +17,7 @@ The launch audience is KTU first-years, including students who have never opened
 ### Module list — on the course page · First build
 
 - The four syllabus modules in order, each with a title and one-line topic. The next suggested lesson gets the blue **Start** button; finished lessons say **Done**.
-- In the trial, six lessons are playable. A module without lessons says **Coming later**; no fake locks, links that go nowhere, or progress totals that count unfinished content.
+- A long module groups its lessons under short topic headings. A module without lessons says **Coming later**; no fake locks, links that go nowhere, or progress totals that count unfinished content.
 
 ### Lesson — `#/learn/:lesson` · First build
 

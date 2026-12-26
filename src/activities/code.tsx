@@ -8,13 +8,13 @@ import { Code } from 'pixelarticons/react/Code.js';
 import { Copy } from 'pixelarticons/react/Copy.js';
 import { Reload } from 'pixelarticons/react/Reload.js';
 import { SquareAlert } from 'pixelarticons/react/SquareAlert.js';
-import { explainAnswer, explainError } from './explain';
-import { QuickCheckButton } from './quick-check';
-import type { CodeLesson } from './lessons';
-import type { PythonReply } from './python-protocol';
-import { Rich } from './rich';
-import { Splitter } from './splitter';
-import { usePython } from './use-python';
+import { explainAnswer, explainError } from '../explain';
+import { QuickCheckButton } from '../quick-check';
+import type { CodeLesson } from '../lessons';
+import type { PythonReply } from '../python-protocol';
+import { Rich } from '../rich';
+import { Splitter } from '../splitter';
+import { usePython } from '../use-python';
 
 const editorExtensions = [
   python(),
@@ -107,8 +107,8 @@ export function CodeActivity({ lesson, draft, onDraft, onPass }: Props) {
         {lesson.sampleInput !== undefined && (
           <label className="input-row">
             <strong>Input</strong>
-            <span>What the user types when you press Run</span>
-            <textarea aria-label="Input" value={input} onChange={(event) => setInput(event.target.value)} rows={1} spellCheck={false} />
+            <span>What the user types when you press Run{lesson.sampleInput.includes('\n') ? ', one on each line' : ''}</span>
+            <textarea aria-label="Input" value={input} onChange={(event) => setInput(event.target.value)} rows={lesson.sampleInput.split('\n').length} spellCheck={false} />
           </label>
         )}
         <div className="toolbar">

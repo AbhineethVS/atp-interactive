@@ -9,14 +9,8 @@ async function submit(page: Page, code: string) {
   await page.getByRole('button', { name: 'Submit answer' }).click();
 }
 
-test('finish all six lessons in order and keep progress after a refresh', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByText('Coming later')).toHaveCount(1);
-  await page.getByRole('link', { name: 'Start learning' }).click();
-  const next = page.getByRole('link', { name: 'Next', exact: true });
-
-  await expect(page.getByRole('heading', { name: 'Print a message' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeDisabled();
+test('keep drafts and progress after a refresh', async ({ page }) => {
+  await open(page, 'print-a-message');
   await submit(page, 'print("Hello")');
   await expect(page.getByText('Correct! Well done.')).toBeVisible();
   await page.getByRole('button', { name: 'Quick check' }).click();
@@ -27,22 +21,24 @@ test('finish all six lessons in order and keep progress after a refresh', async 
   await expect(question.getByRole('status')).toContainText('Yes.');
   await page.reload();
   await expect(editor(page)).toContainText('print("Hello")');
-  await next.click();
+  await page.goto('/');
+  await expect(page.getByText('Coming later')).toHaveCount(1);
+  await expect(page.getByRole('link', { name: 'Done: Print a message' })).toBeVisible();
+  await page.getByRole('link', { name: 'Continue learning' }).click();
+  await expect(page.getByRole('heading', { name: 'Print a message' })).toBeVisible();
+});
 
-  await expect(page.getByRole('heading', { name: 'Use variables' })).toBeVisible();
-  await submit(page, 'price = 10\nquantity = 3\ntotal = price * quantity\nprint(total)');
-  await expect(page.getByText('Correct! Well done.')).toBeVisible();
-  await next.click();
-
-  await expect(page.getByRole('heading', { name: 'Ask for a number' })).toBeVisible();
+test('show what the user typed after a prompt', async ({ page }) => {
+  await open(page, 'ask-for-a-number');
   await editor(page).fill('n = int(input("How many? "))\nprint(n * 2)');
   await page.getByRole('textbox', { name: 'Input' }).fill('7');
   await page.getByRole('button', { name: 'Run', exact: true }).click();
   await expect(page.locator('.screen-output')).toHaveText('How many? 7\n14');
-  await page.getByRole('button', { name: 'Submit answer' }).click();
-  await expect(page.getByText('Correct! Well done.')).toBeVisible();
-  await next.click();
+});
 
+test('finish the pseudocode, flowchart and greedy lessons', async ({ page }) => {
+  await open(page, 'follow-the-steps');
+  const next = page.getByRole('link', { name: 'Next', exact: true });
   await expect(page.getByRole('heading', { name: 'Follow the steps' })).toBeVisible();
   const step = page.getByRole('button', { name: 'Next step' });
   const answer = page.locator('#ask-answer');
@@ -96,8 +92,7 @@ test('finish all six lessons in order and keep progress after a refresh', async 
   await page.getByRole('button', { name: 'Coin of 3' }).click();
   await expect(page.getByText('You beat greedy!', { exact: false })).toBeVisible();
   await page.getByRole('link', { name: 'Finish' }).click();
-  await expect(page.getByText('3 of 3 complete')).toBeVisible();
-  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '100');
+  await expect(page.getByText('2 of 2 complete')).toBeVisible();
 });
 
 const mistakes: Record<string, [code: string, says: string, suggests: string][]> = {
@@ -128,6 +123,28 @@ const mistakes: Record<string, [code: string, says: string, suggests: string][]>
     ['n = int(input())\nprint(n)', 'When the user types 4', 'Multiply it by 2'],
     ['print(8)', 'When the user types 10', 'Use input()'],
     ['n = input()\nprint(n + 2)', 'maths with text', 'int()'],
+  ],
+  'print-many-things': [
+    ['day = 15\nmonth = 8\nyear = 1947\nprint(day, month, year)', 'the answer is different', 'Add sep="-"'],
+    ['day = 15\nmonth = 8\nyear = 1947\nprint(day - month - year)', 'the answer is different', 'Put commas'],
+    ['print("15-8-1947")', 'Almost there.', 'Use day, month and year'],
+  ],
+  'divide-and-remainder': [
+    ['m = int(input())\nprint(m / 60)\nprint(m % 60)', 'When the user types 85', 'Use // to get'],
+    ['m = int(input())\nprint(m % 60)\nprint(m // 60)', 'When the user types 85', 'The order is wrong'],
+    ['m = int(input())\nprint(m // 60, m % 60)', 'When the user types 85', 'its own line'],
+    ['m = int(input())\nprint(m // 60)', 'When the user types 85', 'using %'],
+  ],
+  'use-math-tools': [
+    ['a = int(input())\nprint(math.sqrt(a))', 'Python does not know math yet.', 'import math'],
+    ['import math\na = int(input())\nprint(math.squareroot(a))', 'no tool called squareroot', 'math.sqrt()'],
+    ['import maths\nprint(1)', 'cannot find that module', 'import math'],
+    ['import math\na = input()\nprint(math.sqrt(a))', 'maths with text', 'int()'],
+    ['import math\na = int(input())\nprint(int(math.sqrt(a)))', 'When the user types 144', 'without int()'],
+  ],
+  'find-the-bug': [
+    ['a = int(input())\nb = int(input())\naverage = a + b / 2\nprint(average)', 'When the user types 4 and 8', 'Put brackets'],
+    ['a = int(input())\nb = int(input())\nprint((a + b) // 2)', 'When the user types 4 and 8', 'Use /'],
   ],
 };
 

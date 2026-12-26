@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { QuickCheckButton } from './quick-check';
-import { Choice, Stage } from './stage';
-import { StepPlayer, type Step } from './step-player';
+import { QuickCheckButton } from '../quick-check';
+import { Choice, Stage } from '../stage';
+import { StepPlayer, type Step } from '../step-player';
 
 type Row = { i?: number; total: number | '?' };
 type TraceStep = Step & { line: number; rows: Row[]; output?: number };
@@ -52,6 +52,7 @@ export function TraceActivity({ onPass }: { onPass: () => void }) {
 
   return (
     <Stage
+      asks
       title="Pseudocode"
       options={<Choice label="Add up to" values={counts} value={n} onChange={(value) => { setN(value); setAt(0); }} />}
       picture={(

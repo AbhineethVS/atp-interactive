@@ -1,16 +1,42 @@
-import { lazy, Suspense, useState, type CSSProperties } from 'react';
+import { lazy, Suspense, useState, type ComponentType, type CSSProperties } from 'react';
 import { Bulletlist } from 'pixelarticons/react/Bulletlist.js';
 import { ChevronDown } from 'pixelarticons/react/ChevronDown.js';
-import { FlowchartActivity } from './flowchart-activity';
-import { GreedyActivity } from './greedy-activity';
-import { lessonLink, lessons, modules, type Lesson } from './lessons';
+import { BackwardsActivity } from './activities/backwards';
+import { BitsActivity } from './activities/bits';
+import { ComputerActivity } from './activities/computer';
+import { ExpressionActivity } from './activities/expression';
+import { FlowchartActivity } from './activities/flowchart';
+import { GreedyActivity } from './activities/greedy';
+import { GuessActivity } from './activities/guess';
+import { KeysActivity } from './activities/keys';
+import { MazeActivity } from './activities/maze';
+import { SixStepsActivity } from './activities/six-steps';
+import { SortActivity } from './activities/sort';
+import { TowersActivity } from './activities/towers';
+import { TraceActivity } from './activities/trace';
+import { TripActivity } from './activities/trip';
+import { lessonLink, lessons, modules, type Lesson, type PlainLesson } from './lessons';
 import { QuickCheck } from './quick-check';
 import { Rich } from './rich';
 import { Splitter } from './splitter';
-import { TraceActivity } from './trace-activity';
 
 // The editor is large, so lessons without code do not load it.
-const CodeActivity = lazy(() => import('./code-activity').then((module) => ({ default: module.CodeActivity })));
+const CodeActivity = lazy(() => import('./activities/code').then((module) => ({ default: module.CodeActivity })));
+
+const activities: Record<PlainLesson['kind'], ComponentType<{ onPass: () => void }>> = {
+  backwards: BackwardsActivity,
+  bits: BitsActivity,
+  computer: ComputerActivity,
+  flowchart: FlowchartActivity,
+  greedy: GreedyActivity,
+  guess: GuessActivity,
+  keys: KeysActivity,
+  maze: MazeActivity,
+  'six-steps': SixStepsActivity,
+  towers: TowersActivity,
+  trace: TraceActivity,
+  trip: TripActivity,
+};
 
 type Props = {
   lesson: Lesson;
@@ -24,6 +50,20 @@ function jumpToActivity() {
   const activity = document.getElementById('activity');
   activity?.focus({ preventScroll: true });
   activity?.scrollIntoView();
+}
+
+function Activity({ lesson, draft, onDraft, onPass }: Omit<Props, 'completed'>) {
+  if (lesson.kind === 'code') {
+    return (
+      <Suspense fallback={<section className="workspace" id="activity" tabIndex={-1}><p className="opening" role="status">Loading…</p></section>}>
+        <CodeActivity lesson={lesson} draft={draft ?? lesson.starter} onDraft={onDraft} onPass={onPass} />
+      </Suspense>
+    );
+  }
+  if (lesson.kind === 'sort') return <SortActivity lesson={lesson} onPass={onPass} />;
+  if (lesson.kind === 'expression') return <ExpressionActivity lesson={lesson} onPass={onPass} />;
+  const Plain = activities[lesson.kind];
+  return <Plain onPass={onPass} />;
 }
 
 export function LessonView({ lesson, completed, draft, onDraft, onPass }: Props) {
@@ -48,6 +88,12 @@ export function LessonView({ lesson, completed, draft, onDraft, onPass }: Props)
               <>
                 <p className="label">Example</p>
                 <div className="code-block"><pre><code>{lesson.example}</code></pre></div>
+                {lesson.exampleShows && (
+                  <>
+                    <p className="label">It shows</p>
+                    <div className="code-block"><pre><code>{lesson.exampleShows}</code></pre></div>
+                  </>
+                )}
               </>
             )}
           </div>
@@ -94,13 +140,7 @@ export function LessonView({ lesson, completed, draft, onDraft, onPass }: Props)
 
         <Splitter axis="x" label="Resize lesson text" value={left} onChange={setLeft} />
 
-        {lesson.kind === 'code' ? (
-          <Suspense fallback={<section className="workspace" id="activity" tabIndex={-1}><p className="opening" role="status">Loading…</p></section>}>
-            <CodeActivity lesson={lesson} draft={draft ?? lesson.starter} onDraft={onDraft} onPass={onPass} />
-          </Suspense>
-        ) : lesson.kind === 'trace' ? <TraceActivity onPass={onPass} />
-          : lesson.kind === 'flowchart' ? <FlowchartActivity onPass={onPass} />
-            : <GreedyActivity onPass={onPass} />}
+        <Activity lesson={lesson} draft={draft} onDraft={onDraft} onPass={onPass} />
       </div>
 
       <footer className="lesson-footer">

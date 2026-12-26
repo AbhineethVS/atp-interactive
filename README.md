@@ -1,6 +1,6 @@
 # ATP Adventure
 
-*Working title. A six-lesson trial is playable; the rest of the course is planned.*
+*Working title. Module 1 is complete. Modules 2 and 4 have trial lessons, and the rest is planned.*
 
 ATP Adventure is a pixel-art website for KTU's **Algorithmic Thinking with Python (UCEST105)**. A first-year student opens the course map, picks a short lesson, learns one idea by doing something with it, and gets feedback in plain words. Some lessons use real Python; many do not need code at all. Practice challenges, a playground, and guided projects are planned additions.
 
@@ -10,7 +10,7 @@ The site takes its learning rhythm from Codédex: short explanations, an editor 
 
 - [Product and page plan](docs/product-plan.md) — what each screen contains, how students move through it, and how the pixel UI should feel.
 - [Course plan](docs/course-plan.md) — what we'll teach across the four modules, including theory, lab work, and revision.
-- [Mentor preview](docs/mentor-preview.md) — what the trial contains, how it works, and what to ask mentors and students.
+- [Mentor preview](docs/mentor-preview.md) — what is playable now, how it works, and what to ask mentors and students.
 
 ## Run the preview
 
@@ -21,8 +21,8 @@ npm ci
 npm run dev
 ```
 
-Open the address Vite prints. The trial has a course page and six lessons: three with Python, one pseudocode trace, one flowchart, and one on greedy algorithms. Python runs inside the browser, with no account or server-side code runner. Drafts and progress stay in the current browser.
+Open the address Vite prints. There are 24 lessons: 21 in Module 1, two in Module 2, and one in Module 4. Seven use Python and the rest are puzzles and step-by-step animations. Python runs inside the browser, with no account or server-side code runner. Drafts and progress stay in the current browser.
 
 For a static build, run `npm run build`; the deployable files are in `dist`. To run the browser checks, install the Playwright browser with `npx playwright install chromium --only-shell`, then run `npm test`.
 
-The next step is to review the trial. The full course starts once it feels right.
+The course is built one module at a time, with a review after each. Module 2 is next.

@@ -2,15 +2,15 @@
 
 [Back to the plan](../README.md)
 
-The KTU B.Tech 2024 syllabus for **UCEST105: Algorithmic Thinking with Python** is the source for coverage. Lessons follow the syllabus order and use plain titles. Six are in the trial: three in Module 1, two in Module 2, and one in Module 4. The rest of the coverage below is planned.
+The KTU B.Tech 2024 syllabus for **UCEST105: Algorithmic Thinking with Python** is the source for coverage. Lessons follow the syllabus order and use plain titles. Module 1 is built. Module 2 has two trial lessons and Module 4 has one. The rest of the coverage below is planned.
 
 ## Module 1: Problem solving & Python basics
 
-- **First programs:** Output, variables, numbers and strings, input and conversion, arithmetic and precedence, and a first use of `math`. The preview starts here so a beginner gets to run code quickly.
-- **How to tackle a problem:** Pick among trial and error, heuristics, means–ends analysis, and working backward/backtracking in short scenarios. Use a small puzzle to explain how a strategy changes the next decision.
-- **From problem to program:** Work through the computer as a model of computation, then understanding the problem, modelling it, designing an algorithm, coding, testing, and evaluating it. Give the student a short flawed brief and ask what to clarify before coding.
+Built, 21 lessons.
 
-**Checkpoint:** Use inputs to make a small calculator, then explain one assumption and one test case.
+- **Ways to solve a problem:** well-defined and ill-defined problems, trial and error, heuristics, guess and check, working backwards, means-ends analysis with the Tower of Hanoi, backtracking, and choosing a strategy.
+- **From problem to program:** the computer as a model of computation and the instruction cycle, then the six steps from understanding a problem to evaluating the solution.
+- **Python basics:** output, variables and naming, data types, input, `sep` and `end`, division and remainder, precedence, comparing and logical operators, the `math` module, bitwise operators, and testing and debugging.
 
 ## Module 2: Pseudocode & flowcharts
 
