@@ -5,12 +5,17 @@ import { BackwardsActivity } from './activities/backwards';
 import { BitsActivity } from './activities/bits';
 import { BuildActivity } from './activities/build';
 import { ComputerActivity } from './activities/computer';
+import { CouponsActivity } from './activities/coupons';
+import { DartsActivity } from './activities/darts';
 import { ExpressionActivity } from './activities/expression';
 import { FlowchartActivity } from './activities/flowchart';
 import { GreedyActivity } from './activities/greedy';
 import { GuessActivity } from './activities/guess';
+import { HatsActivity } from './activities/hats';
 import { KeysActivity } from './activities/keys';
+import { LockActivity } from './activities/lock';
 import { MazeActivity } from './activities/maze';
+import { MergeActivity } from './activities/merge';
 import { SceneActivity } from './activities/scene';
 import { ShapesActivity } from './activities/shapes';
 import { SixStepsActivity } from './activities/six-steps';
@@ -30,10 +35,15 @@ const activities: Record<PlainLesson['kind'], ComponentType<{ onPass: () => void
   backwards: BackwardsActivity,
   bits: BitsActivity,
   computer: ComputerActivity,
+  coupons: CouponsActivity,
+  darts: DartsActivity,
   greedy: GreedyActivity,
   guess: GuessActivity,
+  hats: HatsActivity,
   keys: KeysActivity,
+  lock: LockActivity,
   maze: MazeActivity,
+  merge: MergeActivity,
   shapes: ShapesActivity,
   'six-steps': SixStepsActivity,
   towers: TowersActivity,

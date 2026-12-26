@@ -135,7 +135,7 @@ export type SceneLesson = Base & {
 };
 
 export type PlainLesson = Base & {
-  kind: 'greedy' | 'keys' | 'trip' | 'guess' | 'backwards' | 'towers' | 'maze' | 'computer' | 'six-steps' | 'bits' | 'shapes';
+  kind: 'greedy' | 'keys' | 'trip' | 'guess' | 'backwards' | 'towers' | 'maze' | 'computer' | 'six-steps' | 'bits' | 'shapes' | 'lock' | 'merge' | 'coupons' | 'hats' | 'darts';
 };
 
 export type Lesson = CodeLesson | SortLesson | ExpressionLesson | TraceLesson | FlowLesson | BuildLesson | SceneLesson | PlainLesson;
