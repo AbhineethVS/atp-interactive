@@ -11,7 +11,7 @@ It has previous question papers with answers, short notes on every topic, and sm
 - **Previous papers:** the December 2025, May 2025 and December 2024 exams and the model paper, 95 questions in all. Each answer shows how the marks could be split. You can also download the question papers as PDFs, and the KTU answer keys for May 2025 and December 2024.
 - **Topics:** 26 short pages. Each one has the definition, an example, how to write it in the exam, and every past question on it.
 - **Concepts:** 92 short lessons and 18 lab experiments that you can try yourself.
-- **Practice:** flashcards that flip, and mixed questions for each module.
+- **Practice:** mock exams with a clock, made from real past questions, and flashcards for each module.
 
 ![A question with its answer](docs/images/answer.png)
 

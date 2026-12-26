@@ -120,16 +120,29 @@
 .deck-progress { flex-shrink: 0; height: 6px; background: var(--surface); }
 .deck-progress i { display: block; height: 100%; background: var(--green); transition: width .3s; }
 .deck-table { flex: 1; min-height: 0; overflow: hidden auto; display: grid; grid-template-columns: minmax(0, 860px); justify-content: center; align-content: center; padding: 28px 24px 16px; }
-.flashcard { display: grid; width: 100%; padding: 0; border: 0; background: none; perspective: 1600px; animation: deal .25s ease-out; }
-.flashcard > span { display: grid; min-height: clamp(220px, 100dvh - 330px, 500px); transform-style: preserve-3d; transition: transform .5s cubic-bezier(.3, .1, .2, 1); }
-.flashcard.turned > span { transform: rotateY(180deg); }
-.face { grid-area: 1 / 1; display: grid; place-items: center; padding: 32px clamp(20px, 6vw, 72px); border: 3px solid var(--yellow); background: var(--surface); backface-visibility: hidden; font-size: clamp(22px, 2.6vw, 32px); font-weight: 700; line-height: 1.4; text-align: center; }
-.face > span { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
-.face.back { transform: rotateY(180deg); border-color: var(--green); font-size: clamp(19px, 2vw, 25px); font-weight: 500; line-height: 1.5; }
-.flashcard:hover .face { background: #16213a; }
-.face code { padding: 1px 6px; background: #1e2a44; color: #bae6fd; }
+.flashcard { perspective: 1800px; animation: deal .25s ease-out; cursor: pointer; }
+.card-turn { display: grid; min-height: clamp(220px, 100dvh - 334px, 520px); transform-style: preserve-3d; transition: transform .5s cubic-bezier(.3, .1, .2, 1); }
+.flashcard.turned .card-turn { transform: rotateY(180deg); }
+.face { grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; padding: 20px clamp(16px, 4vw, 44px); border: 3px solid var(--yellow); background: var(--surface); backface-visibility: hidden; }
+.face.back { transform: rotateY(180deg); border-color: var(--green); }
+.face .prose { width: 100%; margin: auto; padding: 0; font-size: 18px; }
+.face .prose > :first-child { margin-top: 0; }
+.face .prose > :last-child { margin-bottom: 0; }
+.face:not(.back) .prose { max-width: 640px; padding-block: 16px; font-size: clamp(20px, 2.3vw, 27px); font-weight: 700; line-height: 1.4; }
+.face:not(.back) .prose .code-block { font-size: 19px; font-weight: 500; }
+.face .code-block { padding: 14px 20px; background: #0a1020; }
+.face.back .prose :is(p, ul, ol, .code-block, .table-box) { margin-block: 10px; }
+.face.back pre { line-height: 1.4; }
+@media (max-height: 760px) and (min-width: 791px) {
+  .deck-table { padding-block: 16px 12px; }
+  .deck-actions { padding-bottom: 16px; }
+  .face { padding-block: 12px; }
+  .face .prose { font-size: 16px; }
+  .face .code-block { padding-block: 8px; }
+}
+.flashcard:focus-visible { outline: 2px solid var(--blue); outline-offset: 6px; }
 .deck-done { font: 700 56px/1.2 var(--pixel); color: var(--green); text-align: center; }
-.deck-actions { flex-shrink: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 8px 16px 28px; }
+.deck-actions { flex-shrink: 0; display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 8px 16px 28px; }
 @media (max-width: 560px) {
   .deck-table { padding-inline: 16px; }
   .deck-actions { gap: 8px; }

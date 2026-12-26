@@ -4,7 +4,7 @@
 
 ## What it contains
 
-Three previous papers with answers, 24 topic pages, 92 lessons, 18 lab experiments, and 8 practice rounds. Everything is open; nothing is locked. See the [course plan](course-plan.md) for the full list.
+Three previous papers with answers, 24 topic pages, 92 lessons, 18 lab experiments, 4 flashcard decks, and 2 mock exams. Everything is open; nothing is locked. See the [course plan](course-plan.md) for the full list.
 
 Drafts, finished lessons, and answered questions are kept in the same browser.
 

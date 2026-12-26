@@ -7,9 +7,9 @@ import { Download } from 'pixelarticons/react/Download.js';
 import { Eye } from 'pixelarticons/react/Eye.js';
 import { Blocks } from './blocks';
 import { allQuestions, askedOn, keyOf, numberOf, paperLink, papers, papersWith, partB, questionLink, topicLink, topicOf, topics, type Asked, type PastPaper, type Topic } from './exam';
+import { HeroScene } from './hero-scene';
 import { lessonLink, lessons, modules } from './lessons';
 import { Rich } from './rich';
-import { SortingBars } from './sorting-bars';
 import { Splitter } from './splitter';
 
 const aboutAnswers = ({ keyPdf }: PastPaper) => keyPdf
@@ -34,6 +34,7 @@ export function Home({ known, lastTopic }: { known: readonly string[]; lastTopic
   return (
     <main className="course" id="main" tabIndex={-1}>
       <section className="hero">
+        <HeroScene />
         <div className="shell">
           <div>
             <h1>Algorithmic Thinking</h1>
@@ -43,7 +44,6 @@ export function Home({ known, lastTopic }: { known: readonly string[]; lastTopic
               <button type="button" className="button large" onClick={() => goTo('topics')}>Revise by topic</button>
             </div>
           </div>
-          <SortingBars />
         </div>
       </section>
       <div className="shell sections">

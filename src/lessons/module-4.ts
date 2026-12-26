@@ -103,7 +103,6 @@ export const module4: Lesson[] = [
     learned: ['Divide: split the problem into smaller parts of the same kind.', 'Conquer: solve each part. When it is small enough, the answer is easy.', 'Combine: join the small answers into the full answer.', 'It is usually written with recursion.'],
     quiz: [
       {
-        local: true,
         ask: 'What are the three steps, in the right order?',
         options: [
           { text: 'Divide, combine, conquer', why: 'You need the small answers before you can combine them.' },
@@ -337,7 +336,6 @@ export const module4: Lesson[] = [
     learned: ['To use dynamic programming, follow these steps.', '**1.** Say what the smaller problems are. **2.** Find how they build the bigger one.', '**3.** Start with the easiest answers. **4.** Fill in the rest, and save each one.'],
     quiz: [
       {
-        local: true,
         ask: 'There are 8 ways for stair 5, and 13 ways for stair 6. How many for stair 7?',
         options: [
           { text: '21', why: 'Yes. 8 + 13 = 21.', right: true },
@@ -435,7 +433,6 @@ export const module4: Lesson[] = [
     learned: ['The greedy rule here: take the biggest coin that fits.', 'It works for ₹10, ₹5, ₹2 and ₹1, but not for every set of coins.', 'Two things make greedy right. **Greedy choice:** the best choice now is part of a best answer. **Optimal substructure:** what is left is the same problem, but smaller.'],
     quiz: [
       {
-        local: true,
         ask: 'Which coins does greedy give for ₹9?',
         options: [
           { text: '5 + 2 + 2', why: 'Yes. 5 first, then 2, then 2.', right: true },
@@ -526,7 +523,6 @@ export const module4: Lesson[] = [
     learned: ['A randomized algorithm makes some choices by chance.', 'One try tells you little. The average of many tries tells you a lot.', 'For n coupons, the average is n × (1 + 1/2 + 1/3 + … + 1/n).', 'In Python: `import random`, and then `random.randint(1, 5)` gives a number from 1 to 5.'],
     quiz: [
       {
-        local: true,
         ask: 'You try it once and need 7 pairs. Is 7 the average?',
         options: [
           { text: 'Yes', why: 'One try can be lucky or unlucky.' },
@@ -577,7 +573,6 @@ export const module4: Lesson[] = [
     learned: ['π is about 4 × darts inside ÷ all darts.', 'More darts give a better answer, but it is never exact.', 'Using many random tries to find a number is called the **Monte Carlo** method.'],
     quiz: [
       {
-        local: true,
         ask: '80 of 100 darts land inside. What is your guess for π?',
         options: [
           { text: '3.2', why: 'Yes. 4 × 80 ÷ 100 = 3.2.', right: true },

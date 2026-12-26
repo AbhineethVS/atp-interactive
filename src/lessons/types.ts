@@ -1,10 +1,10 @@
+import type { Block } from '../exam/types';
 import type { Ask } from '../step-player';
 
 // Text in `backticks` is shown as code, and text in **stars** is shown as bold.
 
 export type PythonCase = { input?: string; expected: string };
-/** `local` marks a question that only makes sense inside its own lesson. */
-export type Question = { ask: string; local?: true; code?: string; options: { text: string; why: string; right?: true }[] };
+export type Question = { ask: string; code?: string; options: { text: string; why: string; right?: true }[] };
 
 type Base = {
   id: string;
@@ -141,12 +141,10 @@ export type SceneLesson = Base & {
   };
 };
 
-export type DeckLesson = Base & { kind: 'cards'; cards: { front: string; back: string }[] };
-/** Questions taken from the lessons of one module. */
-export type MixLesson = Base & { kind: 'mix'; from: number; count: number };
+export type DeckLesson = Base & { kind: 'cards'; cards: { from: string[]; front: Block[]; back: Block[] }[] };
 
 export type PlainLesson = Base & {
   kind: 'greedy' | 'keys' | 'trip' | 'guess' | 'backwards' | 'towers' | 'maze' | 'computer' | 'six-steps' | 'bits' | 'shapes' | 'lock' | 'merge' | 'coupons' | 'hats' | 'darts';
 };
 
-export type Lesson = CodeLesson | SortLesson | ExpressionLesson | TraceLesson | FlowLesson | BuildLesson | SceneLesson | DeckLesson | MixLesson | PlainLesson;
+export type Lesson = CodeLesson | SortLesson | ExpressionLesson | TraceLesson | FlowLesson | BuildLesson | SceneLesson | DeckLesson | PlainLesson;

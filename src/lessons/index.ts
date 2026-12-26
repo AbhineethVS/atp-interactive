@@ -1,14 +1,14 @@
+import { flashcards } from './flashcards';
 import { lab } from './lab';
 import { module1 } from './module-1';
 import { module2 } from './module-2';
 import { module3 } from './module-3';
 import { module4 } from './module-4';
-import { revision } from './revision';
 import type { Lesson } from './types';
 
 export * from './types';
 
-export const lessons: readonly Lesson[] = [...module1, ...module2, ...module3, ...module4, ...lab, ...revision];
+export const lessons: readonly Lesson[] = [...module1, ...module2, ...module3, ...module4, ...lab, ...flashcards];
 
 export const modules = [
   { number: 1, mark: '1', label: 'Module 1', title: 'Problem solving & Python basics' },

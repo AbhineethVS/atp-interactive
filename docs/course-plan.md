@@ -48,10 +48,10 @@ Built, 18 experiments, following the syllabus list. The student writes and submi
 
 ## Practice
 
-Built, 8 exercises.
+Built: 2 mock exams and 4 flashcard decks.
 
-- **Flashcards:** one deck for each module. Cards the student did not know come back at the end.
-- **Mixed questions:** ten questions from one module in a new order, with a list of lessons to look at again.
+- **Mock exams:** a full exam (60 marks, 2 hours 30 minutes) and Part A only (24 marks, 1 hour). Each one draws a new set of real past questions in the exam pattern. Students write on paper, then tick what they wrote against the model answer and see which topics to revise.
+- **Flashcards:** one deck for each module, 72 cards in all. Each card is a past question cut down to the part that gets the marks, with a link to the full answer. Cards the student did not know come back at the end.
 
 ## Previous papers
 

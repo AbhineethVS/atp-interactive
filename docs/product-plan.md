@@ -14,7 +14,7 @@ A revision site for one subject. Students open it before the exam to look at pre
 - **Topic (`#/topics/recursion`):** the definition, notes, and how to write it in the exam on the left. Past questions and lessons are on the right.
 - **Concepts (`#/concepts`):** the lessons by module, with the lab last.
 - **Lesson (`#/learn/merge-sort`):** the idea on the left and something to try on the right. Nothing is locked, and Next turns yellow when the activity is done. Key points, a quick check, and past questions are below the text.
-- **Practice (`#/practice`):** flashcards and mixed questions. A flashcard fills the screen and flips to show the answer.
+- **Practice (`#/practice`):** mock exams and flashcards, both made from past questions. There are no multiple-choice rounds, because the exam has none. A flashcard fills the screen and flips to show the answer.
 
 On phones, the two sides are stacked, and an answer comes straight after its question.
 
@@ -22,7 +22,7 @@ On phones, the two sides are stacked, and an answer comes straight after its que
 
 The whole site follows the calm, full-window look of the Codédex lesson screen.
 
-- **Almost no illustrations.** The pixel character comes from the heading font, icons, buttons, the sorting bars, and a short burst of pixels when a lesson is finished.
+- **Almost no illustrations.** The pixel character comes from the heading font, icons, buttons, and a short burst of pixels when a lesson is finished. The one picture is behind the home page heading: a pixel sunset where the buildings sort themselves by height. It is drawn in code, so there is no video to download.
 - **Palette:** Near-black background `#020617`, slate bars `#1E293B`, navy editor `#002451`, white text. Yellow `#FACC15` moves the student forward, blue `#0C8CE9` submits, lime `#A3E635` is success, and pink `#FDA4AF` is for errors. Pair every outcome with a text label.
 - **Type and shape:** Bitcount Single (square pixels) for titles and buttons, Mulish at 16 px for reading, JetBrains Mono for code. Buttons are notched plates that sink when pressed; panels are flat and meet edge to edge.
 - **Spacing:** 24 px inside desktop panels and 16 px on phones. No margins around the workspace, and no decorative badges or extra labels.

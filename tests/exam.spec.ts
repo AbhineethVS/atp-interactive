@@ -2,12 +2,14 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
 import { loadPyodide } from 'pyodide';
-import { allQuestions, paperLink, papers, partB, questionLink, topicLink, topics, type Block } from '../src/exam';
+import { allQuestions, keyOf, paperLink, papers, partB, questionLink, topicLink, topicOf, topics, type Block } from '../src/exam';
 import { lessons } from '../src/lessons';
+import { newExam } from '../src/mock-exam';
 import { runChart, runProgram } from '../src/pseudocode';
 
 const written: [where: string, block: Block][] = [
   ...allQuestions.flatMap(({ paper, question }) => [...question.text, ...question.answer.flatMap(({ blocks }) => blocks)].map((block): [string, Block] => [`${paper.id} ${question.id}`, block])),
+  ...lessons.flatMap((lesson) => lesson.kind === 'cards' ? lesson.cards.flatMap(({ from, front, back }) => [...front, ...back].map((block): [string, Block] => [`card ${from[0]}`, block])) : []),
   ...topics.flatMap(({ id, notes }) => notes.map((block): [string, Block] => [id, block])),
 ];
 
@@ -27,6 +29,57 @@ test('topics and lessons that are named do exist', () => {
     expect(allQuestions.some(({ question }) => question.topics.includes(topic.id)), topic.id).toBe(true);
     for (const id of topic.lessons) expect(lessons.some((lesson) => lesson.id === id), `${topic.id}: ${id}`).toBe(true);
   }
+});
+
+test('flashcards come from past questions of their module', () => {
+  for (const lesson of lessons) {
+    if (lesson.kind !== 'cards') continue;
+    for (const { from } of lesson.cards) {
+      for (const key of from) {
+        const asked = allQuestions.find((one) => keyOf(one) === key);
+        expect(asked, key).toBeTruthy();
+        expect(asked!.question.topics.map((id) => topicOf(id).module), key).toContain(Number(lesson.id.slice(-1)));
+      }
+    }
+  }
+});
+
+test('a mock exam has the marks and topics of a real paper', () => {
+  const marks = (keys: string[]) => keys.reduce((sum, key) => sum + allQuestions.find((one) => keyOf(one) === key)!.question.marks, 0);
+  const topic = (key: string) => allQuestions.find((one) => keyOf(one) === key)!.question.topics[0];
+  for (let i = 0; i < 200; i++) {
+    const exam = newExam('full');
+    expect(marks(exam.partA)).toBe(24);
+    expect(new Set(exam.partA.map(topic)).size).toBe(8);
+    expect(exam.partB.map((choices) => choices.map(marks))).toEqual(Array(4).fill([9, 9]));
+    for (const [first, second] of exam.partB) expect(first).not.toEqual(second);
+  }
+  expect(newExam('part-a').partB).toEqual([]);
+});
+
+test('take a mock exam and mark it', async ({ page }) => {
+  await page.goto('/#/practice');
+  await page.getByRole('link', { name: /^Full exam/ }).click();
+  await page.getByRole('button', { name: 'Start' }).click();
+  await expect(page.getByRole('timer')).toContainText('2:29:');
+  await expect(page.locator('.answer-part')).toHaveCount(0);
+  const first = await page.locator('.paper-question').first().locator('.prose').textContent();
+  await page.reload();
+  await expect(page.locator('.paper-question').first().locator('.prose')).toHaveText(first!);
+  await page.getByRole('button', { name: 'Check my answers' }).click();
+  await expect(page.getByRole('status')).toHaveText('0 of 60 marks');
+  await page.getByRole('button', { name: 'Question 10', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Question 9', exact: true })).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.mock-result .quick-topics a')).toHaveCount(5);
+  for (const box of await page.getByRole('checkbox').all()) await box.check();
+  await expect(page.getByRole('status')).toHaveText('60 of 60 marks');
+  await expect(page.locator('.mock-result .quick-topics a')).toHaveCount(0);
+  for (const width of [360, 1024]) {
+    await page.setViewportSize({ width, height: 740 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+  await page.getByRole('button', { name: 'New exam' }).click();
+  await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();
 });
 
 test('pseudocode and flowcharts in the answers give the right output', () => {

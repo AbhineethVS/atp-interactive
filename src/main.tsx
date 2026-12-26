@@ -3,6 +3,9 @@ import { useEffect, useState } from 'react';
 import { Check } from 'pixelarticons/react/Check.js';
 import { ChevronDown } from 'pixelarticons/react/ChevronDown.js';
 import { ArrowRight } from 'pixelarticons/react/ArrowRight.js';
+import { BookOpen } from 'pixelarticons/react/BookOpen.js';
+import { Lightbulb } from 'pixelarticons/react/Lightbulb.js';
+import { Target } from 'pixelarticons/react/Target.js';
 import { TestTube } from 'pixelarticons/react/TestTube.js';
 import '@fontsource/mulish/latin-500.css';
 import '@fontsource/mulish/latin-700.css';
@@ -13,6 +16,7 @@ import { allQuestions, keyOf, paperLink, papers, topicLink, topics } from './exa
 import { findQuestion, Home, PaperPage, QuestionPage, TopicPage } from './exam-pages';
 import { LessonView } from './lesson-view';
 import { lessonLink, lessons, modules, topicsOf, type Lesson } from './lessons';
+import { MockExam, mockLink, mocks, savedExam } from './mock-exam';
 import './styles.css';
 import './activities.css';
 
@@ -34,7 +38,7 @@ function getProgress(): Progress {
   return empty;
 }
 
-const pages = [['#/', 'Revise'], ['#/concepts', 'Concepts'], ['#/practice', 'Practice']] as const;
+const pages = [['#/', 'Revise', BookOpen], ['#/concepts', 'Concepts', Lightbulb], ['#/practice', 'Practice', Target]] as const;
 
 function Header({ page }: { page: string }) {
   return (
@@ -48,7 +52,7 @@ function Header({ page }: { page: string }) {
         <span>ATP Adventure</span>
       </a>
       <nav className="site-nav" aria-label="Main">
-        {pages.map(([link, name]) => <a key={link} href={link} aria-current={page === link ? 'true' : undefined}>{name}</a>)}
+        {pages.map(([link, name, Icon]) => <a className={page === link ? 'button yellow' : 'button'} key={link} href={link} aria-current={page === link ? 'true' : undefined}><Icon width={22} height={22} aria-hidden="true" />{name}</a>)}
       </nav>
     </header>
   );
@@ -103,10 +107,23 @@ function Concepts({ progress: { completed, last } }: { progress: Progress }) {
 }
 
 function Practice({ completed }: { completed: readonly string[] }) {
+  const [exam] = useState(savedExam);
   return (
     <main className="course shell" id="main" tabIndex={-1}>
-      <div className="page-top"><div><h1>Practice</h1><p>Short rounds to check what you remember.</p></div></div>
+      <div className="page-top"><div><h1>Practice</h1><p>Everything here comes from past question papers.</p></div></div>
       <div className="sections">
+        <section>
+          <h2 className="section-title">Mock exam</h2>
+          <div className="tiles two">
+            {mocks.map(({ id, title, about, marks, time }) => (
+              <a className="tile" key={id} href={mockLink(id)}>
+                <strong>{title}</strong>
+                <span>{about}. {marks} marks, {time}.</span>
+                <span className="tile-end">{exam?.id === id ? 'Continue' : 'Start'} <ArrowRight width={22} height={22} aria-hidden="true" /></span>
+              </a>
+            ))}
+          </div>
+        </section>
         {topicsOf(6).map(({ topic, lessons: inTopic }) => (
           <section key={topic}>
             <h2 className="section-title">{topic}</h2>
@@ -134,9 +151,10 @@ function App() {
   const asked = findQuestion(route);
   const topic = topics.find(({ id }) => route === topicLink(id));
   const paper = papers.find(({ id }) => route === paperLink(id));
-  const practice = route === '#/practice' || lesson?.module === 6;
+  const mock = mocks.find(({ id }) => route === mockLink(id));
+  const practice = route === '#/practice' || mock || lesson?.module === 6;
   const page = practice ? '#/practice' : lesson || route === '#/concepts' ? '#/concepts' : '#/';
-  const name = lesson?.title ?? topic?.name ?? (asked ? `${asked.paper.title}, question ${asked.question.id}` : paper?.title) ?? pages.find(([link]) => link === route && link !== '#/')?.[1];
+  const name = lesson?.title ?? mock?.title ?? topic?.name ?? (asked ? `${asked.paper.title}, question ${asked.question.id}` : paper?.title) ?? pages.find(([link]) => link === route && link !== '#/')?.[1];
 
   useEffect(() => {
     function onNavigate() {
@@ -185,7 +203,7 @@ function App() {
         />
       ) : topic ? <TopicPage key={topic.id} topic={topic} /> : (
         <>
-          {paper ? <PaperPage paper={paper} known={progress.known} /> : route === '#/concepts' ? <Concepts progress={progress} /> : practice ? <Practice completed={progress.completed} /> : <Home known={progress.known} lastTopic={lastTopic} />}
+          {paper ? <PaperPage paper={paper} known={progress.known} /> : route === '#/concepts' ? <Concepts progress={progress} /> : mock ? <MockExam key={mock.id} kind={mock} /> : practice ? <Practice completed={progress.completed} /> : <Home known={progress.known} lastTopic={lastTopic} />}
           <footer className="site-footer">
             <p>Built with <span role="img" aria-label="love">❤️</span> by <a href="https://github.com/AbhineethVS" target="_blank" rel="noreferrer">ABHINEETH V S</a></p>
           </footer>

@@ -49,13 +49,22 @@ test('finish the revision', async ({ page }) => {
       if (lesson.kind === 'cards') {
         const total = lesson.cards.length;
         const card = page.locator('.flashcard');
-        const front = await page.locator('.face:not(.back)').innerText();
+        const front = (await page.locator('.face:not(.back)').textContent())!;
+        await expect(page.locator('.face .chip').first()).toBeVisible();
         await card.click();
         await expect(card).toHaveClass(/turned/);
         await button(page, 'Show again later').click();
         await expect(card).not.toHaveClass(/turned/);
         await expect(page.locator('.deck .bar')).toContainText(`0 of ${total} known`);
-        for (let i = 0; i < total; i++) {
+        // Reading the full answer does not start the deck again.
+        await button(page, 'Turn the card').click();
+        await button(page, 'I knew it').click();
+        await button(page, 'Turn the card').click();
+        await page.getByRole('link', { name: 'Full answer' }).click();
+        await expect(page.locator('#question-title')).toBeVisible();
+        await page.goBack();
+        await expect(page.locator('.deck .bar')).toContainText(`1 of ${total} known`);
+        for (let i = 1; i < total; i++) {
           // The card that was not known comes back at the end.
           if (i === total - 1) await expect(page.locator('.face:not(.back)')).toHaveText(front);
           await button(page, 'Turn the card').click();
@@ -63,15 +72,6 @@ test('finish the revision', async ({ page }) => {
         }
         await expect(page.locator('.deck')).toContainText('All done!');
         await expect(page.locator('.deck .bar')).toContainText(`${total} of ${total} known`);
-      } else if (lesson.kind === 'mix') {
-        for (let i = 0; i < lesson.count; i++) {
-          const options = page.locator('.sheet .option');
-          await expect(page.locator('.sheet .bar')).toContainText(`Question ${i + 1} of`);
-          // Press each option until the right one is found.
-          for (let k = 0; await page.locator('.sheet .option.right').count() === 0; k++) await options.nth(k).click();
-          await button(page, i === lesson.count - 1 ? 'See my result' : 'Next question').click();
-        }
-        await expect(page.locator('.sheet .result')).toContainText(`/ ${lesson.count}`);
       }
       await forward(page).click();
     });
