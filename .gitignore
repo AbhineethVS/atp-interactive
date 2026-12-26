@@ -5,6 +5,5 @@ test-results/
 playwright-report/
 *.local
 
-# Local course source and third-party design references
+# Local course source
 /ALGORITHMIC THINKING WITH PYTHON.pdf
-/ref-screenshots/

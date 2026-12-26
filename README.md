@@ -1,28 +1,46 @@
 # ATP Adventure
 
-*Working title. All four modules, the lab experiments and the revision section are built and ready to be tested.*
+A free website for learning **Algorithmic Thinking with Python (UCEST105)**, a first-year KTU subject.
 
-ATP Adventure is a pixel-art website for KTU's **Algorithmic Thinking with Python (UCEST105)**. A first-year student opens the course map, picks a short lesson, learns one idea by doing something with it, and gets feedback in plain words. Some lessons use real Python; many do not need code at all. After the four modules come the 18 lab experiments, flashcards, mixed questions, and two practice papers.
+It explains one small idea at a time in simple words. Then you try the idea yourself, with a puzzle, a step-by-step animation, or a short Python program. You don't need to know any coding to start.
 
-The site takes its learning rhythm from Codédex: short explanations, an editor beside the exercise, and a clear next step. The lesson screen follows its full-window layout and pressure-plate buttons; the writing, name, and logo are our own. The main goal is to make each idea simple to understand.
+![The course page](docs/images/course.png)
 
-## The plan
+## What's inside
 
-- [Product and page plan](docs/product-plan.md) — what each screen contains, how students move through it, and how the pixel UI should feel.
-- [Course plan](docs/course-plan.md) — what the four modules, the lab, and the revision section teach.
-- [Mentor preview](docs/mentor-preview.md) — what is playable now, how it works, and what to ask mentors and students.
+There are 120 exercises. The modules follow the order of the syllabus.
 
-## Run the preview
+| Part | Exercises |
+| --- | --- |
+| 1. Problem solving & Python basics | 21 |
+| 2. Pseudocode & flowcharts | 20 |
+| 3. Loops, functions & recursion | 29 |
+| 4. Smart ways to solve problems | 22 |
+| Lab experiments | 18 |
+| Revision: flashcards, mixed questions, and practice papers | 10 |
 
-Use Node.js 20.19+ on the Node 20 line, or Node.js 22.12+:
+## How it works
+
+1. Pick any exercise. Nothing is locked.
+2. Read the short explanation on the left.
+3. Do the activity on the right. If you make a mistake, it tells you what went wrong in plain words.
+4. Lessons and lab experiments end with a quick check and an exam-style question.
+
+![A lesson about merge sort](docs/images/lesson.png)
+
+There is no sign-up. Your progress is saved in your own browser.
+
+The exam questions and practice papers are made for practice. They are not official KTU papers.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 22.12 or newer.
 
 ```sh
-npm ci
+git clone https://github.com/AbhineethVS/atp-interactive.git
+cd atp-interactive
+npm install
 npm run dev
 ```
 
-Open the address Vite prints. There are 120 exercises: 21 in Module 1, 20 in Module 2, 29 in Module 3, 22 in Module 4, 18 lab experiments, and 10 for revision. Most are puzzles and step-by-step animations; the lab and some lessons use Python. Python runs inside the browser, with no account or server-side code runner. Drafts and progress stay in the current browser.
-
-For a static build, run `npm run build`; the deployable files are in `dist`. To run the browser checks, install the Playwright browser with `npx playwright install chromium --only-shell`, then run `npm test`.
-
-Next: go through every exercise as a student and fix whatever is unclear.
+Then open the address shown in the terminal.

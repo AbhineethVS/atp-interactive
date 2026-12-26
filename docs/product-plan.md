@@ -57,9 +57,9 @@ The whole site follows the calm, full-window look of the Codédex lesson screen.
 
 - [Codédex Python course](https://www.codedex.io/python): use the chapter-to-exercise structure; for ATP, let students revisit any published chapter without a paywall or progression gate.
 - [Codédex Projects](https://www.codedex.io/projects): use the idea of guided projects once there is enough course material to build with.
-- Welcome reference (`ref-screenshots`, 11:57:22): one big scene and a clear way to start.
-- Intro text and scene (11:57:38 and 11:57:44): not used. A story on top of the task made the exercises harder to understand.
+- Codédex welcome screen: one big scene and a clear way to start.
+- Codédex intro text and scene: not used. A story on top of the task made the exercises harder to understand.
 - [SAC Learn ATP course](https://saclearn.ksucet.in/courses/atp/): match its coverage and its habit of animating each algorithm. Write our own explanations, questions, and animations.
-- Lesson and scrolled lesson (11:57:57 and 11:58:07): keep the task and feedback in one workspace; keep the editor available while the explanation scrolls. The reference screenshots are local design materials, not app assets.
+- Codédex lesson screen: keep the task and feedback in one workspace; keep the editor available while the explanation scrolls.
 
 Completion is enough game progress for the first build. XP, streaks, avatars, leaderboards, and social features aren't needed to test whether the lessons work.
