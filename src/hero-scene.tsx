@@ -171,7 +171,7 @@ function start(canvas: HTMLCanvasElement, still: boolean) {
       pen.fillRect(Math.round(centre + (chance(i + 80) - .5) * (20 + (y - shore) * 3)), y, 3 + Math.floor(chance(i) * 6), 1);
     }
 
-    const at = Math.round((now / 260 + w * .55) % (w + 60)) - 30;
+    const at = w + 30 - Math.round((now / 260 + w * .35) % (w + 60));
     const deck = shore + (w > 200 ? 5 : 3) + (Math.sin(now / 900) > 0 ? 1 : 0);
     boat.forEach((row, y) => [...row].forEach((key, x) => {
       if (!boatColours[key]) return;
