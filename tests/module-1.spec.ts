@@ -195,16 +195,20 @@ test('watch the tower puzzle, then try it', async ({ page }) => {
   await expect(button(page, 'Rod A: small, middle, big, from the top')).toBeEnabled();
 });
 
-test('every lesson fits a phone and a small laptop', async ({ page }) => {
+test('every lesson fits a phone and small laptops', async ({ page }) => {
   test.setTimeout(120_000);
-  for (const [width, height] of [[360, 740], [1024, 600]]) {
+  for (const [width, height] of [[360, 740], [1024, 600], [1280, 720]]) {
     await page.setViewportSize({ width, height });
     for (const { id } of lessons) {
       await page.goto(`/#/learn/${id}`);
       await expect(page.locator('#activity .bar, #activity .tabs').first()).toBeVisible();
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth), id).toBe(width);
       const picture = page.locator('.picture');
-      if (await picture.count()) expect(await picture.evaluate((box) => box.scrollWidth - box.clientWidth), `${id} at ${width}`).toBe(0);
+      if (!await picture.count()) continue;
+      expect(await picture.evaluate((box) => box.scrollWidth - box.clientWidth), `${id} at ${width}`).toBe(0);
+      // Anything above the top edge can never be scrolled into view.
+      const hidden = await picture.evaluate((box) => [...box.querySelectorAll('button, li, svg')].filter((item) => item.getBoundingClientRect().top < box.getBoundingClientRect().top - 1).length);
+      expect(hidden, `${id} at ${width}: hidden above the picture`).toBe(0);
     }
   }
 });

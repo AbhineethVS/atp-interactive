@@ -4,15 +4,16 @@
 
 ## What it contains
 
-Someone opens the link, sees the four modules, and can begin immediately. Module 1 is complete.
+Someone opens the link, sees the four modules, and can begin immediately. Modules 1 and 2 are complete.
 
 | Lessons | What the student does |
 | --- | --- |
 | 1 to 8. Ways to solve a problem | Sorts problems, tries keys on a door, plans a trip, counts hens and goats, works back from 9:00, solves the Tower of Hanoi, escapes a maze |
 | 9 and 10. From problem to program | Watches a CPU run a tiny program, then puts the six steps in order |
 | 11 to 21. Python basics | Writes seven short programs, sorts values by type, works out expressions, and fills in bits |
-| 22 and 23. Pseudocode & flowcharts | Traces a loop by hand and follows a bus-ticket flowchart |
-| 24. Greedy | Plans a day where greedy works, then finds coins where it does not |
+| 22 to 35. Pseudocode | Runs nine small programs by hand, picks the right loop, and writes four programs from pieces |
+| 36 to 41. Flowcharts | Learns the shapes, follows two flowcharts, and draws three |
+| 42. Greedy | Plans a day where greedy works, then finds coins where it does not |
 
 Every lesson ends with what they learned, a quick check, and an exam-style question with a model answer. Drafts and completed lessons are kept in the same browser.
 
@@ -22,6 +23,7 @@ Every lesson ends with what they learned, a quick check, and an exam-style quest
 - Python runs in the browser with Pyodide, inside a Web Worker, so an endless loop can be stopped. The editor and Python load only for lessons that use them.
 - `src/explain.ts` turns Python errors and wrong answers into two plain sentences: what happened, and what to try.
 - Lessons without code share one step player. It can be stepped, played, or replayed, and it stops when the student has to work something out.
+- `src/pseudocode.ts` runs the pseudocode and flowcharts and writes the explanation for each step, so a new one only needs its lines or shapes and some inputs.
 - No accounts, database, or server. Nothing has been deployed yet.
 
 ## Before showing it to anyone

@@ -2,7 +2,7 @@
 
 [Back to the plan](../README.md)
 
-The KTU B.Tech 2024 syllabus for **UCEST105: Algorithmic Thinking with Python** is the source for coverage. Lessons follow the syllabus order and use plain titles. Module 1 is built. Module 2 has two trial lessons and Module 4 has one. The rest of the coverage below is planned.
+The KTU B.Tech 2024 syllabus for **UCEST105: Algorithmic Thinking with Python** is the source for coverage. Lessons follow the syllabus order and use plain titles. Modules 1 and 2 are built. Module 4 has one trial lesson. The rest of the coverage below is planned.
 
 ## Module 1: Problem solving & Python basics
 
@@ -14,11 +14,12 @@ Built, 21 lessons.
 
 ## Module 2: Pseudocode & flowcharts
 
-- Introduce what pseudocode is for. Move through sequence, selection (`if`/`else` and case), and repetition (`for`, `while`, and repeat-until).
-- Teach flowchart symbols in context: start/end, process, input/output, decision, module call, loop, arrows, and on/off-page connectors. Ask students to choose the next branch, step forward, and see variable values change. Use small pre-authored diagrams; a freeform flowchart editor isn't needed to learn tracing.
-- Reuse syllabus examples: expression evaluation, simple interest, comparisons, grade bands, counting down, summing inputs, factorial, and finding the largest of a set of inputs. Use a new input for a second run so the student tests more than one path.
+Built, 20 lessons.
 
-**Checkpoint:** Trace and repair a small flowchart, then write pseudocode for a similar problem. Keep the written version useful even when there is no editor open.
+- **Pseudocode:** what it is and why we use it, sequence, `IF` and `ELSE`, `ELSE IF`, `CASE`, `FOR`, `WHILE`, `REPEAT-UNTIL`, and choosing a loop. Students then write four programs from pieces: smallest of three, factorial, largest of many, and an average that stops at zero. The last lesson reverses a number with `MOD` and `DIV`.
+- **Flowcharts:** the eight symbols, following a choice, and following a loop. Students then draw three: larger of two, a traffic light, and largest of many with a hexagon loop.
+
+Every program and flowchart runs for real, one line or shape at a time, with a second input so the student sees more than one path. The exam questions cover the other common ones: grades with `CASE`, sum of even numbers, triangle type, palindrome, power, parking fee, and Fibonacci.
 
 ## Module 3: Loops, functions & recursion
 

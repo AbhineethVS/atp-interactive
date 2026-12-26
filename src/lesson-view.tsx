@@ -3,6 +3,7 @@ import { Bulletlist } from 'pixelarticons/react/Bulletlist.js';
 import { ChevronDown } from 'pixelarticons/react/ChevronDown.js';
 import { BackwardsActivity } from './activities/backwards';
 import { BitsActivity } from './activities/bits';
+import { BuildActivity } from './activities/build';
 import { ComputerActivity } from './activities/computer';
 import { ExpressionActivity } from './activities/expression';
 import { FlowchartActivity } from './activities/flowchart';
@@ -10,6 +11,7 @@ import { GreedyActivity } from './activities/greedy';
 import { GuessActivity } from './activities/guess';
 import { KeysActivity } from './activities/keys';
 import { MazeActivity } from './activities/maze';
+import { ShapesActivity } from './activities/shapes';
 import { SixStepsActivity } from './activities/six-steps';
 import { SortActivity } from './activities/sort';
 import { TowersActivity } from './activities/towers';
@@ -27,14 +29,13 @@ const activities: Record<PlainLesson['kind'], ComponentType<{ onPass: () => void
   backwards: BackwardsActivity,
   bits: BitsActivity,
   computer: ComputerActivity,
-  flowchart: FlowchartActivity,
   greedy: GreedyActivity,
   guess: GuessActivity,
   keys: KeysActivity,
   maze: MazeActivity,
+  shapes: ShapesActivity,
   'six-steps': SixStepsActivity,
   towers: TowersActivity,
-  trace: TraceActivity,
   trip: TripActivity,
 };
 
@@ -62,6 +63,9 @@ function Activity({ lesson, draft, onDraft, onPass }: Omit<Props, 'completed'>) 
   }
   if (lesson.kind === 'sort') return <SortActivity lesson={lesson} onPass={onPass} />;
   if (lesson.kind === 'expression') return <ExpressionActivity lesson={lesson} onPass={onPass} />;
+  if (lesson.kind === 'trace') return <TraceActivity lesson={lesson} onPass={onPass} />;
+  if (lesson.kind === 'flowchart') return <FlowchartActivity lesson={lesson} onPass={onPass} />;
+  if (lesson.kind === 'build') return <BuildActivity lesson={lesson} onPass={onPass} />;
   const Plain = activities[lesson.kind];
   return <Plain onPass={onPass} />;
 }

@@ -48,8 +48,63 @@ export type ExpressionLesson = Base & {
   puzzle: { order: string[]; rounds: { tokens: string[]; after: string }[] };
 };
 
-export type PlainLesson = Base & {
-  kind: 'trace' | 'flowchart' | 'greedy' | 'keys' | 'trip' | 'guess' | 'backwards' | 'towers' | 'maze' | 'computer' | 'six-steps' | 'bits';
+/** The different inputs a student can try, and what to say at the end of each. */
+export type Runs = {
+  title: string;
+  /** Names the choice of input, like “Age”. */
+  label: string;
+  runs: { name: string; inputs: (number | string)[]; done: string }[];
+  /** Every run has to be finished, for example to see both sides of a choice. */
+  all?: boolean;
 };
 
-export type Lesson = CodeLesson | SortLesson | ExpressionLesson | PlainLesson;
+export type TraceLesson = Base & {
+  kind: 'trace';
+  /** `ask` lists the lines, counting from 0, where the student has to work something out. */
+  trace: Runs & { program: string[]; ask: number[] };
+};
+
+export type Shape = 'oval' | 'slanted' | 'box' | 'diamond' | 'hexagon' | 'module' | 'circle' | 'pentagon';
+export type Side = 'top' | 'bottom' | 'left' | 'right';
+
+export type Chart = {
+  nodes: {
+    id: string;
+    shape: Shape;
+    x: number;
+    y: number;
+    text: string;
+    /** What it does when the chart runs: INPUT, SET or PRINT lines, or the condition of a diamond. */
+    run?: string[];
+    /** Said the first time we get here. */
+    note?: string;
+  }[];
+  /** `via` is the x position of a line that goes round the side. */
+  edges: { from: string; to: string; label?: string; out?: Side; in?: Side; via?: number }[];
+};
+
+export type FlowLesson = Base & {
+  kind: 'flowchart';
+  flow: Runs & { chart: Chart; ask: string[] };
+};
+
+/** Lines or shapes the student puts in order. The first ones in the list go first. */
+export type BuildLesson = Base & {
+  kind: 'build';
+  build: {
+    title: string;
+    /** `hint` is shown when something else was picked. Pieces in the same `group` can go in any order. */
+    pieces: { text: string; why: string; hint: string; group?: number }[];
+    /** Pieces that do not belong. */
+    extras: { text: string; why: string; shape?: Shape }[];
+    done: string;
+    /** For flowcharts: one node for each piece, in the same order. */
+    chart?: Chart;
+  };
+};
+
+export type PlainLesson = Base & {
+  kind: 'greedy' | 'keys' | 'trip' | 'guess' | 'backwards' | 'towers' | 'maze' | 'computer' | 'six-steps' | 'bits' | 'shapes';
+};
+
+export type Lesson = CodeLesson | SortLesson | ExpressionLesson | TraceLesson | FlowLesson | BuildLesson | PlainLesson;

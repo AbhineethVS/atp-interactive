@@ -1,6 +1,6 @@
 # ATP Adventure
 
-*Working title. Module 1 is complete. Modules 2 and 4 have trial lessons, and the rest is planned.*
+*Working title. Modules 1 and 2 are complete. Module 4 has one trial lesson, and the rest is planned.*
 
 ATP Adventure is a pixel-art website for KTU's **Algorithmic Thinking with Python (UCEST105)**. A first-year student opens the course map, picks a short lesson, learns one idea by doing something with it, and gets feedback in plain words. Some lessons use real Python; many do not need code at all. Practice challenges, a playground, and guided projects are planned additions.
 
@@ -21,8 +21,8 @@ npm ci
 npm run dev
 ```
 
-Open the address Vite prints. There are 24 lessons: 21 in Module 1, two in Module 2, and one in Module 4. Seven use Python and the rest are puzzles and step-by-step animations. Python runs inside the browser, with no account or server-side code runner. Drafts and progress stay in the current browser.
+Open the address Vite prints. There are 42 lessons: 21 in Module 1, 20 in Module 2, and one in Module 4. Seven use Python and the rest are puzzles and step-by-step animations. Python runs inside the browser, with no account or server-side code runner. Drafts and progress stay in the current browser.
 
 For a static build, run `npm run build`; the deployable files are in `dist`. To run the browser checks, install the Playwright browser with `npx playwright install chromium --only-shell`, then run `npm test`.
 
-The course is built one module at a time, with a review after each. Module 2 is next.
+The course is built one module at a time, with a review after each. Module 3 is next.

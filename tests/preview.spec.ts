@@ -36,44 +36,8 @@ test('show what the user typed after a prompt', async ({ page }) => {
   await expect(page.locator('.screen-output')).toHaveText('How many? 7\n14');
 });
 
-test('finish the pseudocode, flowchart and greedy lessons', async ({ page }) => {
-  await open(page, 'follow-the-steps');
-  const next = page.getByRole('link', { name: 'Next', exact: true });
-  await expect(page.getByRole('heading', { name: 'Follow the steps' })).toBeVisible();
-  const step = page.getByRole('button', { name: 'Next step' });
-  const answer = page.locator('#ask-answer');
-  await step.click(); await step.click(); await step.click();
-  await expect(step).toHaveAttribute('aria-disabled', 'true');
-  await answer.fill('5');
-  await answer.press('Enter');
-  await expect(page.getByText('Not quite. Add them: 0 + 1.')).toBeVisible();
-  for (const total of ['1', '3', '6']) {
-    await answer.fill(total);
-    await answer.press('Enter');
-    await step.click(); await step.click();
-  }
-  await answer.fill('6');
-  await answer.press('Enter');
-  await expect(page.getByText('Done! The answer is 6.')).toBeVisible();
-  await next.click();
-
-  await expect(page.getByRole('heading', { name: 'Read a flowchart' })).toBeVisible();
-  await step.click(); await step.click();
-  await page.getByRole('button', { name: 'No', exact: true }).click();
-  await expect(page.getByText('Not quite. 8 comes before 12 when you count, so it is less.')).toBeVisible();
-  await page.getByRole('button', { name: 'Yes', exact: true }).click();
-  await step.click();
-  await answer.fill('10');
-  await answer.press('Enter');
-  await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeDisabled();
-  await page.getByRole('button', { name: 'Now try age 30' }).click();
-  await step.click(); await step.click();
-  await page.getByRole('button', { name: 'No', exact: true }).click();
-  await step.click();
-  await answer.fill('20');
-  await answer.press('Enter');
-  await next.click();
-
+test('finish the greedy lesson', async ({ page }) => {
+  await open(page, 'greedy-choices');
   await expect(page.getByRole('heading', { name: 'Pick the best one now' })).toBeVisible();
   await page.getByRole('button', { name: 'Task of 6 hours' }).click();
   await page.getByRole('button', { name: 'Task of 3 hours' }).click();
@@ -92,7 +56,7 @@ test('finish the pseudocode, flowchart and greedy lessons', async ({ page }) => 
   await page.getByRole('button', { name: 'Coin of 3' }).click();
   await expect(page.getByText('You beat greedy!', { exact: false })).toBeVisible();
   await page.getByRole('link', { name: 'Finish' }).click();
-  await expect(page.getByText('2 of 2 complete')).toBeVisible();
+  await expect(page.getByText('1 of 1 complete')).toBeVisible();
 });
 
 const mistakes: Record<string, [code: string, says: string, suggests: string][]> = {
@@ -180,10 +144,10 @@ test('play runs the steps and stops at a question', async ({ page }) => {
   await open(page, 'follow-the-steps');
   await page.getByRole('button', { name: 'Play' }).click();
   await expect(page.getByText('What is the new total?')).toBeVisible();
-  await expect(page.getByText('Step 4 of')).toBeVisible();
+  await expect(page.getByText('Step 5 of')).toBeVisible();
   await page.getByRole('button', { name: '5', exact: true }).click();
   await expect(page.getByText('Step 1 of')).toBeVisible();
-  await expect(page.getByText('FOR i = 1 TO 5')).toBeVisible();
+  await expect(page.getByText('SET total = 0')).toBeVisible();
 });
 
 test('fits a phone and can retry a failed runtime without losing edits', async ({ page }) => {
